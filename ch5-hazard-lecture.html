@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazard Rate Lecture</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+.move { border: 1px solid var(--rule); background: var(--surface); padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; }
+.move h3 { margin: 0; font-size: 1.1rem; color: var(--accent); }
+.move p, .move ul, .move ol { margin: 0; }
+.move ul { padding-left: 1.2rem; }
+.tag { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.ex { font-style: italic; }
+.steps { padding-left: 1.4rem; margin: 0; }
+.steps li { margin-top: 4px; }
+.decoder td { white-space: normal; vertical-align: top; }
+.decoder td:first-child { width: 55%; }
+.shapes { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.shapes svg { width: 100%; height: auto; display: block; }
+.shapes .ax { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.shapes .cv { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; }
+.shapes text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.shapes figcaption { font-size: 14px; color: var(--muted); line-height: 1.4; }
+.shapes figcaption b { color: var(--fg); }
+main > p { margin: 0; }
+footer a { color: var(--accent); }
+@media (max-width: 600px) { .shapes { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Hazard Rates: A Lecture</h1>
+  <p>Chapter 5, the hazard rate (failure rate) section. This page covers the definition, what it means, the formulas that turn a hazard back into a distribution, and the standard moves for exam problems. It ends with worked examples and short exercises, with answers folded underneath.</p>
+</header>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+</div>
+
+<!-- ===================== 1 ===================== -->
+<h2>1. The setup <span>lifetimes</span></h2>
+
+<p>Let \(X\) be a <b>positive continuous</b> random variable that we think of as the lifetime of something: a light bulb, a machine, a patient, a subscription. It has CDF \(F\) and density \(f\). The most useful function in this section is the probability that the item is still alive at time \(t\):</p>
+
+$$\bar F(t) = 1 - F(t) = P\{X > t\} \qquad\text{(the survival function)}$$
+
+<p>\(\bar F(0) = 1\), \(\bar F\) decreases, and \(\bar F(t) \to 0\) as \(t \to \infty\). Because \(F' = f\), we also have \(\bar F'(t) = -f(t)\). That one fact drives almost every derivation below.</p>
+
+<!-- ===================== 2 ===================== -->
+<h2>2. Definition and meaning <span>λ = f / F̄</span></h2>
+
+<section class="sheet">
+  <p class="label">Definition</p>
+  $$\lambda(t) = \frac{f(t)}{\bar F(t)}, \qquad t > 0.$$
+</section>
+
+<p><b>Where it comes from.</b> Take an item that has already survived to age \(t\). What is the chance it fails in the next short time \(dt\)?</p>
+
+$$P\{t &lt; X \le t + dt \mid X > t\} = \frac{P\{t &lt; X \le t+dt\}}{P\{X > t\}} \approx \frac{f(t)\,dt}{\bar F(t)} = \lambda(t)\,dt.$$
+
+<p>So \(\lambda(t)\) is the <b>failure intensity for survivors at age \(t\)</b>: the probability of failing in the next instant, per unit time, given you have made it this far. Compare it with the density. \(f(t)\,dt\) is the chance a <em>new</em> item fails around time \(t\). \(\lambda(t)\,dt\) is the chance an item <em>that is still working at \(t\)</em> fails right then. Dividing by \(\bar F(t)\) is the conditioning.</p>
+
+<div class="move">
+  <h3>Three things to keep straight</h3>
+  <ul>
+    <li><b>It is a rate, not a probability.</b> Its units are "per unit time", and it can be bigger than 1. For example \(\lambda = 3\) per year means about a 3% chance of failing in the next 0.01 years.</li>
+    <li><b>Small-interval approximation:</b> \(P\{\text{fail in }(t, t+h] \mid \text{alive at } t\} \approx \lambda(t)\,h\) for small \(h\). Exam questions often ask for this and then for the exact value to compare.</li>
+    <li><b>It determines the whole distribution</b> (Section 4). Knowing \(\lambda\) is the same as knowing \(F\).</li>
+  </ul>
+</div>
+
+<!-- ===================== 3 ===================== -->
+<h2>3. The exponential: constant hazard <span>memoryless</span></h2>
+
+<p>If \(X \sim \text{Exp}(\lambda)\), then \(f(t) = \lambda e^{-\lambda t}\) and \(\bar F(t) = e^{-\lambda t}\), so</p>
+
+$$\lambda(t) = \frac{\lambda e^{-\lambda t}}{e^{-\lambda t}} = \lambda \quad\text{for every } t.$$
+
+<p>This is the memoryless property again. An exponential item never ages, so its risk of failing in the next instant is the same whether it is new or old. The converse also holds: <b>a constant hazard means an exponential lifetime</b>. That is why the parameter of the exponential is called a rate.</p>
+
+<p>Any other hazard tells you how the item ages:</p>
+
+<figure class="shapes">
+  <div>
+    <svg viewBox="0 0 160 110" role="img" aria-label="Decreasing hazard curve">
+      <path class="ax" d="M20 8 V95 H155"/>
+      <path class="cv" d="M22 14 C 40 60, 70 78, 152 84"/>
+      <text x="4" y="14">λ</text><text x="150" y="107">t</text>
+    </svg>
+    <figcaption><b>Decreasing</b><br>"infant mortality": the weak ones fail early, survivors are sturdy</figcaption>
+  </div>
+  <div>
+    <svg viewBox="0 0 160 110" role="img" aria-label="Constant hazard line">
+      <path class="ax" d="M20 8 V95 H155"/>
+      <path class="cv" d="M22 52 H152"/>
+      <text x="4" y="14">λ</text><text x="150" y="107">t</text>
+    </svg>
+    <figcaption><b>Constant</b><br>exponential: no ageing (memoryless)</figcaption>
+  </div>
+  <div>
+    <svg viewBox="0 0 160 110" role="img" aria-label="Increasing hazard curve">
+      <path class="ax" d="M20 8 V95 H155"/>
+      <path class="cv" d="M22 90 C 80 86, 120 60, 152 12"/>
+      <text x="4" y="14">λ</text><text x="150" y="107">t</text>
+    </svg>
+    <figcaption><b>Increasing</b><br>"wear-out": older items are riskier (people, tyres, tools)</figcaption>
+  </div>
+  <div>
+    <svg viewBox="0 0 160 110" role="img" aria-label="Bathtub-shaped hazard curve">
+      <path class="ax" d="M20 8 V95 H155"/>
+      <path class="cv" d="M22 16 C 35 60, 45 72, 65 72 H105 C 125 72, 140 50, 152 18"/>
+      <text x="4" y="14">λ</text><text x="150" y="107">t</text>
+    </svg>
+    <figcaption><b>Bathtub</b><br>early failures, then a long flat stretch, then wear-out</figcaption>
+  </div>
+</figure>
+
+<!-- ===================== 4 ===================== -->
+<h2>4. Getting back from λ to the distribution <span>the key formula</span></h2>
+
+<p>Since \(\bar F'(t) = -f(t)\),</p>
+
+$$\lambda(t) = \frac{f(t)}{\bar F(t)} = -\frac{\bar F'(t)}{\bar F(t)} = -\frac{d}{dt}\ln \bar F(t).$$
+
+<p>Integrate from 0 to \(t\) and use \(\bar F(0) = 1\), so \(\ln\bar F(0) = 0\):</p>
+
+$$\ln \bar F(t) = -\int_0^t \lambda(s)\,ds.$$
+
+<section class="sheet">
+  <p class="label">Memorise these</p>
+  <p>Write \(\Lambda(t) = \displaystyle\int_0^t \lambda(s)\,ds\) (the <b>cumulative hazard</b>). Then</p>
+  $$\bar F(t) = e^{-\Lambda(t)}, \qquad F(t) = 1 - e^{-\int_0^t \lambda(s)\,ds}, \qquad f(t) = \lambda(t)\,e^{-\int_0^t \lambda(s)\,ds}.$$
+  <p>Conditional survival, for \(a &lt; b\):</p>
+  $$P\{X > b \mid X > a\} = \frac{\bar F(b)}{\bar F(a)} = e^{-\int_a^b \lambda(t)\,dt}.$$
+</section>
+
+<p>The last line is the one you use most. "Given it has lasted to \(a\), will it last to \(b\)?" just means integrating the hazard over \([a, b]\). It is also how the notes handle "a nonsmoker of age \(A\) reaches age \(B\)": the person is already \(A\) years old, so you only integrate from \(A\).</p>
+
+<div class="move">
+  <h3>Checks on a candidate hazard</h3>
+  <ul>
+    <li>\(\lambda(t) \ge 0\) everywhere.</li>
+    <li>\(\int_0^\infty \lambda(t)\,dt = \infty\). If the integral is finite, say \(c\), then \(\bar F(t) \to e^{-c} > 0\), so with probability \(e^{-c}\) the item never fails and \(X\) is not a proper lifetime.</li>
+    <li>If the lifetime is bounded (it must fail by time \(b\)), then \(\bar F(b) = 0\) and \(\lambda(t) \to \infty\) as \(t \to b\). Example: \(X \sim \text{Unif}(0, b)\) has \(\lambda(t) = 1/(b - t)\).</li>
+  </ul>
+</div>
+
+<!-- ===================== 5 ===================== -->
+<h2>5. Proportional hazards <span>the smoker example</span></h2>
+
+<p>The notes' example: at every age a smoker's death rate is twice a nonsmoker's, \(\lambda_s(t) = 2\lambda_n(t)\). For someone already aged \(A\),</p>
+
+$$P\{\text{smoker reaches } B\} = e^{-\int_A^B 2\lambda_n(t)\,dt} = \left(e^{-\int_A^B \lambda_n(t)\,dt}\right)^2 = \big(P\{\text{nonsmoker reaches } B\}\big)^2.$$
+
+<section class="sheet">
+  <p class="label">Rule</p>
+  <p>If \(\lambda_2(t) = k\,\lambda_1(t)\) for all \(t\), then \(\bar F_2 = (\bar F_1)^k\) over any interval. Multiplying the hazard by \(k\) <b>raises the survival probability to the \(k\)-th power</b>. It does not divide it by \(k\).</p>
+</section>
+
+<div class="move">
+  <h3>Example 1</h3>
+  <p>Suppose a nonsmoker's hazard of death is \(\lambda_n(t) = 1/20\) per year between ages 60 and 70, and smokers have twice that hazard. Find the probability that a 60-year-old nonsmoker, and a 60-year-old smoker, reaches 70.</p>
+  <details><summary>Solution</summary>
+    <p>Nonsmoker: \(\int_{60}^{70} \tfrac1{20}\,dt = \tfrac12\), so \(e^{-1/2} \approx 0.6065\).</p>
+    <p>Smoker: \(\int_{60}^{70} \tfrac{2}{20}\,dt = 1\), so \(e^{-1} \approx 0.3679\). Check: \(0.6065^2 = 0.3679\). Doubling the hazard took survival from about 61% to about 37%, not down to 30%.</p>
+  </details>
+</div>
+
+<!-- ===================== 6 ===================== -->
+<h2>6. Several ways to fail <span>series systems and mixtures</span></h2>
+
+<div class="move">
+  <h3>Independent failure causes: hazards add</h3>
+  <p>A system that fails when <em>any</em> of its independent components fails (components in series, or competing risks) has lifetime \(T = \min(X_1, \dots, X_n)\). Then</p>
+  $$\bar F_T(t) = \prod_i \bar F_i(t) = e^{-\int_0^t \sum_i \lambda_i(s)\,ds}, \qquad\text{so}\qquad \lambda_T(t) = \lambda_1(t) + \cdots + \lambda_n(t).$$
+  <p>In particular the minimum of independent \(\text{Exp}(\lambda_i)\) variables is \(\text{Exp}(\sum \lambda_i)\). (For a <em>parallel</em> system, \(\max\), there is no shortcut like this: compute \(F_T = \prod F_i\) and then \(\lambda = f/\bar F\).)</p>
+</div>
+
+<div class="move">
+  <h3>A mixed population: the hazard drifts down</h3>
+  <p>If a fraction \(p\) of items are of type 1 and \(1-p\) of type 2, then use the law of total probability on the survival function, not on the hazard:</p>
+  $$\bar F(t) = p\,\bar F_1(t) + (1-p)\,\bar F_2(t), \qquad f(t) = p f_1(t) + (1-p) f_2(t), \qquad \lambda(t) = \frac{f(t)}{\bar F(t)}.$$
+  <p>The hazards do <b>not</b> average with weights \(p\) and \(1-p\). They average with weights equal to the posterior probabilities of each type <em>given survival to \(t\)</em> (Bayes). As the weak type dies off, the survivors are mostly the strong type, so the mixture's hazard falls toward the smaller rate even when each type alone has a constant hazard.</p>
+</div>
+
+<!-- ===================== 7 ===================== -->
+<h2>7. Other quantities you may be asked for</h2>
+
+<div class="tablewrap">
+<table class="decoder">
+  <tr><th>Asked for</th><th>How</th></tr>
+  <tr><td>Median lifetime \(m\)</td><td>\(\bar F(m) = \tfrac12\), i.e. \(\Lambda(m) = \ln 2\)</td></tr>
+  <tr><td>Time by which a fraction \(q\) have failed</td><td>\(\Lambda(t) = -\ln(1-q)\)</td></tr>
+  <tr><td>Mean lifetime</td><td>\(E[X] = \int_0^\infty \bar F(t)\,dt\) for \(X \ge 0\). This is often easier than \(\int t f(t)\,dt\).</td></tr>
+  <tr><td>Where the hazard is largest or smallest; when it increases</td><td>Differentiate \(\lambda(t)\); check the sign of \(\lambda'(t)\)</td></tr>
+  <tr><td>When two items' hazards are equal</td><td>Solve \(\lambda_1(t) = \lambda_2(t)\)</td></tr>
+  <tr><td>When two items' survival probabilities are equal</td><td>Solve \(\Lambda_1(t) = \Lambda_2(t)\), which is a different time from the line above</td></tr>
+  <tr><td>Hazard defined piecewise</td><td>Integrate piece by piece. \(\Lambda\) is continuous even when \(\lambda\) jumps.</td></tr>
+</table>
+</div>
+
+<!-- ===================== 8 ===================== -->
+<h2>8. The recipe <span>two directions</span></h2>
+
+<section class="sheet">
+  <p class="label">Given \(F\) or \(f\), find the hazard</p>
+  <ol class="steps">
+    <li>Write \(\bar F(t) = 1 - F(t)\). If you are only given \(f\), use \(\bar F(t) = \int_t^\infty f(s)\,ds\).</li>
+    <li>Get \(f = F'\) if you need it.</li>
+    <li>\(\lambda(t) = f(t)/\bar F(t)\). Simplify, because things usually cancel.</li>
+    <li>For conditional questions use \(\bar F(b)/\bar F(a)\) directly. There is no need to integrate \(\lambda\).</li>
+  </ol>
+  <p class="label">Given \(\lambda\), find the distribution</p>
+  <ol class="steps">
+    <li>Integrate: \(\Lambda(t) = \int_0^t \lambda(s)\,ds\). Watch the lower limit if the problem starts at an age other than 0.</li>
+    <li>\(\bar F(t) = e^{-\Lambda(t)}\), \(F = 1 - \bar F\), \(f = \lambda\,\bar F\).</li>
+    <li>"Alive at \(a\), alive at \(b\)?" gives \(e^{-(\Lambda(b) - \Lambda(a))}\).</li>
+  </ol>
+</section>
+
+<div class="move">
+  <h3>Common mistakes</h3>
+  <ul>
+    <li>Writing \(\lambda = f/F\) instead of \(f/\bar F\). You divide by the probability of <em>surviving</em>.</li>
+    <li>Treating \(\lambda(t)\) as a probability, as in "the chance it fails at age 3 is \(\lambda(3)\)". It is a rate, and the probability over an interval comes from \(e^{-\int\lambda}\).</li>
+    <li>Integrating from 0 when the item is already of age \(a\).</li>
+    <li>Thinking "twice the hazard" means "half the survival". It means survival squared.</li>
+    <li>Averaging hazards in a mixture. Average the survival functions, then divide.</li>
+    <li>Saying \(\lambda(t) \cdot h\) is exact. It is only the small-\(h\) approximation, and exam questions often ask you to compare it with the exact value.</li>
+  </ul>
+</div>
+
+<!-- ===================== 9 ===================== -->
+<h2>9. Worked examples <span>try first, then open</span></h2>
+
+<div class="move">
+  <h3>Example 2: from a density to a hazard</h3>
+  <p>A battery's lifetime \(X\) (in years) has density \(f(t) = t/8\) for \(0 &lt; t &lt; 4\).</p>
+  <ol class="steps" type="a">
+    <li>Find \(\bar F(t)\) and \(\lambda(t)\). Evaluate \(\lambda(1)\), \(\lambda(2)\) and \(\lambda(3)\).</li>
+    <li>Given the battery is working at age 2, find the probability it is still working at age 3, both from \(\bar F\) and from \(\lambda\).</li>
+    <li>Approximate, then find exactly, the probability that a 2-year-old battery fails within the next 0.1 years.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(F(t) = t^2/16\), so \(\bar F(t) = 1 - t^2/16 = (16 - t^2)/16\). Then \(\lambda(t) = \dfrac{t/8}{(16-t^2)/16} = \dfrac{2t}{16 - t^2}\). This gives \(\lambda(1) = 2/15 \approx 0.1333\), \(\lambda(2) = 4/12 = 1/3\), and \(\lambda(3) = 6/7 \approx 0.8571\). The hazard increases and blows up at 4, because the battery must fail by then.</p>
+    <p>(b) \(\dfrac{\bar F(3)}{\bar F(2)} = \dfrac{7/16}{12/16} = \dfrac{7}{12} \approx 0.5833\). Using the hazard: \(\int_2^3 \dfrac{2t}{16-t^2}\,dt = \big[-\ln(16-t^2)\big]_2^3 = \ln\tfrac{12}{7}\), so \(e^{-\ln(12/7)} = 7/12\). Same answer.</p>
+    <p>(c) Approximation: \(\lambda(2)(0.1) = 1/30 \approx 0.0333\). Exact: \(1 - \bar F(2.1)/\bar F(2) \approx 0.0342\). The approximation is slightly low because the hazard is rising over the interval.</p>
+  </details>
+</div>
+
+<div class="move">
+  <h3>Example 3: from a hazard to everything else</h3>
+  <p>A cutting tool's hazard rate is \(\lambda(t) = 0.5 + 0.2t\) per hour of use.</p>
+  <ol class="steps" type="a">
+    <li>Find \(\bar F(t)\) and \(f(t)\).</li>
+    <li>Find the probability the tool lasts 2 hours, and the probability that a tool which has lasted 1 hour lasts another hour.</li>
+    <li>Find the median lifetime.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(\Lambda(t) = 0.5t + 0.1t^2\), so \(\bar F(t) = e^{-0.5t - 0.1t^2}\) and \(f(t) = (0.5 + 0.2t)\,e^{-0.5t - 0.1t^2}\).</p>
+    <p>(b) \(\bar F(2) = e^{-1.4} \approx 0.2466\). Conditional: \(e^{-(\Lambda(2) - \Lambda(1))} = e^{-(1.4 - 0.6)} = e^{-0.8} \approx 0.4493\). This is smaller than \(\bar F(1) = e^{-0.6} \approx 0.5488\) because the tool is wearing out.</p>
+    <p>(c) \(0.1m^2 + 0.5m = \ln 2\), so \(m = \dfrac{-0.5 + \sqrt{0.25 + 0.4\ln 2}}{0.2} \approx 1.1306\) hours.</p>
+  </details>
+</div>
+
+<div class="move">
+  <h3>Example 4: two independent ways to fail</h3>
+  <p>A pump fails when either its bearing or its seal fails, independently. The bearing's hazard is \(t/50\) and the seal's is a constant 0.04, both per year.</p>
+  <ol class="steps" type="a">
+    <li>Find the pump's hazard rate and survival function.</li>
+    <li>Find the probability that a new pump lasts 5 years, and the pump's hazard at age 5.</li>
+    <li>Given the pump works at age 5, find the probability it still works at age 10.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) The hazards add: \(\lambda(t) = 0.04 + t/50\), and \(\bar F(t) = e^{-0.04t - t^2/100}\).</p>
+    <p>(b) \(\bar F(5) = e^{-0.2 - 0.25} = e^{-0.45} \approx 0.6376\). Hazard: \(\lambda(5) = 0.04 + 0.1 = 0.14\) per year.</p>
+    <p>(c) \(\int_5^{10}(0.04 + t/50)\,dt = 0.2 + \dfrac{100 - 25}{100} = 0.95\), so \(e^{-0.95} \approx 0.3867\). The seal dominates early; the bearing takes over after \(t/50 = 0.04\), that is after \(t = 2\) years.</p>
+  </details>
+</div>
+
+<div class="move">
+  <h3>Example 5: a mixed batch (hazard plus Bayes)</h3>
+  <p>Half of a batch of chips are flawed and fail at constant rate 2 per year. The other half are sound and fail at constant rate 0.2 per year. You pick a chip at random.</p>
+  <ol class="steps" type="a">
+    <li>Find \(\bar F(t)\), \(f(t)\) and \(\lambda(t)\) for the chip's lifetime.</li>
+    <li>Compute \(\lambda(0)\), \(\lambda(1)\) and \(\lambda(5)\). What happens as \(t \to \infty\)?</li>
+    <li>Given the chip has survived 1 year, find the probability it is flawed.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(\bar F(t) = 0.5e^{-2t} + 0.5e^{-0.2t}\), \(f(t) = e^{-2t} + 0.1e^{-0.2t}\), and \(\lambda(t) = \dfrac{e^{-2t} + 0.1e^{-0.2t}}{0.5e^{-2t} + 0.5e^{-0.2t}}\).</p>
+    <p>(b) \(\lambda(0) = 1.1/1 = 1.1\) (the plain average of 2 and 0.2), \(\lambda(1) \approx 0.4553\), and \(\lambda(5) \approx 0.2002\). As \(t \to \infty\), \(\lambda(t) \to 0.2\). Although each type has a constant hazard, the mixture's hazard decreases.</p>
+    <p>(c) \(P\{\text{flawed} \mid X > 1\} = \dfrac{0.5e^{-2}}{0.5e^{-2} + 0.5e^{-0.2}} \approx 0.1419\), down from 0.5. Check: \(2(0.1419) + 0.2(0.8581) \approx 0.4553 = \lambda(1)\).</p>
+  </details>
+</div>
+
+<div class="move">
+  <h3>Example 6: a linear hazard and the mean</h3>
+  <p>A component has hazard \(\lambda(t) = 2t\).</p>
+  <ol class="steps" type="a">
+    <li>Find \(\bar F(t)\) and \(f(t)\).</li>
+    <li>Find the median and the mean lifetime. You may use \(\int_0^\infty e^{-t^2}dt = \sqrt\pi/2\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(\Lambda(t) = t^2\), so \(\bar F(t) = e^{-t^2}\) and \(f(t) = 2t\,e^{-t^2}\).</p>
+    <p>(b) Median: \(m^2 = \ln 2\), so \(m = \sqrt{\ln 2} \approx 0.8326\). Mean: \(E[X] = \int_0^\infty \bar F(t)\,dt = \int_0^\infty e^{-t^2}dt = \sqrt\pi/2 \approx 0.8862\). Using \(\int t f\) would mean integrating \(2t^2 e^{-t^2}\) by parts; the survival formula avoids that.</p>
+  </details>
+</div>
+
+<!-- ===================== 10 ===================== -->
+<h2>10. Quick exercises <span>answers folded</span></h2>
+
+<div class="move">
+  <p><b>E1.</b> \(\lambda(t) = 3t^2\). Find \(P\{X > 1\}\) and the median.</p>
+  <details><summary>Answer</summary>
+    <p>\(\bar F(t) = e^{-t^3}\). \(P\{X>1\} = e^{-1} \approx 0.3679\). Median \(= (\ln 2)^{1/3} \approx 0.8850\).</p>
+  </details>
+</div>
+
+<div class="move">
+  <p><b>E2.</b> \(\bar F(t) = (1+t)^{-3}\) for \(t \ge 0\). Find \(\lambda(t)\). Is the item wearing out or getting safer? Find \(P\{X > 3 \mid X > 1\}\).</p>
+  <details><summary>Answer</summary>
+    <p>\(f(t) = 3(1+t)^{-4}\), so \(\lambda(t) = 3/(1+t)\), which decreases, so the item gets safer with age. \(P\{X>3 \mid X>1\} = (2/4)^3 = 1/8 = 0.125\).</p>
+  </details>
+</div>
+
+<div class="move">
+  <p><b>E3.</b> A standard tyre has a 0.9 chance of lasting 10 years. A cheaper tyre has 4 times the hazard at every age. What is its chance of lasting 10 years?</p>
+  <details><summary>Answer</summary>
+    <p>\(0.9^4 = 0.6561\).</p>
+  </details>
+</div>
+
+<div class="move">
+  <p><b>E4.</b> Three independent parts in series have constant hazards 0.1, 0.2 and 0.3 per year. Find the probability the system lasts 2 years and its mean lifetime.</p>
+  <details><summary>Answer</summary>
+    <p>The system's hazard is 0.6, so its lifetime is Exp(0.6). \(P = e^{-1.2} \approx 0.3012\), and the mean is \(1/0.6 \approx 1.6667\) years.</p>
+  </details>
+</div>
+
+<div class="move">
+  <p><b>E5.</b> Someone proposes \(\lambda(t) = 1/(1+t)^2\) as a hazard. What is wrong with it?</p>
+  <details><summary>Answer</summary>
+    <p>\(\int_0^\infty (1+t)^{-2}dt = 1 &lt; \infty\), so \(\bar F(t) \to e^{-1} \approx 0.3679\). About 37% of items would never fail, so this is not a proper lifetime distribution.</p>
+  </details>
+</div>
+
+<footer>For more practice, see the <a href="ch5-hazard-exam-1.html">hazard-rate drill</a> (10 problems, easier to harder).</footer>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>
