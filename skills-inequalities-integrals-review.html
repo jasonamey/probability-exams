@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inequalities and Integral Limits</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+.move { border: 1px solid var(--rule); background: var(--surface); padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; }
+.move h3 { margin: 0; font-size: 1.1rem; color: var(--accent); }
+.move p, .move ul, .move ol { margin: 0; }
+.move ul { padding-left: 1.2rem; }
+.tag { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.ex { font-style: italic; }
+.steps { padding-left: 1.4rem; margin: 0; }
+.steps li { margin-top: 4px; }
+.decoder td { white-space: normal; vertical-align: top; }
+.decoder td:first-child { width: 55%; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Inequalities and Integral Limits: a Mini Review</h1>
+  <p>Two mechanical skills that Chapters 5–7 lean on: solving an event like \(\{g(X)\le y\}\) for \(X\) without losing the direction of the inequality, and rewriting the limits of an integral when you change the order of integration or the variables. Each move has an example with a folded solution. The drill that goes with this page uses new setups.</p>
+</header>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+</div>
+
+<section class="sheet">
+  <span class="label">The one rule behind every flip</span>
+  <ul>
+    <li>Applying a function \(h\) to both sides of \(a\le b\) <b>keeps</b> the direction if \(h\) is increasing on the range where \(a\) and \(b\) live, and <b>flips</b> it if \(h\) is decreasing there. That is all.</li>
+    <li>So before each step, ask: <em>what am I applying, and is it increasing or decreasing on these values?</em> Write the answer in the margin ("×(−1/2): flip"). Doing this explicitly avoids most sign errors.</li>
+    <li>Check with a number at the end: pick a value inside your answer's range and make sure it satisfies the original event.</li>
+  </ul>
+</section>
+<h2>Part A. Solving events for X <span>CDF method, Ch 5–6</span></h2>
+<div class="move">
+  <h3>Monotone transformations, one step at a time</h3>
+  <p><span class="tag">Cue</span> Find the CDF of \(W=g(X)\): you have to turn \(\{g(X)\le w\}\) into a statement about \(X\).</p>
+  <p><span class="tag">Move</span> Peel off one operation at a time, recording increasing or decreasing for each one. When the result is \(\{X\ge c\}\) or \(\{X>c\}\), finish with \(1-F_X(c)\) (for a continuous \(X\), \(\ge\) and \(>\) give the same probability). Then state the range of \(w\): it comes from the range of \(X\), not from the algebra.</p>
+  <div class="tablewrap"><table class="decoder">
+  <tr><th>Do this to both sides…</th><th>…where both sides lie in</th><th>Inequality</th></tr>
+  <tr><td>add or subtract a constant</td><td>anywhere</td><td>keeps</td></tr>
+  <tr><td>multiply or divide by \(c>0\)</td><td>anywhere</td><td>keeps</td></tr>
+  <tr><td>multiply or divide by \(c&lt;0\)</td><td>anywhere</td><td><b>flips</b></td></tr>
+  <tr><td>multiply or divide by a <em>random</em> \(Y\)</td><td>\(Y>0\) / \(Y&lt;0\)</td><td>keeps / <b>flips</b>: split into cases</td></tr>
+  <tr><td>\(t\mapsto 1/t\)</td><td>\((0,\infty)\), or both negative</td><td><b>flips</b></td></tr>
+  <tr><td>\(t\mapsto t^{a}\), \(a>0\) (squares, roots, cubes)</td><td>\((0,\infty)\)</td><td>keeps</td></tr>
+  <tr><td>\(t\mapsto t^{a}\), \(a&lt;0\) (e.g. \(t^{-\alpha}\), \(t^{-1/2}\))</td><td>\((0,\infty)\)</td><td><b>flips</b></td></tr>
+  <tr><td>\(\ln t\), \(e^{t}\)</td><td>\((0,\infty)\) / anywhere</td><td>keeps</td></tr>
+  <tr><td>\(-\ln t\), \(e^{-t}\)</td><td>\((0,\infty)\) / anywhere</td><td><b>flips</b></td></tr>
+  <tr><td>\(t\mapsto t^2\), \(|t|\)</td><td>a range that includes negatives</td><td>not monotone: becomes <b>two-sided</b></td></tr>
+  </table></div>
+  <p class="ex">Example (the one you asked about): \(U\sim\text{Unif}(0,1)\), \(\alpha>0\), \(W=U^{-1/\alpha}\). Find \(F_W(w)\).</p>
+  <details><summary>Solution</summary>
+    <p>Range: \(U\in(0,1)\Rightarrow W\in(1,\infty)\). Take \(w>1\).</p>
+    <p>\(\{U^{-1/\alpha}\le w\}\). Raise both sides to the power \(\alpha>0\): \(t\mapsto t^\alpha\) is increasing on \((0,\infty)\), so the direction <b>keeps</b>: \(\{U^{-1}\le w^\alpha\}\).</p>
+    <p>Take reciprocals: \(t\mapsto1/t\) is decreasing on \((0,\infty)\), so the direction <b>flips</b>: \(\{U\ge w^{-\alpha}\}\).</p>
+    <p>\(F_W(w)=P(U\ge w^{-\alpha})=1-w^{-\alpha}\) for \(w>1\) (and 0 for \(w\le1\)). This is a Pareto distribution.</p>
+    <p>One step instead of two: raising to the power \(-\alpha\) is decreasing on \((0,\infty)\), so it goes straight from \(U^{-1/\alpha}\le w\) to \(U\ge w^{-\alpha}\). Either way you get exactly one flip.</p>
+    <p>Number check: \(\alpha=1\), \(w=2\): the answer \(U\ge1/2\) means \(1/U\le2\). ✓</p>
+  </details>
+</div>
+<div class="move">
+  <h3>Negative slopes and logs</h3>
+  <p><span class="tag">Cue</span> A linear map with a negative coefficient, or \(-\ln\), or \(e^{-X}\).</p>
+  <p><span class="tag">Move</span> Each of these is a single decreasing step, so expect exactly one flip. A common slip is to flip twice, once for the minus sign and once for the log. \(-\ln t\) is one decreasing function. Equivalently, multiplying by \(-1\) flips and then \(e^{(\cdot)}\) keeps.</p>
+  $$P(a-bX\le w)=P\!\left(X\ge\tfrac{a-w}{b}\right)\ (b>0),\qquad P(-\ln X\le w)=P(X\ge e^{-w})$$
+  <p class="ex">Example: \(X\sim\text{Exp}(1)\). Find the CDFs of \(Y=3-2X\) and \(Z=e^{-X}\).</p>
+  <details><summary>Solution</summary>
+    <p>\(Y\): \(\{3-2X\le y\}\Rightarrow\{-2X\le y-3\}\) (subtracting 3 keeps) \(\Rightarrow\{X\ge\frac{3-y}2\}\) (dividing by \(-2\) flips). For \(y&lt;3\), \(F_Y(y)=e^{-(3-y)/2}\); for \(y\ge3\), \(F_Y(y)=1\).</p>
+    <p>\(Z\in(0,1)\): \(\{e^{-X}\le z\}\Rightarrow\{-X\le\ln z\}\) (\(\ln\) keeps) \(\Rightarrow\{X\ge-\ln z\}\) (×(−1) flips). \(F_Z(z)=e^{\ln z}=z\): \(Z\sim\text{Unif}(0,1)\).</p>
+  </details>
+</div>
+<div class="move">
+  <h3>Non-monotone maps: squares and absolute values</h3>
+  <p><span class="tag">Cue</span> \(Y=X^2\), \(Y=|X|\), \(Y=(X-c)^2\), where \(X\) takes values on both sides of the turning point.</p>
+  <p><span class="tag">Move</span> Do not take a square root of one side and carry on. Use \(\{X^2\le y\}=\{-\sqrt y\le X\le\sqrt y\}\), then <b>intersect with the support</b> of \(X\). If the interval runs off one end of the support, the formula changes, so you get a CDF in cases.</p>
+  $$P(X^2\le y)=F_X(\sqrt y)-F_X(-\sqrt y)\quad(y>0)$$
+  <p class="ex">Example: \(X\sim\text{Unif}(-1,2)\), \(Y=X^2\). Find \(F_Y\).</p>
+  <details><summary>Solution</summary>
+    <p>\(Y\in[0,4)\). The event is \(-\sqrt y\le X\le\sqrt y\), intersected with \((-1,2)\).</p>
+    <p>\(0&lt;y&lt;1\): both ends are inside, so the length is \(2\sqrt y\) and \(F_Y=\frac{2\sqrt y}3\).</p>
+    <p>\(1\le y&lt;4\): the left end \(-\sqrt y\le-1\) falls outside, so the interval is \((-1,\sqrt y)\) and \(F_Y=\frac{1+\sqrt y}3\).</p>
+    <p>Check: at \(y=1\) both give \(2/3\); at \(y=4\) the second gives 1. ✓</p>
+  </details>
+</div>
+<div class="move">
+  <h3>Events with two random variables</h3>
+  <p><span class="tag">Cue</span> \(P(X/Y\le a)\), \(P(XY\le a)\), \(P(X\le aY)\): the inequality involves a random divisor or multiplier.</p>
+  <p><span class="tag">Move</span> Multiplying or dividing by a random \(Y\) keeps the direction only where \(Y>0\). If \(Y\) can be negative, <b>split</b>: \(P(\cdot)=P(\cdot,\,Y>0)+P(\cdot,\,Y&lt;0)\), and flip in the second piece. Then each piece is a region in the plane; sketch it.</p>
+  $$\Big\{\tfrac XY\le a\Big\}=\{X\le aY,\ Y>0\}\ \cup\ \{X\ge aY,\ Y&lt;0\}$$
+  <p class="ex">Example: \(X\sim\text{Unif}(-1,1)\) and \(Y\sim\text{Unif}(0,1)\), independent. Find \(P(X/Y\le1)\), then \(P(Y/X\le1)\).</p>
+  <details><summary>Solution</summary>
+    <p>\(Y>0\) always, so \(\{X/Y\le1\}=\{X\le Y\}\). The joint density is \(\frac12\) on \((-1,1)\times(0,1)\): \(\int_0^1\frac12(y+1)\,dy=\frac34\).</p>
+    <p>\(Y/X\le1\): now the divisor \(X\) changes sign. If \(X>0\): \(Y\le X\), probability \(\int_0^1\frac12x\,dx=\frac14\). If \(X&lt;0\): multiplying by \(X\) flips, giving \(Y\ge X\), which is always true; probability \(\frac12\). Total \(\frac34\).</p>
+  </details>
+</div>
+<div class="move">
+  <h3>Max and min</h3>
+  <p><span class="tag">Cue</span> Events about \(\max\) or \(\min\) of independent variables, possibly after a transformation.</p>
+  <p><span class="tag">Move</span> Only two events factor: \(\{\max\le a\}=\{\text{all}\le a\}\) and \(\{\min>a\}=\{\text{all}>a\}\). Rewrite everything into one of these forms, using complements and the flip rules (e.g. \(\{1/\max\ge c\}=\{\max\le1/c\}\)).</p>
+  $$P(\max\le a)=F(a)^n,\qquad P(\min>a)=(1-F(a))^n$$
+  <p class="ex">Example: \(X_1,X_2,X_3\) iid \(\text{Unif}(0,1)\). Find \(P(1/\min\le4)\) and \(P(\min\le\frac12\le\max)\).</p>
+  <details><summary>Solution</summary>
+    <p>\(\{1/\min\le4\}=\{\min\ge\frac14\}\) (reciprocal on positives flips): \((3/4)^3=27/64\).</p>
+    <p>Complement: either all are \(>\frac12\) or all are \(\le\frac12\). \(1-\frac18-\frac18=\frac34\).</p>
+  </details>
+</div>
+<h2>Part B. Rewriting integrals <span>Ch 6–7</span></h2>
+<div class="move">
+  <h3>Describing a region in both orders</h3>
+  <p><span class="tag">Cue</span> A density on a non-rectangular region (\(0&lt;x&lt;y&lt;1\), \(x^2&lt;y&lt;x\), \(x+y&lt;2\)), and you need a marginal, a probability or \(E[g(X,Y)]\).</p>
+  <p><span class="tag">Move</span> Sketch the region. For “\(x\) outside”: the outer limits are the <b>constant</b> extreme values of \(x\); for a fixed \(x\), draw a vertical line and read the inner limits for \(y\) off the boundary curves (they may depend on \(x\)). For “\(y\) outside”, use horizontal lines and solve each boundary curve for \(x\). <b>The outer limits are never allowed to contain the inner variable.</b> The marginal of \(X\) always uses \(x\) outside; the marginal of \(Y\) uses \(y\) outside.</p>
+  $$\int_0^1\!\!\int_{x}^{1}g\,dy\,dx=\int_0^1\!\!\int_{0}^{y}g\,dx\,dy\qquad(\text{region }0&lt;x&lt;y&lt;1)$$
+  <p class="ex">Example: \(f(x,y)=2\) on \(0&lt;x&lt;y&lt;1\). Write both orders, find both marginals, and find \(P(X+Y&lt;1)\).</p>
+  <details><summary>Solution</summary>
+    <p>\(x\) outside: \(0&lt;x&lt;1\), \(x&lt;y&lt;1\); so \(f_X(x)=\int_x^12\,dy=2(1-x)\). \(y\) outside: \(0&lt;y&lt;1\), \(0&lt;x&lt;y\); so \(f_Y(y)=\int_0^y2\,dx=2y\).</p>
+    <p>For \(P(X+Y&lt;1)\), add the line \(y=1-x\). It meets \(y=x\) at \(x=\frac12\), so with \(x\) outside: \(0&lt;x&lt;\frac12\), \(x&lt;y&lt;1-x\), all in one piece. (With \(y\) outside, it would split at \(y=\frac12\).)</p>
+    <p>\(\int_0^{1/2}2\big[(1-x)-x\big]dx=2\left(\tfrac12-\tfrac14\right)=\frac12\).</p>
+    <p>Rule of thumb: choose the order in which the event does <b>not</b> split. If both orders split, choose the one with fewer pieces.</p>
+  </details>
+</div>
+<div class="move">
+  <h3>Limits that change with a parameter: convolution</h3>
+  <p><span class="tag">Cue</span> \(f_{X+Y}(a)=\int f_X(a-y)f_Y(y)\,dy\) with bounded supports; any integral whose limits are \(\max(\cdot)\) or \(\min(\cdot)\).</p>
+  <p><span class="tag">Move</span> Write <b>every</b> constraint as an inequality on the integration variable: \(y\) must lie in \(Y\)'s support <em>and</em> \(a-y\) must lie in \(X\)'s support (solving \(0&lt;a-y&lt;c\) for \(y\) flips: \(a-c&lt;y&lt;a\)). The limits are max of the lower bounds and min of the upper bounds. The breakpoints in \(a\) are wherever the max or min switches.</p>
+  $$\max(0,\,a-c)&lt;y&lt;\min(d,\,a)\qquad(X\in(0,c),\ Y\in(0,d))$$
+  <p class="ex">Example: \(X,Y\) iid \(\text{Unif}(0,1)\). Find \(f_{X+Y}\).</p>
+  <details><summary>Solution</summary>
+    <p>\(0&lt;y&lt;1\) and \(0&lt;a-y&lt;1\iff a-1&lt;y&lt;a\). So \(\max(0,a-1)&lt;y&lt;\min(1,a)\).</p>
+    <p>\(0&lt;a\le1\): limits \((0,a)\), \(f=a\). \(1&lt;a&lt;2\): limits \((a-1,1)\), \(f=2-a\).</p>
+  </details>
+</div>
+<div class="move">
+  <h3>Substitution in one variable: move the limits too</h3>
+  <p><span class="tag">Cue</span> Integrals like \(\int_0^\infty y^2e^{-y(x+2)}dy\), \(\int_0^\infty x^ne^{-\lambda x}dx\), or the sample final's \(\int x_1^2e^{-x_1(1+x_2+x_3)}dx_1\).</p>
+  <p><span class="tag">Move</span> Let \(u=\) (whatever multiplies the variable in the exponent) \(\times\) variable. Replace <b>three</b> things: the integrand, \(dx\) (with \(|dx/du|\)), and the <b>limits</b> (plug the old limits into \(u\)). Treat the other variables as constants. A negative scale factor reverses the limits, and that sign cancels against \(dx/du\).</p>
+  $$\int_0^\infty x^ne^{-\lambda x}dx\ \overset{u=\lambda x}{=}\ \frac1{\lambda^{n+1}}\int_0^\infty u^ne^{-u}du=\frac{n!}{\lambda^{n+1}}$$
+  <p class="ex">Example: compute \(\int_0^\infty x^2e^{-x(1+y+z)}\,dx\) for \(y,z\ge0\) (the sample final's marginal).</p>
+  <details><summary>Solution</summary>
+    <p>\(u=x(1+y+z)\), \(dx=du/(1+y+z)\); the limits \(0\to0\) and \(\infty\to\infty\) don't change because \(1+y+z>0\). The integral is \(\dfrac1{(1+y+z)^3}\int_0^\infty u^2e^{-u}du=\dfrac{2}{(1+y+z)^3}\).</p>
+  </details>
+</div>
+<div class="move">
+  <h3>Two-variable change of variables: map the support</h3>
+  <p><span class="tag">Cue</span> Find the joint density of \(U=g_1(X,Y)\), \(V=g_2(X,Y)\), or the density of one function by adding a dummy variable.</p>
+  <p><span class="tag">Move</span> After the Jacobian, take each original constraint (\(x>0\), \(y>0\), \(x&lt;y\), …), substitute \(x(u,v)\) and \(y(u,v)\), and solve it for \(v\) (or \(u\)) using the flip rules from Part A. Then intersect. When you integrate out \(v\), its limits are the max of the lower bounds and the min of the upper bounds, and these often split into cases depending on the sign of \(u\).</p>
+  $$f_{U,V}(u,v)=f_{X,Y}\big(x(u,v),y(u,v)\big)\,\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$$
+  <p class="ex">Example: \(X,Y\) iid \(\text{Exp}(1)\), \(U=X+Y\), \(V=X/(X+Y)\). Find the joint density and the support.</p>
+  <details><summary>Solution</summary>
+    <p>Inverse: \(x=uv\), \(y=u(1-v)\). \(\partial(x,y)/\partial(u,v)=\det\begin{pmatrix}v&u\\1-v&-u\end{pmatrix}=-u\), so \(|J|=u\).</p>
+    <p>Support: \(x>0\iff uv>0\); \(y>0\iff u(1-v)>0\). Since \(u=x+y>0\), divide by \(u\) (positive: keeps): \(v>0\) and \(v&lt;1\). So \(u>0,\ 0&lt;v&lt;1\).</p>
+    <p>\(f_{U,V}=e^{-u}\cdot u\) on that rectangle. It factors, so \(U\sim\text{Gamma}(2,1)\) and \(V\sim\text{Unif}(0,1)\) are independent.</p>
+  </details>
+</div>
+<div class="move">
+  <h3>Swapping the order to make an integral possible (Ch 7)</h3>
+  <p><span class="tag">Cue</span> \(E[g(X,Y)]\) or a marginal where one order gives an integral with no elementary antiderivative (for example \(\int_y^\infty e^{-x^2}dx\)).</p>
+  <p><span class="tag">Move</span> Swap the order. The inner integral then runs over the variable that appears only polynomially. Alternatively, use the tower property \(E[g]=E\big[E[g\mid X]\big]\): it amounts to the same swap.</p>
+  <p class="ex">Example: \(f(x,y)=2e^{-x^2}\) on \(0&lt;y&lt;x\). Find \(E[Y]\).</p>
+  <details><summary>Solution</summary>
+    <p>\(y\) outside needs \(f_Y(y)=2\int_y^\infty e^{-x^2}dx\), which is not elementary. With \(x\) outside: \(E[Y]=\int_0^\infty2e^{-x^2}\int_0^xy\,dy\,dx=\int_0^\infty x^2e^{-x^2}dx=\frac{\sqrt\pi}4\).</p>
+    <p>Same thing by conditioning: \(f_X(x)=2xe^{-x^2}\) and \(Y\mid X\sim\text{Unif}(0,X)\), so \(E[Y]=E[X]/2\).</p>
+  </details>
+</div>
+<h2>Checklist</h2>
+<section class="sheet">
+  <ul>
+    <li>Before each algebra step on an inequality: name the function, and decide whether it is increasing or decreasing <em>on the values involved</em>.</li>
+    <li>Count the flips. An odd number reverses the inequality; an even number leaves it as it was.</li>
+    <li>Dividing by a random variable: split by its sign.</li>
+    <li>\(X^2\le y\) is two-sided. Intersect with the support and expect cases.</li>
+    <li>State the range of the new variable first, from the support, not from the algebra.</li>
+    <li>Integrals: sketch first; outer limits are constants; inner limits come from the boundary curves; choose the order with the fewest pieces.</li>
+    <li>Substitution: change the integrand, \(dx\) and the limits.</li>
+    <li>Plug in a number to check the final event or the final CDF (it must go from 0 to 1 and agree at the breakpoints).</li>
+  </ul>
+</section>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>

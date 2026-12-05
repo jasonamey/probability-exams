@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inequality and Integral Drill</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Drill: Inequalities and Integral Limits</h1>
+  <p>10 problems, 10 points each, roughly easy to hard. For each step, say what you applied and whether it keeps or flips the inequality.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Suggested time: about 75 minutes.</li>
+    <li>Show your work. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+    <li>Sketch every region before you write integration limits.</li>
+  </ul>
+
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">10 points</span>
+  <p>\(X\) is a positive continuous random variable with CDF \(F\). Write each probability in terms of \(F\), showing each step and whether it keeps or flips the inequality.</p>
+  <ol>
+    <li>\(P(5-2X\le1)\)</li>
+    <li>\(P(1/X>4)\)</li>
+    <li>\(P(X^{-3}\le8)\)</li>
+    <li>\(P(e^{-X}&lt;0.5)\)</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Subtract 5 (keeps): \(-2X\le-4\). Divide by \(-2\) (flips): \(X\ge2\). Answer \(1-F(2)\).</p>
+    <p>(b) Reciprocal on positives (flips): \(X&lt;1/4\). Answer \(F(1/4)\).</p>
+    <p>(c) \(t\mapsto t^{-1/3}\) is decreasing on \((0,\infty)\) (flips): \(X\ge8^{-1/3}=1/2\). Answer \(1-F(1/2)\).</p>
+    <p>(d) \(\ln\) (keeps): \(-X&lt;\ln0.5\). Multiply by \(-1\) (flips): \(X>\ln2\). Answer \(1-F(\ln2)\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">10 points</span>
+  <p>\(X\) is exponential with rate 2. Let \(Y=e^{-X}\) and \(Z=1/Y\).</p>
+  <ol>
+    <li>Find the range of \(Y\) and its CDF.</li>
+    <li>Find the density of \(Y\).</li>
+    <li>Find the CDF of \(Z\) from the CDF of \(Y\) (not from \(X\)).</li>
+    <li>Find \(P(Z>3)\) in two ways: via \(Y\) and via \(X\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(Y\in(0,1)\). \(\{e^{-X}\le y\}=\{-X\le\ln y\}=\{X\ge-\ln y\}\) (one flip). \(F_Y(y)=e^{-2(-\ln y)}=y^2\), \(0&lt;y&lt;1\).</p>
+    <p>(b) \(f_Y(y)=2y\), \(0&lt;y&lt;1\).</p>
+    <p>(c) \(Z\in(1,\infty)\). \(\{1/Y\le z\}=\{Y\ge1/z\}\) (reciprocal flips): \(F_Z(z)=1-F_Y(1/z)=1-z^{-2}\), \(z>1\).</p>
+    <p>(d) Via \(Y\): \(P(Y&lt;\frac13)=\frac19\). Via \(X\): \(Z=e^X\), so \(P(X>\ln3)=e^{-2\ln3}=\frac19\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">10 points</span>
+  <p>\((X,Y)\) is uniform on the region between the curves \(y=x^2\) and \(y=x\) for \(0&lt;x&lt;1\).</p>
+  <ol>
+    <li>Find the joint density and describe the region with \(x\) outside and with \(y\) outside.</li>
+    <li>Find both marginal densities.</li>
+    <li>Find \(P(Y&lt;1/4)\) using whichever order gives one piece. How many pieces would the other order need?</li>
+    <li>Find \(\text{Cov}(X,Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Area \(\int_0^1(x-x^2)dx=\frac16\), so \(f=6\). \(x\) outside: \(0&lt;x&lt;1\), \(x^2&lt;y&lt;x\). \(y\) outside: \(0&lt;y&lt;1\), \(y&lt;x&lt;\sqrt y\) (solve \(y=x\) and \(y=x^2\) for \(x\)).</p>
+    <p>(b) \(f_X(x)=6(x-x^2)\), \(f_Y(y)=6(\sqrt y-y)\), both on \((0,1)\).</p>
+    <p>(c) With \(y\) outside: \(\int_0^{1/4}6(\sqrt y-y)\,dy=6\left[\frac23\cdot\frac18-\frac1{32}\right]=\frac5{16}\). With \(x\) outside it needs two pieces: \(0&lt;x&lt;\frac14\) (with \(x^2&lt;y&lt;x\)) and \(\frac14&lt;x&lt;\frac12\) (with \(x^2&lt;y&lt;\frac14\)).</p>
+    <p>(d) \(E[XY]=\int_0^1\int_{x^2}^x6xy\,dy\,dx=\int_0^13x(x^2-x^4)dx=\frac14\). \(E[X]=\frac12\), \(E[Y]=\int_0^16y(\sqrt y-y)dy=\frac25\). \(\text{Cov}=\frac14-\frac15=\frac1{20}\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">4</div><div class="body">
+  <span class="pts">10 points</span>
+  <p>Four light bulbs have independent \(\text{Exp}(1)\) lifetimes \(X_1,\dots,X_4\). Let \(m=\min X_i\) and \(M=\max X_i\).</p>
+  <ol>
+    <li>Find \(P(1/M\ge\frac12)\).</li>
+    <li>Find \(P(-\ln(1-e^{-m})\ge \ln 2)\). (Simplify the event first.)</li>
+    <li>Find \(P(m\le1\le M)\).</li>
+    <li>Find the CDF of \(V=e^{-m}\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Reciprocal on positives flips: \(\{M\le2\}\). \((1-e^{-2})^4=0.5590\).</p>
+    <p>(b) Apply \(e^{-t}\) (decreasing, flip): \(1-e^{-m}\le\frac12\). Apply \(t\mapsto1-t\) (decreasing, flip): \(e^{-m}\ge\frac12\). Apply \(-\ln\) (decreasing, flip): \(m\le\ln2\). Three flips, an odd number, so \(\ge\) ends as \(\le\). \(P(m\le\ln2)=1-e^{-4\ln2}=1-\frac1{16}=\frac{15}{16}\).</p>
+    <p>(c) Complement: all \(>1\) or all \(\le1\). \(1-e^{-4}-(1-e^{-1})^4=0.8220\).</p>
+    <p>(d) \(V\in(0,1)\). \(\{e^{-m}\le v\}=\{m\ge-\ln v\}\) (one flip). \(m\sim\text{Exp}(4)\), so \(F_V(v)=e^{4\ln v}=v^4\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">5</div><div class="body">
+  <span class="pts">10 points</span>
+  <p>\(X\sim\text{Unif}(-1,1)\) and \(Y\sim\text{Unif}(0,1)\) are independent.</p>
+  <ol>
+    <li>Find \(P(Y/X\ge2)\).</li>
+    <li>Find \(P(XY>-\tfrac14)\).</li>
+    <li>Find \(P(X^2&lt;Y)\).</li>
+    <li>Explain why \(\{X/Y\le a\}=\{X\le aY\}\) here, but \(\{Y/X\le a\}\ne\{Y\le aX\}\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>The joint density is \(\frac12\) on \((-1,1)\times(0,1)\).</p>
+    <p>(a) If \(X>0\): \(Y\ge2X\), i.e. \(X\le Y/2\): \(\int_0^1\frac12\cdot\frac y2\,dy=\frac18\). If \(X&lt;0\): multiplying by \(X\) flips, giving \(Y\le2X&lt;0\), which is impossible. Answer \(\frac18\).</p>
+    <p>(b) Complement \(XY\le-\frac14\) needs \(X&lt;0\); dividing by \(Y>0\) keeps: \(X\le-\frac1{4Y}\), possible only when \(Y\ge\frac14\). \(\int_{1/4}^1\frac12\left(1-\frac1{4y}\right)dy=\frac38-\frac{\ln4}8=0.2017\). Answer \(0.7983\).</p>
+    <p>(c) Two-sided: \(-\sqrt Y&lt;X&lt;\sqrt Y\). \(\int_0^1\frac12\cdot2\sqrt y\,dy=\frac23\).</p>
+    <p>(d) \(Y\) is always positive, so multiplying by it keeps the direction. \(X\) can be negative, so multiplying by it flips the direction on half the space.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">6</div><div class="body">
+  <span class="pts">10 points</span>
+  <p>\(X\sim\text{Unif}(0,3)\) and \(Y=(2-X)^2\).</p>
+  <ol>
+    <li>Find the range of \(Y\).</li>
+    <li>Find the CDF of \(Y\). (Expect cases.)</li>
+    <li>Find the density of \(Y\).</li>
+    <li>Find \(P(Y>2)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(2-X\in(-1,2)\), so \(Y\in[0,4)\).</p>
+    <p>(b) \(\{(2-X)^2\le y\}=\{2-\sqrt y\le X\le2+\sqrt y\}\), intersected with \((0,3)\). For \(0&lt;y&lt;1\): both ends lie inside, \(F_Y=\frac{2\sqrt y}3\). For \(1\le y&lt;4\): the right end \(2+\sqrt y\ge3\) is cut off, giving \((2-\sqrt y,3)\) and \(F_Y=\frac{1+\sqrt y}3\). (Check: both give \(\frac23\) at \(y=1\), and the second gives 1 at \(y=4\).)</p>
+    <p>(c) \(f_Y=\frac1{3\sqrt y}\) on \((0,1)\); \(\frac1{6\sqrt y}\) on \((1,4)\).</p>
+    <p>(d) \(1-\frac{1+\sqrt2}3=0.1953\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">7</div><div class="body">
+  <span class="pts">10 points</span>
+  <p>\(X\sim\text{Unif}(0,2)\) and \(Y\sim\text{Unif}(0,3)\) are independent. Let \(S=X+Y\).</p>
+  <ol>
+    <li>Write the convolution integral for \(f_S(a)\) and turn every support condition into an inequality on \(y\).</li>
+    <li>Find \(f_S\) in cases.</li>
+    <li>Find \(P(S>4)\).</li>
+    <li>Check part (c) with a picture of the rectangle.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(f_S(a)=\int\frac12\,\mathbf 1\{0&lt;a-y&lt;2\}\cdot\frac13\,\mathbf 1\{0&lt;y&lt;3\}\,dy\). Solving \(0&lt;a-y&lt;2\) for \(y\) (the minus sign flips): \(a-2&lt;y&lt;a\). So \(\max(0,a-2)&lt;y&lt;\min(3,a)\).</p>
+    <p>(b) \(0&lt;a&lt;2\): \(\frac a6\). \(2\le a&lt;3\): \(\frac{2}{6}=\frac13\). \(3\le a&lt;5\): \(\frac{5-a}6\).</p>
+    <p>(c) \(\int_4^5\frac{5-a}6da=\frac1{12}\).</p>
+    <p>(d) \(\{x+y>4\}\) is the corner triangle with legs 1 and 1, area \(\frac12\), out of total area 6: \(\frac1{12}\). ✓</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">8</div><div class="body">
+  <span class="pts">10 points</span>
+  <p>\((X,Y)\) has joint density \(f(x,y)=c\,y^2e^{-y(x+2)}\) for \(x>0,\ y>0\).</p>
+  <ol>
+    <li>Find \(c\). (Integrate over \(x\) first.)</li>
+    <li>Find \(f_X(x)\) using the substitution \(u=y(x+2)\); show how the limits and \(dy\) change.</li>
+    <li>Find \(E[Y\mid X=x]\).</li>
+    <li>Find \(E[Y]\) from part (c), and check it against \(f_Y\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(\int_0^\infty e^{-yx}dx=\frac1y\), so the total is \(c\int_0^\infty ye^{-2y}dy=\frac c4\), giving \(c=4\).</p>
+    <p>(b) \(u=y(x+2)\), \(dy=\frac{du}{x+2}\); \(y=0\to u=0\), \(y=\infty\to u=\infty\) (since \(x+2>0\)). \(f_X(x)=\frac4{(x+2)^3}\int_0^\infty u^2e^{-u}du=\frac8{(x+2)^3}\), \(x>0\).</p>
+    <p>(c) \(f(y\mid x)=\frac{(x+2)^3}2y^2e^{-y(x+2)}\), a \(\text{Gamma}(3,x+2)\) density: \(E[Y\mid X=x]=\frac3{x+2}\).</p>
+    <p>(d) \(E[Y]=\int_0^\infty\frac3{x+2}\cdot\frac8{(x+2)^3}dx=24\cdot\frac13\cdot2^{-3}=1\). Directly: \(f_Y(y)=4y^2e^{-2y}\cdot\frac1y=4ye^{-2y}\), \(\text{Gamma}(2,2)\), mean 1. ✓</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">9</div><div class="body">
+  <span class="pts">10 points</span>
+  <p>\(X,Y\) are iid \(\text{Exp}(1)\). Let \(U=X-Y\) and \(V=Y\).</p>
+  <ol>
+    <li>Find the inverse transformation and the Jacobian.</li>
+    <li>Translate \(x>0\), \(y>0\) into the support of \((U,V)\). Sketch it.</li>
+    <li>Find the density of \(U\). (The lower limit for \(v\) depends on the sign of \(u\).)</li>
+    <li>Find \(P(|X-Y|>1)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(x=u+v\), \(y=v\); \(|J|=1\). \(f_{U,V}=e^{-(u+v)}e^{-v}=e^{-u-2v}\).</p>
+    <p>(b) \(y>0\iff v>0\); \(x>0\iff v>-u\). So \(v>\max(0,-u)\), with \(u\) any real number: the region above both the line \(v=0\) and the line \(v=-u\).</p>
+    <p>(c) \(u\ge0\): \(\int_0^\infty e^{-u-2v}dv=\frac12e^{-u}\). \(u&lt;0\): \(\int_{-u}^\infty e^{-u-2v}dv=\frac12e^{-u}e^{2u}=\frac12e^{u}\). So \(f_U(u)=\frac12e^{-|u|}\) (Laplace).</p>
+    <p>(d) \(2\int_1^\infty\frac12e^{-u}du=e^{-1}=0.3679\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">10</div><div class="body">
+  <span class="pts">10 points</span>
+  <p>\((X,Y)\) has density \(f(x,y)=c\,e^{-x^2}\) for \(0&lt;y&lt;x\). You may use \(\int_0^\infty x^2e^{-x^2}dx=\frac{\sqrt\pi}4\) and \(\int_0^\infty x^3e^{-x^2}dx=\frac12\).</p>
+  <ol>
+    <li>Find \(c\) and \(f_X\), choosing the order of integration that works.</li>
+    <li>Find the conditional distribution of \(Y\) given \(X=x\), and \(E[Y\mid X]\).</li>
+    <li>Find \(E[Y]\) in two ways: by a double integral with \(x\) outside, and by the tower property. Why not use \(f_Y\)?</li>
+    <li>Find \(\text{Cov}(X,Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) With \(x\) outside: \(\int_0^\infty e^{-x^2}\cdot x\,dx=\frac12\), so \(c=2\) and \(f_X(x)=2xe^{-x^2}\), \(x>0\).</p>
+    <p>(b) \(f(y\mid x)=\frac{2e^{-x^2}}{2xe^{-x^2}}=\frac1x\) on \((0,x)\): \(\text{Unif}(0,x)\), so \(E[Y\mid X]=X/2\).</p>
+    <p>(c) \(\int_0^\infty2e^{-x^2}\left(\int_0^xy\,dy\right)dx=\int_0^\infty x^2e^{-x^2}dx=\frac{\sqrt\pi}4\). Tower: \(E[X]=\int_0^\infty2x^2e^{-x^2}dx=\frac{\sqrt\pi}2\), so \(E[Y]=E[X]/2=\frac{\sqrt\pi}4\). \(f_Y(y)=2\int_y^\infty e^{-x^2}dx\) has no elementary form.</p>
+    <p>(d) \(E[XY]=E\big[X\,E[Y\mid X]\big]=E[X^2]/2=\frac12\int_0^\infty2x^3e^{-x^2}dx=\frac12\). \(\text{Cov}=\frac12-\frac{\sqrt\pi}2\cdot\frac{\sqrt\pi}4=\frac12-\frac\pi8=0.1073\).</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>
