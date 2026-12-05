@@ -114,18 +114,18 @@ footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule)
 
 <div class="problem"><div class="num">1</div><div class="body">
   <span class="pts">16 points</span>
-  <p>Let \(X\) be a standard normal random variable and \(Y=X^2\).</p>
+  <p>A point is chosen uniformly at random inside a ball of radius 2. Let \(R\) be its distance from the centre. The plane through the point, perpendicular to the line from the centre to the point, cuts the ball in a disc of area \(A=\pi(4-R^2)\).</p>
   <ol>
-    <li>Find the probability density function of \(Y\).</li>
-    <li>Find the MGF of \(Y\), stating where it is defined.</li>
-    <li>Compute \(E[Y]\) and \(\text{Var}(Y)\) from the MGF.</li>
-    <li>Let \(X_1,X_2\) be iid \(N(0,1)\) and \(S=X_1^2+X_2^2\). Use MGFs to identify the distribution of \(S\), and compute \(P(S>2)\).</li>
+    <li>Find the CDF and the density of \(R\).</li>
+    <li>Find the density of \(A\), stating where it is positive.</li>
+    <li>Find \(E[A]\) in two ways: from the density of \(A\), and from the density of \(R\).</li>
+    <li>Find \(P(A>2\pi)\) and the median of \(A\).</li>
   </ol>
   <details><summary>Solution</summary>
-    <p>(a) \(g(x)=x^2\) is not one-to-one, so use the CDF: \(F_Y(y)=P(-\sqrt y\le X\le\sqrt y)=2\Phi(\sqrt y)-1\). Differentiating, \(f_Y(y)=\dfrac{\phi(\sqrt y)}{\sqrt y}=\dfrac{1}{\sqrt{2\pi y}}e^{-y/2}\,I_{(0,\infty)}(y)\).</p>
-    <p>(b) \(M_Y(t)=E[e^{tX^2}]=\int_{-\infty}^\infty\frac1{\sqrt{2\pi}}e^{-x^2(1-2t)/2}dx=(1-2t)^{-1/2}\) for \(t&lt;\frac12\) (the integrand is \((1-2t)^{-1/2}\) times a normal density with variance \(\frac1{1-2t}\)).</p>
-    <p>(c) \(M'=(1-2t)^{-3/2}\Rightarrow E[Y]=1\); \(M''=3(1-2t)^{-5/2}\Rightarrow E[Y^2]=3\); \(\text{Var}(Y)=2\).</p>
-    <p>(d) \(M_S(t)=(1-2t)^{-1}=\dfrac{1/2}{1/2-t}\), the MGF of \(\text{Exp}(\lambda=\tfrac12)\). By uniqueness \(S\sim\text{Exp}(1/2)\), and \(P(S>2)=e^{-1}=0.3679\). (This is the chance that a standard bivariate normal point falls outside the circle of radius \(\sqrt2\).)</p>
+    <p>(a) Volume ratio: \(F_R(r)=\dfrac{\frac43\pi r^3}{\frac43\pi 2^3}=\dfrac{r^3}{8}\) for \(0\le r\le2\), so \(f_R(r)=\dfrac{3r^2}{8}\,I_{(0,2)}(r)\).</p>
+    <p>(b) \(A\) runs from \(0\) (at \(R=2\)) to \(4\pi\) (at \(R=0\)), and it <em>decreases</em> in \(R\), so the inequality flips. For \(0&lt;a&lt;4\pi\): \(F_A(a)=P\left(\pi(4-R^2)\le a\right)=P\left(R^2\ge4-\tfrac a\pi\right)=P\left(R\ge\sqrt{4-a/\pi}\right)=1-\dfrac{(4-a/\pi)^{3/2}}{8}\). Differentiating, \(f_A(a)=\dfrac{3}{16\pi}\sqrt{4-\dfrac a\pi}\;I_{(0,4\pi)}(a)\).</p>
+    <p>(c) From the density of \(A\), substitute \(u=4-a/\pi\): \(E[A]=\int_0^{4\pi}a\,\frac{3}{16\pi}\sqrt{4-a/\pi}\,da=\frac{3\pi}{16}\int_0^4(4-u)\sqrt u\,du=\frac{3\pi}{16}\left(\frac{64}3-\frac{64}5\right)=\frac{8\pi}5\). From \(R\): \(E[R^2]=\int_0^2r^2\frac{3r^2}8dr=\frac{12}5\), so \(E[A]=\pi\left(4-\frac{12}5\right)=\frac{8\pi}5=5.0265\).</p>
+    <p>(d) \(P(A>2\pi)=P(R^2&lt;2)=\dfrac{(\sqrt2)^3}{8}=2^{-3/2}=0.3536\). Median: \(1-\dfrac{(4-m/\pi)^{3/2}}8=\dfrac12\Rightarrow(4-m/\pi)^{3/2}=4\Rightarrow4-m/\pi=4^{2/3}=2.5198\), so \(m=\pi(1.4802)=4.6501\).</p>
   </details>
 </div></div>
 
@@ -182,7 +182,7 @@ footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule)
   <details><summary>Solution</summary>
     <p>(a) \(E[T\mid\Lambda]=1/\Lambda\). \(E[1/\Lambda]=\int_0^\infty\frac1\lambda\cdot\frac12\lambda^2e^{-\lambda}d\lambda=\frac12\).</p>
     <p>(b) \(\text{Var}(T\mid\Lambda)=1/\Lambda^2\), \(E[1/\Lambda^2]=\int_0^\infty\frac12e^{-\lambda}d\lambda=\frac12\). \(\text{Var}(E[T\mid\Lambda])=\frac12-\frac14=\frac14\). \(\text{Var}(T)=\frac12+\frac14=\frac34\).</p>
-    <p>(c) \(P(T>t)=E[P(T>t\mid\Lambda)]=E[e^{-\Lambda t}]=M_\Lambda(-t)\). \(\Lambda\sim\text{Gamma}(3,1)\) has \(M_\Lambda(s)=(1-s)^{-3}\), so \(P(T>t)=(1+t)^{-3}\) and \(P(T>1)=\frac18\).</p>
+    <p>(c) \(P(T>t)=E[P(T>t\mid\Lambda)]=E[e^{-\Lambda t}]=M_\Lambda(-t)\). With the hint, \(M_\Lambda(s)=\int_0^\infty e^{s\lambda}\tfrac12\lambda^2e^{-\lambda}d\lambda=\tfrac12\cdot\dfrac{2!}{(1-s)^3}=(1-s)^{-3}\) for \(s&lt;1\), so \(P(T>t)=(1+t)^{-3}\) and \(P(T>1)=\frac18\).</p>
     <p>(d) \(f(\lambda\mid T=1)\propto\lambda e^{-\lambda}\cdot\frac12\lambda^2e^{-\lambda}\propto\lambda^3e^{-2\lambda}\): \(\text{Gamma}(4,2)\), with mean \(4/2=2\).</p>
   </details>
 </div></div>

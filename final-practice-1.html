@@ -96,7 +96,15 @@ footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule)
     <li>Closed book and closed notes. A calculator is allowed (no phones or tablets), plus two formula sheets (letter size, front and back), as on the real final.</li>
     <li>Time limit: 2 hours. The total is 100 points.</li>
     <li>Show all necessary work and justify your answers. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+    <li>Some standard normal values are below; you will not need all of them.</li>
   </ul>
+  <span class="label">Standard normal CDF</span>
+  <div class="tablewrap">
+  <table>
+    <tr><th>z</th><td>0.50</td><td>0.58</td><td>0.71</td><td>1.00</td><td>1.73</td><td>1.96</td></tr>
+    <tr><th>Φ(z)</th><td>0.6915</td><td>0.7190</td><td>0.7611</td><td>0.8413</td><td>0.9582</td><td>0.9750</td></tr>
+  </table>
+  </div>
 
 </section>
 
@@ -141,24 +149,24 @@ footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule)
     <p>(d) \(E[Y]=\frac45\), \(E[Y^2]=\frac23\), \(\text{Var}(Y)=\frac2{75}\). \(\text{Var}(X)=E\!\left[\frac{Y^2}{18}\right]+\text{Var}\!\left(\frac{2Y}3\right)=\frac1{27}+\frac49\cdot\frac2{75}=\frac{25}{675}+\frac{8}{675}=\frac{11}{225}\). Directly: \(E[X]=\int_0^14x^2(1-x^2)dx=\frac8{15}\), \(E[X^2]=\frac13\), \(\text{Var}(X)=\frac13-\frac{64}{225}=\frac{11}{225}\).</p>
     <p>(e) \(E[XY]=E[Y\,E[X\mid Y]]=\frac23E[Y^2]=\frac49\). \(\text{Cov}=\frac49-\frac8{15}\cdot\frac45=\frac4{225}\). \(\text{Corr}=\dfrac{4/225}{\sqrt{(11/225)(6/225)}}=\dfrac4{\sqrt{66}}\approx0.4924\).</p>
     <p>(f) The region is \(0&lt;x&lt;\frac12\), \(x&lt;y&lt;1-x\): \(\int_0^{1/2}4x\left[(1-x)^2-x^2\right]dx=\int_0^{1/2}4x(1-2x)\,dx=4\left(\frac18-\frac1{12}\right)=\frac16\).</p>
-    <p>(g) Slope \(b=\text{Cov}/\text{Var}(Y)=\frac{4/225}{2/75}=\frac23\); intercept \(E[X]-bE[Y]=\frac8{15}-\frac8{15}=0\). So \(\hat X=\frac23Y\), which is exactly \(E[X\mid Y]\): the best predictor is already linear. MSE \(=E[\text{Var}(X\mid Y)]=\frac1{27}\) (check: \(\text{Var}(X)(1-\rho^2)=\frac{11}{225}\cdot\frac{50}{66}=\frac1{27}\)).</p>
+    <p>(g) Slope \(b=\text{Cov}/\text{Var}(Y)=\frac{4/225}{2/75}=\frac23\); intercept \(E[X]-bE[Y]=\frac8{15}-\frac8{15}=0\). So \(\hat X=\frac23Y\), which is exactly \(E[X\mid Y]\): the best MSE predictor is already linear. MSE \(=E[\text{Var}(X\mid Y)]=\frac1{27}\) (check: \(\text{Var}(X)(1-\rho^2)=\frac{11}{225}\cdot\frac{50}{66}=\frac1{27}\)).</p>
   </details>
 </div></div>
 
 <div class="problem"><div class="num">3</div><div class="body">
   <span class="pts">14 points</span>
-  <p>\(X\) has MGF \(M_X(t)=(1-3t)^{-2}\) and \(Y\), independent of \(X\), has MGF \(M_Y(t)=(1-3t)^{-3}\), both for \(t&lt;1/3\). Let \(S=X+Y\).</p>
+  <p>The pair \((X,Y)\) has joint moment generating function \(M(s,t)=E\left[e^{sX+tY}\right]=\exp\left\{s+2t+\tfrac12\left(s^2+2st+4t^2\right)\right\}\) for all real \(s,t\).</p>
   <ol>
-    <li>Identify the distributions of \(X\) and \(Y\).</li>
-    <li>Find the MGF of \(S\) and identify its distribution.</li>
-    <li>Compute \(E[S]\) and \(\text{Var}(S)\) from the MGF.</li>
-    <li>Compute \(P(S>6)\).</li>
+    <li>Find the MGFs of \(X\) and \(Y\) and identify their distributions.</li>
+    <li>Are \(X\) and \(Y\) independent? Find \(\text{Cov}(X,Y)\) from \(M\), and \(\rho(X,Y)\).</li>
+    <li>Find the MGF of \(U=2X-Y+1\) and identify the distribution of \(U\).</li>
+    <li>Find the constant \(a\) for which \(X\) and \(Y-aX\) are independent, and use it to find \(P(Y>X)\).</li>
   </ol>
   <details><summary>Solution</summary>
-    <p>(a) \((1-3t)^{-1}=\frac{1/3}{1/3-t}\) is the MGF of \(\text{Exp}(\lambda=1/3)\) (mean 3). So \(X\sim\text{Gamma}(2,\tfrac13)\), a sum of 2 independent such exponentials, and \(Y\sim\text{Gamma}(3,\tfrac13)\).</p>
-    <p>(b) \(M_S(t)=(1-3t)^{-5}\); by uniqueness \(S\sim\text{Gamma}(5,\tfrac13)\).</p>
-    <p>(c) \(M_S'(t)=15(1-3t)^{-6}\Rightarrow E[S]=15\). \(M_S''(t)=270(1-3t)^{-7}\Rightarrow E[S^2]=270\). \(\text{Var}(S)=270-225=45\).</p>
-    <p>(d) \(S>6\) means fewer than 5 events by time 6 in a rate-\(\tfrac13\) Poisson process, i.e. \(\text{Po}(2)\le4\): \(e^{-2}\left(1+2+2+\tfrac43+\tfrac23\right)=7e^{-2}=0.9473\).</p>
+    <p>(a) \(M_X(s)=M(s,0)=e^{s+s^2/2}\), the MGF of \(N(1,1)\). \(M_Y(t)=M(0,t)=e^{2t+2t^2}\), the MGF of \(N(2,4)\). By uniqueness, \(X\sim N(1,1)\) and \(Y\sim N(2,4)\).</p>
+    <p>(b) \(M_X(s)M_Y(t)=e^{s+2t+s^2/2+2t^2}\), which differs from \(M(s,t)\) by the factor \(e^{st}\). The joint MGF does not factor, so \(X\) and \(Y\) are not independent. Write \(M=e^{h}\) with \(h=s+2t+\frac12(s^2+2st+4t^2)\). Then \(\frac{\partial^2M}{\partial s\,\partial t}=e^h\left(h_sh_t+h_{st}\right)=e^h\left[(1+s+t)(2+s+4t)+1\right]\), which is \(3\) at \((0,0)\). So \(E[XY]=3\), \(\text{Cov}(X,Y)=3-1\cdot2=1\) and \(\rho=\dfrac{1}{1\cdot2}=\dfrac12\).</p>
+    <p>(c) \(M_U(t)=E[e^{t(2X-Y+1)}]=e^{t}M(2t,-t)=e^t\exp\left\{2t-2t+\tfrac12(4t^2-4t^2+4t^2)\right\}=e^{t+2t^2}\). So \(U\sim N(1,4)\). Check: \(E[U]=2-2+1=1\), \(\text{Var}(U)=4(1)+4-2\cdot2\cdot1=4\).</p>
+    <p>(d) The joint MGF of \((X,\,Y-aX)\) is \(E[e^{sX+t(Y-aX)}]=M(s-at,\,t)\). Its exponent has the cross term \(\tfrac12\left(-2a+2\right)st=(1-a)st\), and every other term involves only \(s\) or only \(t\). So it factors exactly when \(a=1\): \(M(s-t,t)=e^{s+s^2/2}\cdot e^{t+3t^2/2}\). Then \(X\) and \(Y-X\) are independent, and \(Y-X\sim N(1,3)\). \(P(Y>X)=P(Y-X>0)=\Phi\left(\tfrac1{\sqrt3}\right)=\Phi(0.58)=0.7190\).</p>
   </details>
 </div></div>
 
@@ -203,7 +211,7 @@ footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule)
     <li>Find \(E[Y]\) and \(\text{Var}(Y)\) by conditioning on \(X\).</li>
     <li>Find \(\text{Cov}(X,Y)\) and \(\text{Corr}(X,Y)\).</li>
     <li>Find \(P(Y=k)\) for \(k=0,\dots,10\), and the conditional density of \(X\) given \(Y=k\).</li>
-    <li>Find the best predictor of \(X\) given \(Y\) and the best linear predictor, and the mean squared error.</li>
+    <li>Find the best MSE predictor of \(X\) given \(Y\) and the best linear predictor, and the mean squared error.</li>
   </ol>
   <details><summary>Solution</summary>
     <p>(a) \(E[Y\mid X]=10X\), \(\text{Var}(Y\mid X)=10X(1-X)\). \(E[Y]=5\). \(\text{Var}(Y)=E[10X(1-X)]+\text{Var}(10X)=10\left(\tfrac12-\tfrac13\right)+\tfrac{100}{12}=10\).</p>

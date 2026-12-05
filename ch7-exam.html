@@ -136,14 +136,14 @@ footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule)
     <li>Find the conditional density of \(Y\) given \(X=x\), and \(E[Y\mid X]\) and \(\text{Var}(Y\mid X)\).</li>
     <li>Use part (a) to find \(E[Y]\) and \(\text{Var}(Y)\).</li>
     <li>Find \(\text{Cov}(X,Y)\) and \(\text{Corr}(X,Y)\).</li>
-    <li>What is the best predictor of \(Y\) based on \(X\), and what is its mean squared error? Is it linear?</li>
+    <li>What is the best MSE predictor of \(Y\) based on \(X\), and what is its mean squared error? Is it linear?</li>
   </ol>
   <details><summary>Solution</summary>
     <p>(a) \(f_X(x)=\int_0^x3x\,dy=3x^2\), \(0&lt;x&lt;1\). So \(f_{Y\mid X}(y\mid x)=3x/3x^2=1/x\) for \(0&lt;y&lt;x\): \(Y\mid X=x\sim\text{Unif}(0,x)\). Hence \(E[Y\mid X]=X/2\) and \(\text{Var}(Y\mid X)=X^2/12\).</p>
     <p>(b) \(E[X]=\int_0^13x^3dx=3/4\), \(E[X^2]=3/5\), \(\text{Var}(X)=3/5-9/16=3/80\). Then \(E[Y]=E[X]/2=3/8\) and</p>
     <p>$$\text{Var}(Y)=E\!\left[\tfrac{X^2}{12}\right]+\text{Var}\!\left(\tfrac X2\right)=\tfrac{1}{20}+\tfrac{3}{320}=\tfrac{19}{320}\approx0.0594.$$</p>
     <p>(c) \(E[XY]=E[X\,E[Y\mid X]]=E[X^2]/2=3/10\). \(\text{Cov}=3/10-(3/4)(3/8)=3/160\). \(\text{Corr}=\dfrac{3/160}{\sqrt{(3/80)(19/320)}}=\dfrac{3}{\sqrt{57}}\approx0.3974\).</p>
-    <p>(d) The best predictor is \(E[Y\mid X]=X/2\), with MSE \(E[\text{Var}(Y\mid X)]=E[X^2]/12=1/20\). It is linear, so it is also the best linear predictor (check: slope \(\text{Cov}/\text{Var}(X)=1/2\), intercept \(3/8-\tfrac12\cdot\tfrac34=0\)).</p>
+    <p>(d) The best MSE predictor is \(E[Y\mid X]=X/2\), with MSE \(E[\text{Var}(Y\mid X)]=E[X^2]/12=1/20\). It is linear, so it is also the best linear predictor (check: slope \(\text{Cov}/\text{Var}(X)=1/2\), intercept \(3/8-\tfrac12\cdot\tfrac34=0\)).</p>
   </details>
 </div></div>
 
@@ -204,13 +204,13 @@ footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule)
   <span class="pts">9 points</span>
   <p>For houses sold in a town, the list price \(X\) and the sale price \(Y\) (thousands of dollars) are bivariate normal with \(\mu_X=500\), \(\sigma_X=100\), \(\mu_Y=480\), \(\sigma_Y=90\) and \(\rho=0.9\). You may use the fact that \(Y-X\) is normal.</p>
   <ol>
-    <li>A house is listed at 600. Give the best predictor of its sale price and the mean squared error of that prediction.</li>
+    <li>A house is listed at 600. Give the best MSE predictor of its sale price and the mean squared error of that prediction.</li>
     <li>For a house listed at 600, find the probability that it sells for more than 600.</li>
     <li>Find the probability that a randomly chosen house sells above its list price.</li>
     <li>Find \(\text{Cov}(X,\,Y-X)\) and \(\text{Corr}(X,\,Y-X)\), and say in words what the sign means.</li>
   </ol>
   <details><summary>Solution</summary>
-    <p>(a) For a bivariate normal pair the best predictor is \(E[Y\mid X=x]=\mu_Y+\rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)=480+0.9(0.9)(100)=561\). MSE \(=\sigma_Y^2(1-\rho^2)=8100(0.19)=1539\) (SD \(39.23\)).</p>
+    <p>(a) For a bivariate normal pair the best MSE predictor is \(E[Y\mid X=x]=\mu_Y+\rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)=480+0.9(0.9)(100)=561\). MSE \(=\sigma_Y^2(1-\rho^2)=8100(0.19)=1539\) (SD \(39.23\)).</p>
     <p>(b) \(Y\mid X=600\sim N(561,1539)\): \(P(Y>600)=1-\Phi(39/39.23)=1-\Phi(0.99)=1-0.8389=0.1611\).</p>
     <p>(c) \(E[Y-X]=-20\); \(\text{Var}(Y-X)=8100+10000-2(0.9)(90)(100)=1900\), SD \(43.59\). \(P(Y-X>0)=1-\Phi(20/43.59)=1-\Phi(0.46)=1-0.6772=0.3228\).</p>
     <p>(d) \(\text{Cov}(X,Y-X)=\text{Cov}(X,Y)-\text{Var}(X)=8100-10000=-1900\). \(\text{Corr}=-1900/(100\times43.59)=-0.4359\). Houses with higher list prices tend to sell further below their list price.</p>
@@ -241,7 +241,7 @@ footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule)
     <li>Find \(E[m]\) and \(E[M]\).</li>
     <li>Find \(\text{Cov}(m,M)\).</li>
     <li>Find \(\text{Corr}(m,M)\).</li>
-    <li>Find \(E[M\mid m]\), the best predictor of \(M\) given \(m\), and its mean squared error.</li>
+    <li>Find \(E[M\mid m]\), the best MSE predictor of \(M\) given \(m\), and its mean squared error.</li>
   </ol>
   <details><summary>Solution</summary>
     <p>(a) \(P(m>a)=(1-a)^2\), so \(E[m]=\int_0^1(1-a)^2da=1/3\). Since \(m+M=X+Y\), \(E[M]=1-1/3=2/3\).</p>
@@ -311,7 +311,7 @@ footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule)
   <ol>
     <li>Find \(\text{Cov}(X,Y)\). Are \(X\) and \(Y\) independent?</li>
     <li>Find the best linear predictor of \(Y\) from \(X\) and its mean squared error.</li>
-    <li>Find the best predictor of \(Y\) from \(X\) and its mean squared error.</li>
+    <li>Find the best MSE predictor of \(Y\) from \(X\) and its mean squared error.</li>
     <li>Find \(\text{Corr}(X^2,Y)\).</li>
   </ol>
   <details><summary>Solution</summary>
