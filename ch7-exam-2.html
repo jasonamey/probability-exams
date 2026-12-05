@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7 Exam B</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Chapter 7 Exam B: Properties of Expectation</h1>
+  <p>12 problems, 100 points, in mixed order with no topic labels. Covers the syllabus sections of Chapter 7 (§7.1–2, §7.4–7) and uses earlier chapters where natural. None of the setups repeat HW 11–12 or Exam A.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Suggested time: about 2.5 hours in one sitting.</li>
+    <li>Show your work. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+    <li>You may use, for a nonnegative integer \(n\) and \(a>0\): \(\displaystyle\int_0^\infty x^ne^{-ax}\,dx=\frac{n!}{a^{n+1}}\).</li>
+    <li>A calculator is enough. Some standard normal values are below; you will not need all of them.</li>
+  </ul>
+  <span class="label">Standard normal CDF</span>
+  <div class="tablewrap">
+  <table>
+    <tr><th>z</th><td>0.50</td><td>1.00</td><td>1.11</td><td>1.25</td><td>1.645</td><td>1.96</td></tr>
+    <tr><th>Φ(z)</th><td>0.6915</td><td>0.8413</td><td>0.8665</td><td>0.8944</td><td>0.9500</td><td>0.9750</td></tr>
+  </table>
+  </div>
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>Eight ski jumpers jump in a random order (all \(8!\) orders equally likely), and all eight distances are different. A jumper <em>takes the lead</em> if their distance beats everyone who jumped before them; the first jumper always takes the lead. Let \(L\) be the number of jumpers who take the lead. You may use the fact that the events \(\{\text{jumper }k\text{ takes the lead}\}\), \(k=1,\dots,8\), are independent.</p>
+  <ol>
+    <li>Find the probability that the \(k\)-th jumper takes the lead.</li>
+    <li>Find \(E[L]\).</li>
+    <li>Find \(\text{Var}(L)\).</li>
+    <li>Find \(P(L=1)\) and the probability that the last jumper wins the competition.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) The best of the first \(k\) jumps is equally likely to be any of those \(k\), so the probability is \(1/k\).</p>
+    <p>(b) \(L=\sum_{k=1}^8I_k\): \(E[L]=\sum_{k=1}^8\frac1k=\frac{761}{280}\approx2.7179\).</p>
+    <p>(c) With independent indicators, \(\text{Var}(L)=\sum_{k=1}^8\frac1k\left(1-\frac1k\right)=\sum\frac1k-\sum\frac1{k^2}=2.7179-1.5274=1.1904\).</p>
+    <p>(d) \(L=1\) exactly when the first jumper is the best: \(1/8\). The last jumper wins with probability \(1/8\) too.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>Pages are typed by a pool of typists whose error rates differ. A randomly chosen typist makes errors at rate \(\Lambda\) per page, where \(\Lambda\sim\text{Unif}(1,3)\) across the pool. Given \(\Lambda=\lambda\), the number of errors \(N\) on a page has a Poisson distribution with mean \(\lambda\).</p>
+  <ol>
+    <li>Find \(E[N]\).</li>
+    <li>Find \(\text{Var}(N)\), and compare it with the variance of a Poisson variable with the same mean.</li>
+    <li>Find \(P(N=0)\).</li>
+    <li>A randomly chosen page has no errors. Find the expected error rate of its typist, \(E[\Lambda\mid N=0]\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(E[N\mid\Lambda]=\Lambda\), so \(E[N]=E[\Lambda]=2\).</p>
+    <p>(b) \(\text{Var}(N)=E[\text{Var}(N\mid\Lambda)]+\text{Var}(E[N\mid\Lambda])=E[\Lambda]+\text{Var}(\Lambda)=2+\tfrac{4}{12}=\tfrac73\approx2.3333\), more than the Poisson value 2. Mixing over typists adds variability.</p>
+    <p>(c) \(P(N=0)=\int_1^3e^{-\lambda}\tfrac12\,d\lambda=\tfrac12(e^{-1}-e^{-3})=0.1590\).</p>
+    <p>(d) \(f(\lambda\mid N=0)=\dfrac{\tfrac12e^{-\lambda}}{P(N=0)}\) on \((1,3)\). Using \(\int_1^3\lambda e^{-\lambda}d\lambda=\big[-(\lambda+1)e^{-\lambda}\big]_1^3=2e^{-1}-4e^{-3}\),</p>
+    <p>$$E[\Lambda\mid N=0]=\frac{2e^{-1}-4e^{-3}}{e^{-1}-e^{-3}}\approx1.6870,$$</p>
+    <p>below the prior mean of 2: a clean page points to a more careful typist.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>Random variables \(X\) and \(Y\) have \(\text{Var}(X)=4\), \(\text{Var}(Y)=9\) and \(\text{Corr}(X,Y)=-0.5\).</p>
+  <ol>
+    <li>Find \(\text{Var}(2X-Y+5)\).</li>
+    <li>Find \(\text{Cov}(X+Y,\,X-Y)\).</li>
+    <li>Find the constant \(a\) for which \(X\) and \(X+aY\) are uncorrelated.</li>
+    <li>Find \(\text{Corr}(X+Y,\,X-Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>\(\text{Cov}(X,Y)=-0.5(2)(3)=-3\).</p>
+    <p>(a) \(4(4)+9-2(2)(-3)=37\). The constant 5 does not matter.</p>
+    <p>(b) \(\text{Var}(X)-\text{Var}(Y)=4-9=-5\) (the cross terms cancel).</p>
+    <p>(c) \(\text{Cov}(X,X+aY)=4+a(-3)=0\Rightarrow a=4/3\).</p>
+    <p>(d) \(\text{Var}(X+Y)=4+9-6=7\), \(\text{Var}(X-Y)=4+9+6=19\). \(\text{Corr}=-5/\sqrt{133}=-0.4336\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">4</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A phone company bills every call as lasting at least one minute: the billed length \(X\) (minutes) has density \(f(x)=2e^{-2(x-1)}\) for \(x>1\).</p>
+  <ol>
+    <li>Find the moment generating function of \(X\) and the values of \(t\) where it is defined.</li>
+    <li>Find \(E[X]\) and \(\text{Var}(X)\) from the MGF.</li>
+    <li>Let \(T\) be the total billed length of three independent calls. Find the MGF of \(T\) and identify the distribution of \(T-3\).</li>
+    <li>Find \(P(T>4.5)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(M(t)=\int_1^\infty e^{tx}2e^{-2(x-1)}dx=2e^{2}\cdot\dfrac{e^{-(2-t)}}{2-t}=\dfrac{2e^{t}}{2-t}\), for \(t&lt;2\).</p>
+    <p>(b) \(M'(t)=\dfrac{2e^t}{2-t}+\dfrac{2e^t}{(2-t)^2}\), so \(M'(0)=1+\tfrac12=\tfrac32\). Differentiating again, \(M''(0)=1+\tfrac12+\tfrac12+\tfrac12=\tfrac52\). \(\text{Var}(X)=\tfrac52-\tfrac94=\tfrac14\). (Indeed \(X=1+\text{Exp}(2)\).)</p>
+    <p>(c) \(M_T(t)=M(t)^3=e^{3t}\left(\dfrac{2}{2-t}\right)^3\). The factor \(\left(\frac2{2-t}\right)^3\) is the MGF of a sum of three independent \(\text{Exp}(2)\), so \(T-3\sim\text{Gamma}(3,\lambda=2)\).</p>
+    <p>(d) \(P(T-3>1.5)\) = P(fewer than 3 events by time 1.5 in a rate-2 Poisson process) \(=e^{-3}\left(1+3+\tfrac{9}{2}\right)=8.5e^{-3}=0.4232\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">5</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>Three men and three women sit in a row of six chairs, with all \(6!\) orders equally likely. Let \(X\) be the number of the five adjacent pairs of seats that are <em>mixed</em> (a man next to a woman).</p>
+  <ol>
+    <li>Find \(E[X]\).</li>
+    <li>Find the probability that seats 1–2 and 2–3 are both mixed pairs, and the probability that seats 1–2 and 3–4 are both mixed pairs.</li>
+    <li>Find \(\text{Var}(X)\).</li>
+    <li>Find \(P(X=5)\) and \(P(X=1)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(P(\text{pair mixed})=2\cdot\tfrac36\cdot\tfrac35=\tfrac35\), so \(E[X]=5\cdot\tfrac35=3\).</p>
+    <p>(b) Overlapping pairs: seats 1–3 must read MWM or WMW: \(2\cdot\tfrac36\cdot\tfrac35\cdot\tfrac24=\tfrac3{10}\). Disjoint pairs: \(\tfrac35\) times the chance that seats 3–4 are mixed from the remaining 2 men and 2 women, \(2\cdot\tfrac24\cdot\tfrac23=\tfrac23\), giving \(\tfrac25\).</p>
+    <p>(c) There are 4 overlapping pairs of indicators and \(\binom52-4=6\) disjoint pairs.</p>
+    <p>$$\text{Var}(X)=5\cdot\tfrac35\cdot\tfrac25+2\left[4\left(\tfrac3{10}-\tfrac9{25}\right)+6\left(\tfrac25-\tfrac9{25}\right)\right]=\tfrac65+2\left[-\tfrac{12}{50}+\tfrac{12}{50}\right]=\tfrac65.$$</p>
+    <p>(d) \(X=5\) means alternating (MWMWMW or WMWMWM): \(2\cdot3!\,3!/6!=1/10\). \(X=1\) means MMMWWW or WWWMMM: also \(1/10\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">6</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>You walk into a bank with two tellers. Both are busy with customers and nobody else is waiting. Service times are independent and exponential with mean 4 minutes; because of memorylessness this also holds for the services already in progress. You go to whichever teller becomes free first.</p>
+  <ol>
+    <li>Find your expected wait before your own service begins.</li>
+    <li>Find the expected time from your arrival until you leave.</li>
+    <li>Find the probability that you leave before the customer who is still at the other teller.</li>
+    <li>Find the expected time from your arrival until all three of you have left.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) The wait is the minimum of two independent \(\text{Exp}(1/4)\), which is \(\text{Exp}(1/2)\): mean 2 minutes.</p>
+    <p>(b) \(2+4=6\) minutes.</p>
+    <p>(c) When your service starts, the other customer's remaining time is again \(\text{Exp}(1/4)\) (memoryless), the same as yours: probability \(1/2\).</p>
+    <p>(d) After the first departure (mean 2), two independent \(\text{Exp}(1/4)\) services are running. The time until both finish is their maximum: \(E[\max]=E[X]+E[Y]-E[\min]=4+4-2=6\). Total \(2+6=8\) minutes.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">7</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>In a population, blood types occur in proportions O 45%, A 40%, B 11%, AB 4%. Forty unrelated donors are typed. Let \(N_O,N_A,N_B,N_{AB}\) be the counts.</p>
+  <ol>
+    <li>Find \(\text{Cov}(N_O,N_A)\) by writing each count as a sum of indicators.</li>
+    <li>Find \(\text{Var}(N_A+N_B)\) in two ways.</li>
+    <li>Find \(\text{Corr}(N_O,N_A)\).</li>
+    <li>Find \(E[N_A\mid N_O=20]\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(N_O=\sum I_i\), \(N_A=\sum J_i\) for donors \(i=1,\dots,40\). \(\text{Cov}(I_i,J_i)=0-0.45(0.40)=-0.18\) (a donor can't be both), and different donors are independent. So \(\text{Cov}=40(-0.18)=-7.2\).</p>
+    <p>(b) Directly: \(N_A+N_B\sim\text{Bin}(40,0.51)\), variance \(40(0.51)(0.49)=9.996\). Or \(9.6+3.916+2(-40\cdot0.40\cdot0.11)=9.6+3.916-3.52=9.996\).</p>
+    <p>(c) \(\text{Var}(N_O)=40(0.45)(0.55)=9.9\), \(\text{Var}(N_A)=9.6\). \(\text{Corr}=-7.2/\sqrt{9.9\times9.6}=-0.7385\).</p>
+    <p>(d) The other 20 donors are non-O, each type A with probability \(0.40/0.55=8/11\): \(E=160/11\approx14.5455\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">8</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>A battery's quality score \(X\) varies from battery to battery and is \(\text{Unif}(0,1)\). Given \(X=x\), the battery's lifetime \(Y\) (years) is exponential with mean \(x\).</p>
+  <ol>
+    <li>Find \(E[Y]\) and \(\text{Var}(Y)\).</li>
+    <li>Find \(\text{Cov}(X,Y)\) and \(\text{Corr}(X,Y)\).</li>
+    <li>Find the best predictor of \(Y\) from \(X\), the best linear predictor, and the mean squared error.</li>
+    <li>Write down the joint density of \((X,Y)\) and find \(P(Y>X)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(E[Y\mid X]=X\), \(\text{Var}(Y\mid X)=X^2\). \(E[Y]=1/2\); \(\text{Var}(Y)=E[X^2]+\text{Var}(X)=\tfrac13+\tfrac1{12}=\tfrac5{12}\).</p>
+    <p>(b) \(E[XY]=E[X\cdot X]=1/3\), \(\text{Cov}=\tfrac13-\tfrac14=\tfrac1{12}\). \(\text{Corr}=\dfrac{1/12}{\sqrt{(1/12)(5/12)}}=\dfrac1{\sqrt5}\approx0.4472\).</p>
+    <p>(c) Best predictor \(E[Y\mid X]=X\). Best linear: slope \((1/12)/(1/12)=1\), intercept \(\tfrac12-\tfrac12=0\), the same line. MSE \(=E[\text{Var}(Y\mid X)]=E[X^2]=1/3\).</p>
+    <p>(d) \(f(x,y)=\tfrac1xe^{-y/x}\) for \(0&lt;x&lt;1,\ y>0\). \(P(Y>X)=\int_0^1P(Y>x\mid X=x)\,dx=\int_0^1e^{-x/x}dx=e^{-1}\approx0.3679\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">9</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>Two friends agree to meet at a café. Each arrives independently at a time uniformly distributed between 12:00 and 1:00. Let \(W\) be how long the first to arrive waits for the other.</p>
+  <ol>
+    <li>Find \(E[W]\) in minutes.</li>
+    <li>Find the standard deviation of \(W\) in minutes.</li>
+    <li>Find the probability that someone waits more than 30 minutes.</li>
+    <li>Find \(E[W\mid W>30\text{ minutes}]\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>Work in hours: \(W=|X-Y|\) with \(X,Y\) iid \(\text{Unif}(0,1)\). \(P(W>w)=(1-w)^2\), so \(f_W(w)=2(1-w)\) on \((0,1)\).</p>
+    <p>(a) \(E[W]=\int_0^12w(1-w)dw=1/3\) hour \(=20\) minutes. (Or \(E[\max]-E[\min]=2/3-1/3\).)</p>
+    <p>(b) \(E[W^2]=E[(X-Y)^2]=\text{Var}(X-Y)=1/6\); \(\text{Var}(W)=1/6-1/9=1/18\). SD \(=0.2357\) hour \(\approx14.14\) minutes.</p>
+    <p>(c) \((1-1/2)^2=1/4\).</p>
+    <p>(d) \(\int_{1/2}^1 2w(1-w)\,dw=\tfrac16\), so \(E[W\mid W>\tfrac12]=\tfrac{1/6}{1/4}=\tfrac23\) hour \(=40\) minutes.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">10</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>In a shooting game a player keeps shooting until her first miss. Each shot goes in with probability 0.6, independently. Each shot that goes in is worth 2 points with probability 0.7 and 3 points with probability 0.3, independently of everything else. Let \(N\) be the number of shots that go in and \(S\) the total score.</p>
+  <ol>
+    <li>Give the distribution of \(N\), its mean and its variance.</li>
+    <li>Find \(E[S]\).</li>
+    <li>Find \(\text{Var}(S)\).</li>
+    <li>Express the MGF of \(S\) in terms of \(M_X(t)=0.7e^{2t}+0.3e^{3t}\). Find \(P(S=0)\) and \(P(S=4)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(P(N=n)=0.6^n(0.4)\), \(n=0,1,2,\dots\) (failures before the first success, with \(p=0.4\)). \(E[N]=0.6/0.4=1.5\), \(\text{Var}(N)=0.6/0.4^2=3.75\).</p>
+    <p>(b) Points per basket: \(\mu=0.7(2)+0.3(3)=2.3\). \(E[S]=E[N]\mu=3.45\).</p>
+    <p>(c) \(\sigma^2=0.7(4)+0.3(9)-2.3^2=0.21\). \(\text{Var}(S)=E[N]\sigma^2+\text{Var}(N)\mu^2=1.5(0.21)+3.75(5.29)=0.315+19.8375=20.1525\).</p>
+    <p>(d) \(M_S(t)=E\big[M_X(t)^N\big]=\sum_{n\ge0}0.4\,(0.6M_X(t))^n=\dfrac{0.4}{1-0.6M_X(t)}\) (where \(0.6M_X(t)&lt;1\)). \(P(S=0)=P(N=0)=0.4\). \(S=4\) only as \(2+2\): \(0.4(0.6)^2(0.7)^2=0.0706\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">11</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>Two fair dice are rolled. Let \(X\) be the number on the first die and \(Y\) the larger of the two numbers.</p>
+  <ol>
+    <li>Find \(E[Y\mid X=x]\) for \(x=1,\dots,6\).</li>
+    <li>Use part (a) to find \(E[Y]\).</li>
+    <li>Find \(\text{Cov}(X,Y)\).</li>
+    <li>Find \(\text{Corr}(X,Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Given \(X=x\), \(Y=x\) if the second die is \(\le x\), otherwise it equals the second die: \(E[Y\mid X=x]=\tfrac16\left(x\cdot x+\sum_{k=x+1}^6k\right)\). This gives \(\tfrac72,\ \tfrac{11}3,\ 4,\ \tfrac92,\ \tfrac{31}6,\ 6\).</p>
+    <p>(b) \(E[Y]=\tfrac16\left(\tfrac72+\tfrac{11}3+4+\tfrac92+\tfrac{31}6+6\right)=\tfrac{161}{36}\approx4.4722\).</p>
+    <p>(c) \(E[XY]=E[X\,E[Y\mid X]]=\tfrac16\left(\tfrac72+\tfrac{22}3+12+18+\tfrac{155}6+36\right)=\tfrac{154}9\). \(\text{Cov}=\tfrac{154}9-\tfrac72\cdot\tfrac{161}{36}=\tfrac{35}{24}\approx1.4583\).</p>
+    <p>(d) \(P(Y=k)=(2k-1)/36\), \(E[Y^2]=791/36\), \(\text{Var}(Y)=2555/1296\approx1.9715\). \(\text{Var}(X)=35/12\). \(\text{Corr}=\dfrac{35/24}{\sqrt{(35/12)(1.9715)}}\approx0.6082\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">12</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A measurement \(X\) has MGF \(M_X(t)=e^{5t+2t^2}\), and an independent measurement \(Y\) has MGF \(M_Y(t)=e^{-t+4.5t^2}\). A quality index is defined as \(U=X-2Y\).</p>
+  <ol>
+    <li>Identify the distributions of \(X\) and \(Y\).</li>
+    <li>Find the MGF of \(U\) and identify its distribution.</li>
+    <li>Find \(E[U]\) and \(\text{Var}(U)\) by differentiating the MGF.</li>
+    <li>Find \(P(U>0)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(N(\mu,\sigma^2)\) has MGF \(e^{\mu t+\sigma^2t^2/2}\). So \(X\sim N(5,4)\), \(Y\sim N(-1,9)\).</p>
+    <p>(b) \(M_U(t)=M_X(t)M_Y(-2t)=e^{5t+2t^2}e^{2t+18t^2}=e^{7t+20t^2}\). By uniqueness, \(U\sim N(7,40)\).</p>
+    <p>(c) \(M'=(7+40t)M\Rightarrow E[U]=7\). \(M''=40M+(7+40t)^2M\Rightarrow E[U^2]=89\). \(\text{Var}(U)=89-49=40\).</p>
+    <p>(d) \(P(U>0)=P(Z>-7/\sqrt{40})=\Phi(1.11)=0.8665\).</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>

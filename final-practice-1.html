@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Practice A</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Final Practice Exam A: Chapters 5–7</h1>
+  <p>6 problems, 100 points, in the format of the sample final: closed book, two formula sheets, 2 hours, with one long multi-part problem. A little harder than the sample. Chapter 8 is not included.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Closed book and closed notes. A calculator is allowed (no phones or tablets), plus two formula sheets (letter size, front and back), as on the real final.</li>
+    <li>Time limit: 2 hours. The total is 100 points.</li>
+    <li>Show all necessary work and justify your answers. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+  </ul>
+
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">14 points</span>
+  <p>Let \(X\) be an exponential random variable with rate 1.</p>
+  <ol>
+    <li>Find the moment generating function \(M_X(t)\) and use it to find \(E[X^n]\) for every positive integer \(n\).</li>
+    <li>Find the probability density function of \(Y=e^{X/2}\).</li>
+    <li>Find \(E[Y]\) in two ways: from the density of \(Y\), and from \(M_X\). Is \(E[Y^2]\) finite?</li>
+    <li>Find \(P(Y>3)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(M_X(t)=\int_0^\infty e^{tx}e^{-x}dx=\dfrac1{1-t}\), \(t&lt;1\). Since \(\frac1{1-t}=\sum_{n\ge0}t^n\) and \(M_X(t)=\sum E[X^n]\frac{t^n}{n!}\), we get \(E[X^n]=n!\).</p>
+    <p>(b) \(y=g(x)=e^{x/2}\) is increasing from \((0,\infty)\) onto \((1,\infty)\), with \(x=2\ln y\) and \(dx/dy=2/y\). By Theorem 5.7.1, \(f_Y(y)=e^{-2\ln y}\cdot\frac2y=\dfrac{2}{y^3}\,I_{(1,\infty)}(y)\).</p>
+    <p>(c) \(\int_1^\infty y\cdot\frac2{y^3}dy=2\), and \(E[e^{X/2}]=M_X(1/2)=2\). \(E[Y^2]=E[e^{X}]=M_X(1)\) does not exist: \(\int_1^\infty\frac2y\,dy=\infty\).</p>
+    <p>(d) \(P(Y>3)=P(X>2\ln3)=e^{-2\ln3}=1/9\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">30 points</span>
+  <p>Random variables \(X\) and \(Y\) have joint density \(f(x,y)=c\,xy\) for \(0&lt;x&lt;y&lt;1\), and 0 otherwise.</p>
+  <ol>
+    <li>Find \(c\) and the marginal densities \(f_X(x)\) and \(f_Y(y)\).</li>
+    <li>Find \(f_{X\mid Y}(x\mid y)\) for \(0&lt;y&lt;1\). Are \(X\) and \(Y\) independent? Justify.</li>
+    <li>Find \(E[X\mid Y]\) and \(\text{Var}(X\mid Y)\).</li>
+    <li>Find \(\text{Var}(X)\) using the conditional variance formula, and check it directly.</li>
+    <li>Find \(\text{Cov}(X,Y)\) and \(\text{Corr}(X,Y)\).</li>
+    <li>Compute \(P(X+Y&lt;1)\).</li>
+    <li>Find the best linear predictor of \(X\) based on \(Y\). Compare it with part (C) and give its mean squared error.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(\int_0^1\int_0^yxy\,dx\,dy=\int_0^1\frac{y^3}2dy=\frac18\), so \(c=8\). \(f_X(x)=\int_x^18xy\,dy=4x(1-x^2)\), \(0&lt;x&lt;1\); \(f_Y(y)=\int_0^y8xy\,dx=4y^3\), \(0&lt;y&lt;1\).</p>
+    <p>(b) \(f_{X\mid Y}(x\mid y)=\dfrac{8xy}{4y^3}=\dfrac{2x}{y^2}\), \(0&lt;x&lt;y\). Not independent: the support \(\{0&lt;x&lt;y&lt;1\}\) is not a product set (equivalently, the conditional density depends on \(y\)).</p>
+    <p>(c) \(E[X\mid Y=y]=\int_0^y\frac{2x^2}{y^2}dx=\frac{2y}3\); \(E[X^2\mid Y=y]=\frac{y^2}2\); \(\text{Var}(X\mid Y=y)=\frac{y^2}2-\frac{4y^2}9=\frac{y^2}{18}\).</p>
+    <p>(d) \(E[Y]=\frac45\), \(E[Y^2]=\frac23\), \(\text{Var}(Y)=\frac2{75}\). \(\text{Var}(X)=E\!\left[\frac{Y^2}{18}\right]+\text{Var}\!\left(\frac{2Y}3\right)=\frac1{27}+\frac49\cdot\frac2{75}=\frac{25}{675}+\frac{8}{675}=\frac{11}{225}\). Directly: \(E[X]=\int_0^14x^2(1-x^2)dx=\frac8{15}\), \(E[X^2]=\frac13\), \(\text{Var}(X)=\frac13-\frac{64}{225}=\frac{11}{225}\).</p>
+    <p>(e) \(E[XY]=E[Y\,E[X\mid Y]]=\frac23E[Y^2]=\frac49\). \(\text{Cov}=\frac49-\frac8{15}\cdot\frac45=\frac4{225}\). \(\text{Corr}=\dfrac{4/225}{\sqrt{(11/225)(6/225)}}=\dfrac4{\sqrt{66}}\approx0.4924\).</p>
+    <p>(f) The region is \(0&lt;x&lt;\frac12\), \(x&lt;y&lt;1-x\): \(\int_0^{1/2}4x\left[(1-x)^2-x^2\right]dx=\int_0^{1/2}4x(1-2x)\,dx=4\left(\frac18-\frac1{12}\right)=\frac16\).</p>
+    <p>(g) Slope \(b=\text{Cov}/\text{Var}(Y)=\frac{4/225}{2/75}=\frac23\); intercept \(E[X]-bE[Y]=\frac8{15}-\frac8{15}=0\). So \(\hat X=\frac23Y\), which is exactly \(E[X\mid Y]\): the best predictor is already linear. MSE \(=E[\text{Var}(X\mid Y)]=\frac1{27}\) (check: \(\text{Var}(X)(1-\rho^2)=\frac{11}{225}\cdot\frac{50}{66}=\frac1{27}\)).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">14 points</span>
+  <p>\(X\) has MGF \(M_X(t)=(1-3t)^{-2}\) and \(Y\), independent of \(X\), has MGF \(M_Y(t)=(1-3t)^{-3}\), both for \(t&lt;1/3\). Let \(S=X+Y\).</p>
+  <ol>
+    <li>Identify the distributions of \(X\) and \(Y\).</li>
+    <li>Find the MGF of \(S\) and identify its distribution.</li>
+    <li>Compute \(E[S]\) and \(\text{Var}(S)\) from the MGF.</li>
+    <li>Compute \(P(S>6)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \((1-3t)^{-1}=\frac{1/3}{1/3-t}\) is the MGF of \(\text{Exp}(\lambda=1/3)\) (mean 3). So \(X\sim\text{Gamma}(2,\tfrac13)\), a sum of 2 independent such exponentials, and \(Y\sim\text{Gamma}(3,\tfrac13)\).</p>
+    <p>(b) \(M_S(t)=(1-3t)^{-5}\); by uniqueness \(S\sim\text{Gamma}(5,\tfrac13)\).</p>
+    <p>(c) \(M_S'(t)=15(1-3t)^{-6}\Rightarrow E[S]=15\). \(M_S''(t)=270(1-3t)^{-7}\Rightarrow E[S^2]=270\). \(\text{Var}(S)=270-225=45\).</p>
+    <p>(d) \(S>6\) means fewer than 5 events by time 6 in a rate-\(\tfrac13\) Poisson process, i.e. \(\text{Po}(2)\le4\): \(e^{-2}\left(1+2+2+\tfrac43+\tfrac23\right)=7e^{-2}=0.9473\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">4</div><div class="body">
+  <span class="pts">14 points</span>
+  <p>Ten friends each pick one of five restaurants for lunch, independently and uniformly at random. Let \(E\) be the number of restaurants that none of them picks.</p>
+  <ol>
+    <li>Find \(E[E]\).</li>
+    <li>Find \(\text{Var}(E)\).</li>
+    <li>Find the expected number of restaurants picked by exactly two friends.</li>
+    <li>Find the expected number of pairs of friends who pick the same restaurant. Why does this calculation not need independence between pairs?</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(E=\sum_{j=1}^5I_j\) with \(P(I_j=1)=(4/5)^{10}=0.107374\). \(E[E]=5(0.8)^{10}=0.5369\).</p>
+    <p>(b) \(P(I_jI_k=1)=(3/5)^{10}=0.006047\). \(\text{Var}(E)=5p(1-p)+2\binom52\left[(0.6)^{10}-p^2\right]=0.4792-0.1097=0.3696\).</p>
+    <p>(c) \(5\binom{10}{2}\left(\tfrac15\right)^2\left(\tfrac45\right)^8=1.5099\).</p>
+    <p>(d) \(\binom{10}2\cdot\frac15=9\). Linearity of expectation holds for any indicators, dependent or not.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">5</div><div class="body">
+  <span class="pts">14 points</span>
+  <p>An insurer receives \(N\) claims in a month, where \(N\) is Poisson with mean 3. Claim sizes \(X_1,X_2,\dots\) (thousands of dollars) are independent exponentials with mean 2, independent of \(N\). Let \(S=X_1+\dots+X_N\) (with \(S=0\) if \(N=0\)).</p>
+  <ol>
+    <li>Find \(E[S]\) by conditioning on \(N\).</li>
+    <li>Find \(\text{Var}(S)\) using the conditional variance formula.</li>
+    <li>Show that \(M_S(t)=\exp\{3(M_X(t)-1)\}\), write it explicitly, and use it to check \(E[S]\).</li>
+    <li>Find \(P(S=0)\). Is \(S\) a continuous random variable?</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(E[S\mid N]=2N\), so \(E[S]=6\).</p>
+    <p>(b) \(\text{Var}(S\mid N)=4N\). \(\text{Var}(S)=E[4N]+\text{Var}(2N)=12+12=24\).</p>
+    <p>(c) \(E[e^{tS}\mid N=n]=M_X(t)^n\) with \(M_X(t)=\frac1{1-2t}\), \(t&lt;\frac12\). So \(M_S(t)=\sum_ne^{-3}\frac{3^n}{n!}M_X(t)^n=e^{3(M_X(t)-1)}=\exp\!\left\{\dfrac{6t}{1-2t}\right\}\). Then \(M_S'(0)=\frac{d}{dt}\frac{6t}{1-2t}\Big|_0=6\). ✓</p>
+    <p>(d) \(P(S=0)=P(N=0)=e^{-3}=0.0498\). \(S\) has an atom at 0 and a density on \((0,\infty)\): its distribution is mixed, not continuous.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">6</div><div class="body">
+  <span class="pts">14 points</span>
+  <p>A new player's free-throw success probability \(X\) is unknown and is modelled as \(\text{Unif}(0,1)\). Given \(X=x\), she makes \(Y\) of her next 10 shots, with \(Y\sim\text{Bin}(10,x)\). You may use \(\int_0^1p^a(1-p)^b\,dp=\dfrac{a!\,b!}{(a+b+1)!}\).</p>
+  <ol>
+    <li>Find \(E[Y]\) and \(\text{Var}(Y)\) by conditioning on \(X\).</li>
+    <li>Find \(\text{Cov}(X,Y)\) and \(\text{Corr}(X,Y)\).</li>
+    <li>Find \(P(Y=k)\) for \(k=0,\dots,10\), and the conditional density of \(X\) given \(Y=k\).</li>
+    <li>Find the best predictor of \(X\) given \(Y\) and the best linear predictor, and the mean squared error.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(E[Y\mid X]=10X\), \(\text{Var}(Y\mid X)=10X(1-X)\). \(E[Y]=5\). \(\text{Var}(Y)=E[10X(1-X)]+\text{Var}(10X)=10\left(\tfrac12-\tfrac13\right)+\tfrac{100}{12}=10\).</p>
+    <p>(b) \(E[XY]=E[X\cdot10X]=\tfrac{10}3\); \(\text{Cov}=\tfrac{10}3-\tfrac12(5)=\tfrac56\). \(\text{Corr}=\dfrac{5/6}{\sqrt{(1/12)(10)}}=0.9129\).</p>
+    <p>(c) \(P(Y=k)=\binom{10}k\frac{k!\,(10-k)!}{11!}=\frac1{11}\) for every \(k\). \(f(x\mid k)=\dfrac{11!}{k!\,(10-k)!}x^k(1-x)^{10-k}\), \(0&lt;x&lt;1\).</p>
+    <p>(d) \(E[X\mid Y=k]=\dfrac{11!}{k!(10-k)!}\cdot\dfrac{(k+1)!(10-k)!}{12!}=\dfrac{k+1}{12}\). Best linear: slope \(\text{Cov}/\text{Var}(Y)=\frac{5/6}{10}=\frac1{12}\), intercept \(\frac12-\frac5{12}=\frac1{12}\), so \(\hat X=\frac{Y+1}{12}\), the same. MSE \(=\text{Var}(X)(1-\rho^2)=\frac1{12}\left(1-\frac{10}{12}\right)=\frac1{72}\approx0.0139\).</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>

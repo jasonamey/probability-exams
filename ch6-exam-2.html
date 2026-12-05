@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6 Exam B</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Chapter 6 Exam B: Jointly Distributed Random Variables</h1>
+  <p>12 problems, 100 points, in mixed order with no topic labels. Uses only Chapter 6 and earlier tools. None of the setups repeat the Chapter 6 notes examples, HW 9–10 or Exam A.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Suggested time: about 2.5 hours in one sitting.</li>
+    <li>Show your work. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+    <li>You may use, for a nonnegative integer \(n\) and \(a>0\): \(\displaystyle\int_0^\infty x^ne^{-ax}\,dx=\frac{n!}{a^{n+1}}\).</li>
+    <li>A calculator is enough. Some standard normal values are below; you will not need all of them.</li>
+  </ul>
+  <span class="label">Standard normal CDF</span>
+  <div class="tablewrap">
+  <table>
+    <tr><th>z</th><td>0.50</td><td>0.74</td><td>0.93</td><td>1.00</td><td>1.25</td><td>1.28</td><td>1.40</td><td>1.50</td><td>1.645</td><td>1.96</td></tr>
+    <tr><th>Φ(z)</th><td>0.6915</td><td>0.7704</td><td>0.8238</td><td>0.8413</td><td>0.8944</td><td>0.8997</td><td>0.9192</td><td>0.9332</td><td>0.9500</td><td>0.9750</td></tr>
+  </table>
+  </div>
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>An urn holds 3 red, 2 white and 1 blue ball. Two balls are drawn without replacement. Let \(X\) be the number of red balls and \(Y\) the number of white balls drawn.</p>
+  <ol>
+    <li>Find the joint PMF of \(X\) and \(Y\) as a table.</li>
+    <li>Find the marginal PMFs. Are \(X\) and \(Y\) independent?</li>
+    <li>Find \(P(X>Y)\).</li>
+    <li>Find the conditional PMF of \(X\) given \(Y=1\), and given \(Y=0\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) All \(\binom62=15\) pairs are equally likely. Red–red: 3; red–white: 6; red–blue: 3; white–white: 1; white–blue: 2. (Two balls with neither red nor white is impossible: there is only one blue.)</p><div class="tablewrap"><table>
+<tr><th></th><th>\(Y=0\)</th><th>\(Y=1\)</th><th>\(Y=2\)</th><th>\(p_X\)</th></tr>
+<tr><th>\(X=0\)</th><td>0</td><td>2/15</td><td>1/15</td><td>3/15</td></tr>
+<tr><th>\(X=1\)</th><td>3/15</td><td>6/15</td><td>0</td><td>9/15</td></tr>
+<tr><th>\(X=2\)</th><td>3/15</td><td>0</td><td>0</td><td>3/15</td></tr>
+<tr><th>\(p_Y\)</th><td>6/15</td><td>8/15</td><td>1/15</td><td>1</td></tr>
+</table></div><p></p>
+    <p>(b) The margins are in the table. \(p(0,0)=0\) but \(p_X(0)p_Y(0)=\tfrac3{15}\cdot\tfrac6{15}>0\), so they are dependent.</p>
+    <p>(c) \(p(1,0)+p(2,0)=6/15=2/5\).</p>
+    <p>(d) Given \(Y=1\): \(P(X=1)=\tfrac{6/15}{8/15}=\tfrac34\), \(P(X=0)=\tfrac14\). Given \(Y=0\): \(P(X=1)=P(X=2)=\tfrac12\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>The lifetimes \(X\) and \(Y\) (years) of two components that share the same stresses have joint CDF \(F(x,y)=1-e^{-x}-e^{-y}+e^{-(x+y+xy)}\) for \(x,y>0\).</p>
+  <ol>
+    <li>Find the marginal CDFs and name the marginal distributions.</li>
+    <li>Find \(P(X>1,\,Y>1)\) and compare it with \(P(X>1)P(Y>1)\).</li>
+    <li>Find the joint density.</li>
+    <li>Are \(X\) and \(Y\) independent? Find \(P(Y>1\mid X>1)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(F_X(x)=F(x,\infty)=1-e^{-x}\): \(X\sim\text{Exp}(1)\), and likewise \(Y\sim\text{Exp}(1)\).</p>
+    <p>(b) \(P(X>1,Y>1)=1-F_X(1)-F_Y(1)+F(1,1)=e^{-3}=0.0498\) (in general \(P(X>x,Y>y)=e^{-(x+y+xy)}\)). The product is \(e^{-2}=0.1353\).</p>
+    <p>(c) \(\dfrac{\partial^2F}{\partial x\,\partial y}=\big[(1+x)(1+y)-1\big]e^{-(x+y+xy)}\), \(x,y>0\).</p>
+    <p>(d) No, by part (b). \(P(Y>1\mid X>1)=e^{-3}/e^{-1}=e^{-2}=0.1353\), compared with \(P(Y>1)=e^{-1}=0.3679\): if one component lasts long, the other is less likely to.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A commute has three legs: driving to the station, \(N(30,4^2)\) minutes; the train, \(N(45,3^2)\); walking from the station, \(N(10,2^2)\). The three legs are independent.</p>
+  <ol>
+    <li>Find the probability that the commute takes more than 90 minutes.</li>
+    <li>Find the probability that the train leg takes longer than the drive and the walk combined.</li>
+    <li>How many minutes before a 9:00 meeting should the commuter leave to arrive on time with probability 0.95?</li>
+    <li>Find the probability that the drive takes more than 36 minutes and the walk more than 12 minutes.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) The total is \(N(85,16+9+4)=N(85,29)\), SD \(5.385\). \(P(>90)=1-\Phi(0.93)=1-0.8238=0.1762\).</p>
+    <p>(b) Train \(-\) drive \(-\) walk \(\sim N(45-30-10,\,29)=N(5,29)\): \(P(>0)=\Phi(5/5.385)=\Phi(0.93)=0.8238\). (The variances add even with minus signs.)</p>
+    <p>(c) \(85+1.645(5.385)=93.86\): leave about 94 minutes early.</p>
+    <p>(d) \((1-\Phi(1.5))(1-\Phi(1))=0.0668(0.1587)=0.0106\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">4</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>The pair \((X,Y)\) has joint density \(f(x,y)=c\,(y-x)\) for \(0&lt;x&lt;y&lt;1\), and 0 otherwise.</p>
+  <ol>
+    <li>Find \(c\).</li>
+    <li>Find the marginal densities of \(X\) and \(Y\).</li>
+    <li>Find \(P(Y>2X)\).</li>
+    <li>Find \(f_{X\mid Y}(x\mid y)\) and \(P(X&lt;1/8\mid Y=1/2)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(\int_0^1\int_0^y(y-x)\,dx\,dy=\int_0^1\tfrac{y^2}2dy=\tfrac16\), so \(c=6\).</p>
+    <p>(b) \(f_X(x)=\int_x^16(y-x)\,dy=3(1-x)^2\), \(0&lt;x&lt;1\). \(f_Y(y)=\int_0^y6(y-x)\,dx=3y^2\), \(0&lt;y&lt;1\).</p>
+    <p>(c) \(\int_0^1\int_0^{y/2}6(y-x)\,dx\,dy=\int_0^16\left(\tfrac{y^2}2-\tfrac{y^2}8\right)dy=\int_0^1\tfrac94y^2dy=\tfrac34\).</p>
+    <p>(d) \(f_{X\mid Y}(x\mid y)=\dfrac{2(y-x)}{y^2}\), \(0&lt;x&lt;y\). At \(y=1/2\) it is \(8(\tfrac12-x)\): \(\int_0^{1/8}8(\tfrac12-x)\,dx=8\left(\tfrac1{16}-\tfrac1{128}\right)=\tfrac7{16}=0.4375\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">5</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>Each incoming email is independently sorted as Primary (probability 0.4), Social (0.3), Promotions (0.2) or Spam (0.1). Eight emails arrive.</p>
+  <ol>
+    <li>Find the probability of exactly 4 Primary, 2 Social, 1 Promotions and 1 Spam.</li>
+    <li>Find the probability of at least 2 Spam emails.</li>
+    <li>Given that exactly 4 are Primary, find the probability that exactly 2 are Social.</li>
+    <li>Find the probability that every category receives at least one email.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(\dfrac{8!}{4!\,2!\,1!\,1!}(0.4)^4(0.3)^2(0.2)(0.1)=840(0.0256)(0.09)(0.02)=0.0387\).</p>
+    <p>(b) Spam count \(\sim\text{Bin}(8,0.1)\): \(1-0.9^8-8(0.1)(0.9)^7=0.1869\).</p>
+    <p>(c) The other 4 emails are non-Primary, each Social with probability \(0.3/0.6=0.5\): \(\binom42/16=0.375\).</p>
+    <p>(d) Inclusion–exclusion on the events \(A_i=\{\)no email in category \(i\}\), where \(P(A_i)=(1-p_i)^8\), and so on:</p>
+    <p>$$1-\big[0.6^8+0.7^8+0.8^8+0.9^8\big]+\big[0.3^8+0.4^8+2(0.5^8)+0.6^8+0.7^8\big]-\big[0.1^8+0.2^8+0.3^8+0.4^8\big]=0.4096.$$</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">6</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>A repair bill (in hundreds of dollars) is \(U=X+2Y\), where \(X\) is the parts cost and \(Y\) is the labour time in hours, billed at $200 per hour. \(X\) and \(Y\) are independent \(\text{Exp}(1)\). Let \(V=Y\).</p>
+  <ol>
+    <li>Find the joint density of \((U,V)\), including its support.</li>
+    <li>Find the density of \(U\).</li>
+    <li>Find \(P(U>4)\).</li>
+    <li>Find the conditional density of \(V\) given \(U=u\), and \(P(Y&lt;1\mid U=4)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Inverse: \(x=u-2v\), \(y=v\). \(J=\det\begin{pmatrix}1&2\\0&1\end{pmatrix}=1\). \(f_{U,V}(u,v)=e^{-(u-2v)}e^{-v}=e^{-u+v}\), on \(0&lt;v&lt;u/2\) (from \(x>0\), \(y>0\)).</p>
+    <p>(b) \(f_U(u)=\int_0^{u/2}e^{-u+v}dv=e^{-u}(e^{u/2}-1)=e^{-u/2}-e^{-u}\), \(u>0\).</p>
+    <p>(c) \(\int_4^\infty(e^{-u/2}-e^{-u})\,du=2e^{-2}-e^{-4}=0.2524\).</p>
+    <p>(d) \(f_{V\mid U}(v\mid u)=\dfrac{e^{v}}{e^{u/2}-1}\), \(0&lt;v&lt;u/2\). With \(u=4\): \(P(V&lt;1)=\dfrac{e-1}{e^2-1}=\dfrac1{e+1}=0.2689\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">7</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>Five sensors have independent lifetimes (years), each with density \(f(x)=2x\) on \(0&lt;x&lt;1\).</p>
+  <ol>
+    <li>Find the probability that all five are still working at time \(1/2\).</li>
+    <li>Find the expected time of the first failure. (You may use \(\int_0^1(1-x^2)^5dx=256/693\).)</li>
+    <li>Find the density of the time of the third failure.</li>
+    <li>Find the probability that at least three have failed by time \(1/2\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>\(F(x)=x^2\).</p>
+    <p>(a) \((1-F(1/2))^5=(3/4)^5=0.2373\).</p>
+    <p>(b) \(P(\min>t)=(1-t^2)^5\), so \(E[\min]=\int_0^1(1-t^2)^5dt=256/693\approx0.3694\).</p>
+    <p>(c) \(f_{X_{(3)}}(x)=\dfrac{5!}{2!\,2!}F^2(1-F)^2f=30x^4(1-x^2)^2\cdot2x=60x^5(1-x^2)^2\), \(0&lt;x&lt;1\).</p>
+    <p>(d) The number failed by \(1/2\) is \(\text{Bin}(5,1/4)\): \(P(\ge3)=\dfrac{10\cdot9+5\cdot3+1}{1024}=\dfrac{106}{1024}=0.1035\). (Integrating part (c) from 0 to \(1/2\) gives the same.)</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">8</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>A newly launched app crashes at an unknown rate \(\Lambda\) per day, with prior density \(e^{-\lambda}\), \(\lambda>0\). Given \(\Lambda=\lambda\), the number of crashes \(N\) on a day is Poisson with mean \(\lambda\).</p>
+  <ol>
+    <li>Find \(P(N=n)\) for \(n=0,1,2,\dots\).</li>
+    <li>On the first day there are 2 crashes. Find the conditional density of \(\Lambda\) and name it.</li>
+    <li>Find \(P(\Lambda>1\mid N=2)\).</li>
+    <li>Assume the next day's count is also Poisson\((\Lambda)\), independent of the first day's given \(\Lambda\). Find the probability of no crash the next day, given \(N=2\) on the first.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(P(N=n)=\int_0^\infty e^{-\lambda}\tfrac{\lambda^n}{n!}e^{-\lambda}d\lambda=\tfrac1{n!}\cdot\tfrac{n!}{2^{n+1}}=\left(\tfrac12\right)^{n+1}\).</p>
+    <p>(b) \(f(\lambda\mid2)\propto\lambda^2e^{-2\lambda}\); normalising, \(f(\lambda\mid2)=4\lambda^2e^{-2\lambda}\): \(\text{Gamma}(3,2)\).</p>
+    <p>(c) \(\int_1^\infty4\lambda^2e^{-2\lambda}d\lambda=P(\text{Po}(2)\le2)=e^{-2}(1+2+2)=5e^{-2}=0.6767\).</p>
+    <p>(d) \(E[e^{-\Lambda}\mid N=2]=\int_0^\infty4\lambda^2e^{-3\lambda}d\lambda=4\cdot\tfrac{2}{27}=\tfrac8{27}=0.2963\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">9</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>On each of three production lines an engineer tests chips one at a time until finding the first defective one. Each chip is defective with probability 0.1, independently. Let \(T\) be the total number of chips tested on the three lines.</p>
+  <ol>
+    <li>Find \(P(T=20)\).</li>
+    <li>Find \(E[T]\) and \(\text{Var}(T)\).</li>
+    <li>Write \(P(T>30)\) as a binomial probability and evaluate it.</li>
+    <li>Given \(T=20\), find the probability that line 1 needed exactly 5 tests.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(T\) is a sum of three independent geometrics, so it is negative binomial: \(P(T=20)=\binom{19}{2}(0.1)^3(0.9)^{17}=0.0285\).</p>
+    <p>(b) \(E[T]=3/0.1=30\); \(\text{Var}(T)=3(0.9)/0.01=270\).</p>
+    <p>(c) \(T>30\) means fewer than 3 defectives among 30 chips: \(P(\text{Bin}(30,0.1)\le2)=0.4114\).</p>
+    <p>(d) \(\dfrac{P(X_1=5)P(X_2+X_3=15)}{P(T=20)}=\dfrac{0.9^4(0.1)\cdot14(0.1)^2(0.9)^{13}}{171(0.1)^3(0.9)^{17}}=\dfrac{14}{171}=0.0819\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">10</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A passport application goes through a background check taking \(X\sim\text{Exp}(1)\) weeks, then printing taking \(Y\) weeks, exponential with mean \(1/3\) week, independent of \(X\). Let \(T=X+Y\).</p>
+  <ol>
+    <li>Find the density of \(T\).</li>
+    <li>Find \(P(T>2)\).</li>
+    <li>Find the probability that printing takes longer than the background check.</li>
+    <li>Find the conditional density of \(X\) given \(T=1\), and \(P(X>1/2\mid T=1)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(f_T(a)=\int_0^ae^{-x}\,3e^{-3(a-x)}dx=3e^{-3a}\tfrac{e^{2a}-1}{2}=\tfrac32\left(e^{-a}-e^{-3a}\right)\), \(a>0\).</p>
+    <p>(b) \(\int_2^\infty f_T=\tfrac32e^{-2}-\tfrac12e^{-6}=0.2018\).</p>
+    <p>(c) \(P(Y>X)=\dfrac{1}{1+3}=\dfrac14\).</p>
+    <p>(d) \(f(x\mid1)\propto e^{-x}e^{-3(1-x)}\propto e^{2x}\): \(f(x\mid1)=\dfrac{2e^{2x}}{e^2-1}\), \(0&lt;x&lt;1\). \(P(X>\tfrac12\mid T=1)=\dfrac{e^2-e}{e^2-1}=\dfrac{e}{e+1}=0.7311\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">11</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>Noon temperatures (°C) in two nearby cities, \(A\) and \(B\), are bivariate normal with \(\mu_A=20\), \(\sigma_A=4\), \(\mu_B=18\), \(\sigma_B=5\) and \(\rho=0.7\).</p>
+  <ol>
+    <li>Find \(P(A>25)\).</li>
+    <li>Find the conditional distribution of \(B\) given \(A=25\).</li>
+    <li>Find \(P(B>25\mid A=25)\) and compare it with \(P(B>25)\).</li>
+    <li>For which temperature \(a\) in city \(A\) is the conditional mean of \(B\) equal to 25?</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(1-\Phi(1.25)=1-0.8944=0.1056\).</p>
+    <p>(b) Mean \(18+0.7\cdot\tfrac54(25-20)=22.375\); variance \(25(1-0.49)=12.75\), SD \(3.571\). So \(B\mid A=25\sim N(22.375,\,12.75)\).</p>
+    <p>(c) \(1-\Phi(2.625/3.571)=1-\Phi(0.74)=1-0.7704=0.2296\). Unconditionally, \(1-\Phi(7/5)=1-\Phi(1.40)=0.0808\).</p>
+    <p>(d) \(18+0.875(a-20)=25\Rightarrow a=28\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">12</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A point \((X,Y)\) is chosen uniformly from the triangle with vertices \((0,0)\), \((2,0)\) and \((0,2)\).</p>
+  <ol>
+    <li>Write down the joint density and find the marginal density of \(X\).</li>
+    <li>Find the conditional distribution of \(X\) given \(Y=y\), and \(P(X>1\mid Y=1/2)\).</li>
+    <li>Find \(P(Y>X)\). Are \(X\) and \(Y\) independent?</li>
+    <li>Find the CDF and the density of \(S=X+Y\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) The area is 2, so \(f(x,y)=1/2\) on \(x>0,\ y>0,\ x+y&lt;2\). \(f_X(x)=\int_0^{2-x}\tfrac12dy=\tfrac{2-x}2\), \(0&lt;x&lt;2\).</p>
+    <p>(b) \(f_{X\mid Y}(x\mid y)=\dfrac{1/2}{(2-y)/2}=\dfrac1{2-y}\) on \(0&lt;x&lt;2-y\): uniform. Given \(Y=1/2\), \(X\sim\text{Unif}(0,3/2)\), so \(P(X>1)=\tfrac{1/2}{3/2}=\tfrac13\).</p>
+    <p>(c) \(1/2\) by symmetry. Not independent: the support is a triangle, e.g. \(f(1.5,1.5)=0\) while \(f_X(1.5)f_Y(1.5)>0\).</p>
+    <p>(d) \(\{S\le s\}\) is the small triangle of area \(s^2/2\): \(F_S(s)=\tfrac12\cdot\tfrac{s^2}2=\tfrac{s^2}4\), \(f_S(s)=s/2\), \(0&lt;s&lt;2\).</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>

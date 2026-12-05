@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7 Exam A</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Chapter 7 Exam A: Properties of Expectation</h1>
+  <p>12 problems, 100 points, in mixed order with no topic labels. Covers the syllabus sections of Chapter 7 (§7.1–2, §7.4–7) and uses earlier chapters where natural. None of the setups repeat HW 11–12.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Suggested time: about 2.5 hours in one sitting.</li>
+    <li>Show your work. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+    <li>A calculator is enough. Some standard normal values are below; you will not need all of them.</li>
+  </ul>
+  <span class="label">Standard normal CDF</span>
+  <div class="tablewrap">
+  <table>
+    <tr><th>z</th><td>0.25</td><td>0.46</td><td>0.53</td><td>0.75</td><td>0.99</td><td>1.28</td><td>1.645</td><td>1.96</td></tr>
+    <tr><th>Φ(z)</th><td>0.5987</td><td>0.6772</td><td>0.7019</td><td>0.7734</td><td>0.8389</td><td>0.8997</td><td>0.9500</td><td>0.9750</td></tr>
+  </table>
+  </div>
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A coin lands heads with probability 0.6 and is tossed 20 times. A <em>switch</em> happens at toss \(i\) (\(i=2,\dots,20\)) if toss \(i\) differs from toss \(i-1\). Let \(C\) be the number of switches.</p>
+  <ol>
+    <li>Find \(E[C]\).</li>
+    <li>Find \(\text{Var}(C)\).</li>
+    <li>A <em>run</em> is a maximal block of identical outcomes (HHTTTH has 3 runs). Find the mean and variance of the number of runs \(R\).</li>
+    <li>For which probability of heads \(p\) is \(E[C]\) largest, and what is the largest value?</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Let \(I_i=1\) if toss \(i\) differs from toss \(i-1\). \(P(I_i=1)=P(HT)+P(TH)=2(0.6)(0.4)=0.48\), so \(E[C]=19(0.48)=9.12\).</p>
+    <p>(b) \(\text{Var}(I_i)=0.48(0.52)=0.2496\). Neighbouring indicators \(I_i,I_{i+1}\) share toss \(i\); both equal 1 when tosses \(i-1,i,i+1\) alternate (HTH or THT): \(0.6^2(0.4)+0.4^2(0.6)=0.24\), so \(\text{Cov}(I_i,I_{i+1})=0.24-0.48^2=0.0096\). Indicators two or more apart involve different tosses and are independent. There are 18 neighbouring pairs:</p>
+    <p>$$\text{Var}(C)=19(0.2496)+2(18)(0.0096)=4.7424+0.3456=5.088.$$</p>
+    <p>(c) \(R=1+C\): \(E[R]=10.12\), \(\text{Var}(R)=5.088\).</p>
+    <p>(d) \(E[C]=19\cdot2p(1-p)\) is largest at \(p=1/2\), giving \(9.5\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>The random variables \(X\) and \(Y\) have joint density \(f(x,y)=3x\) for \(0&lt;y&lt;x&lt;1\), and 0 otherwise.</p>
+  <ol>
+    <li>Find the conditional density of \(Y\) given \(X=x\), and \(E[Y\mid X]\) and \(\text{Var}(Y\mid X)\).</li>
+    <li>Use part (a) to find \(E[Y]\) and \(\text{Var}(Y)\).</li>
+    <li>Find \(\text{Cov}(X,Y)\) and \(\text{Corr}(X,Y)\).</li>
+    <li>What is the best predictor of \(Y\) based on \(X\), and what is its mean squared error? Is it linear?</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(f_X(x)=\int_0^x3x\,dy=3x^2\), \(0&lt;x&lt;1\). So \(f_{Y\mid X}(y\mid x)=3x/3x^2=1/x\) for \(0&lt;y&lt;x\): \(Y\mid X=x\sim\text{Unif}(0,x)\). Hence \(E[Y\mid X]=X/2\) and \(\text{Var}(Y\mid X)=X^2/12\).</p>
+    <p>(b) \(E[X]=\int_0^13x^3dx=3/4\), \(E[X^2]=3/5\), \(\text{Var}(X)=3/5-9/16=3/80\). Then \(E[Y]=E[X]/2=3/8\) and</p>
+    <p>$$\text{Var}(Y)=E\!\left[\tfrac{X^2}{12}\right]+\text{Var}\!\left(\tfrac X2\right)=\tfrac{1}{20}+\tfrac{3}{320}=\tfrac{19}{320}\approx0.0594.$$</p>
+    <p>(c) \(E[XY]=E[X\,E[Y\mid X]]=E[X^2]/2=3/10\). \(\text{Cov}=3/10-(3/4)(3/8)=3/160\). \(\text{Corr}=\dfrac{3/160}{\sqrt{(3/80)(19/320)}}=\dfrac{3}{\sqrt{57}}\approx0.3974\).</p>
+    <p>(d) The best predictor is \(E[Y\mid X]=X/2\), with MSE \(E[\text{Var}(Y\mid X)]=E[X^2]/12=1/20\). It is linear, so it is also the best linear predictor (check: slope \(\text{Cov}/\text{Var}(X)=1/2\), intercept \(3/8-\tfrac12\cdot\tfrac34=0\)).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>The number of visitors \(N\) to a small online store on a given day has mean 500 and standard deviation 50. Each visitor, independently of the others and of \(N\), makes a purchase with probability 0.04. Let \(X\) be the number of purchases that day.</p>
+  <ol>
+    <li>Find \(E[X]\).</li>
+    <li>Find \(\text{Var}(X)\) by conditioning on \(N\).</li>
+    <li>Find \(\text{Cov}(N,X)\) and \(\text{Corr}(N,X)\).</li>
+    <li>If the store had exactly 500 visitors every day, what would \(\text{Var}(X)\) be? Which term of part (b) disappears?</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>Given \(N\), \(X\sim\text{Bin}(N,0.04)\): \(E[X\mid N]=0.04N\), \(\text{Var}(X\mid N)=0.0384N\).</p>
+    <p>(a) \(E[X]=0.04(500)=20\).</p>
+    <p>(b) \(\text{Var}(X)=E[0.0384N]+\text{Var}(0.04N)=19.2+0.0016(2500)=23.2\); SD \(4.8166\).</p>
+    <p>(c) \(E[NX]=E[N\,E[X\mid N]]=0.04E[N^2]\), so \(\text{Cov}(N,X)=0.04\,\text{Var}(N)=100\). \(\text{Corr}=100/(50\times4.8166)=0.4152\).</p>
+    <p>(d) \(\text{Bin}(500,0.04)\) has variance \(19.2\). The term \(\text{Var}(E[X\mid N])=4\), which comes from day-to-day variation in traffic, disappears.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">4</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A random variable \(X\) has moment generating function \(M_X(t)=0.1e^{-2t}+0.3+0.4e^{t}+0.2e^{3t}\).</p>
+  <ol>
+    <li>Find the PMF of \(X\).</li>
+    <li>Find \(E[X]\) and \(\text{Var}(X)\) by differentiating \(M_X\).</li>
+    <li>Find the MGF of \(Y=2X+1\) and use it to read off \(P(Y=3)\).</li>
+    <li>If \(X_1,X_2\) are independent with this MGF, find the MGF of \(X_1+X_2\) and \(P(X_1+X_2=1)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) An MGF \(\sum_k p_ke^{tk}\) shows the PMF directly: \(P(X=-2)=0.1\), \(P(X=0)=0.3\), \(P(X=1)=0.4\), \(P(X=3)=0.2\).</p>
+    <p>(b) \(M'(t)=-0.2e^{-2t}+0.4e^t+0.6e^{3t}\), so \(E[X]=M'(0)=0.8\). \(M''(t)=0.4e^{-2t}+0.4e^t+1.8e^{3t}\), so \(E[X^2]=2.6\) and \(\text{Var}(X)=2.6-0.64=1.96\).</p>
+    <p>(c) \(M_Y(t)=e^{t}M_X(2t)=0.1e^{-3t}+0.3e^{t}+0.4e^{3t}+0.2e^{7t}\). The coefficient of \(e^{3t}\) gives \(P(Y=3)=0.4\).</p>
+    <p>(d) \(M_{X_1+X_2}(t)=M_X(t)^2\). The \(e^{t}\) terms come from \(0+1\), \(1+0\) (\(2\cdot0.3\cdot0.4=0.24\)) and \(-2+3\), \(3-2\) (\(2\cdot0.1\cdot0.2=0.04\)): \(P(X_1+X_2=1)=0.28\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">5</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>Last semester ten students worked in five fixed lab pairs. This semester the instructor splits the ten students into five pairs completely at random (all pairings equally likely). Let \(X\) be the number of last semester's pairs that end up together again.</p>
+  <ol>
+    <li>Find \(E[X]\).</li>
+    <li>Find \(\text{Var}(X)\).</li>
+    <li>Find \(P(X=5)\).</li>
+    <li>Ana and her old partner are paired again. Given this, find the expected value of \(X\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Let \(I_j=1\) if old pair \(j\) is reunited. Ana's new partner is equally likely to be any of the other 9 students, so \(P(I_j=1)=1/9\) and \(E[X]=5/9\).</p>
+    <p>(b) Given pair \(j\) is reunited, the other 8 students are paired at random, so \(P(I_jI_k=1)=\tfrac19\cdot\tfrac17=\tfrac1{63}\) and \(\text{Cov}(I_j,I_k)=\tfrac1{63}-\tfrac1{81}=\tfrac{2}{567}\). Then</p>
+    <p>$$\text{Var}(X)=5\cdot\tfrac19\cdot\tfrac89+2\binom52\tfrac{2}{567}=\tfrac{40}{81}+\tfrac{40}{567}=\tfrac{320}{567}\approx0.5644.$$</p>
+    <p>(c) There are \(9\cdot7\cdot5\cdot3\cdot1=945\) pairings and exactly one reunites everyone: \(P(X=5)=1/945\approx0.0011\).</p>
+    <p>(d) Given that pair, the other 8 students are paired at random, and each of the remaining 4 old pairs is reunited with probability \(1/7\): \(E=1+4/7=11/7\approx1.5714\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">6</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>For houses sold in a town, the list price \(X\) and the sale price \(Y\) (thousands of dollars) are bivariate normal with \(\mu_X=500\), \(\sigma_X=100\), \(\mu_Y=480\), \(\sigma_Y=90\) and \(\rho=0.9\). You may use the fact that \(Y-X\) is normal.</p>
+  <ol>
+    <li>A house is listed at 600. Give the best predictor of its sale price and the mean squared error of that prediction.</li>
+    <li>For a house listed at 600, find the probability that it sells for more than 600.</li>
+    <li>Find the probability that a randomly chosen house sells above its list price.</li>
+    <li>Find \(\text{Cov}(X,\,Y-X)\) and \(\text{Corr}(X,\,Y-X)\), and say in words what the sign means.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) For a bivariate normal pair the best predictor is \(E[Y\mid X=x]=\mu_Y+\rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)=480+0.9(0.9)(100)=561\). MSE \(=\sigma_Y^2(1-\rho^2)=8100(0.19)=1539\) (SD \(39.23\)).</p>
+    <p>(b) \(Y\mid X=600\sim N(561,1539)\): \(P(Y>600)=1-\Phi(39/39.23)=1-\Phi(0.99)=1-0.8389=0.1611\).</p>
+    <p>(c) \(E[Y-X]=-20\); \(\text{Var}(Y-X)=8100+10000-2(0.9)(90)(100)=1900\), SD \(43.59\). \(P(Y-X>0)=1-\Phi(20/43.59)=1-\Phi(0.46)=1-0.6772=0.3228\).</p>
+    <p>(d) \(\text{Cov}(X,Y-X)=\text{Cov}(X,Y)-\text{Var}(X)=8100-10000=-1900\). \(\text{Corr}=-1900/(100\times43.59)=-0.4359\). Houses with higher list prices tend to sell further below their list price.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">7</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A fair die is rolled. If it shows \(N\), a fair coin is then tossed \(N\) times. Let \(X\) be the number of heads.</p>
+  <ol>
+    <li>Find \(E[X]\).</li>
+    <li>Find \(\text{Var}(X)\).</li>
+    <li>Find \(P(X=0)\).</li>
+    <li>Given that no heads appeared, find the expected value of the die roll.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(E[X\mid N]=N/2\), so \(E[X]=E[N]/2=7/4\).</p>
+    <p>(b) \(\text{Var}(X\mid N)=N/4\). \(\text{Var}(X)=E[N/4]+\text{Var}(N/2)=\tfrac78+\tfrac14\cdot\tfrac{35}{12}=\tfrac{77}{48}\approx1.6042\).</p>
+    <p>(c) \(P(X=0)=\tfrac16\sum_{k=1}^6 2^{-k}=\tfrac16\cdot\tfrac{63}{64}=\tfrac{21}{128}\approx0.1641\).</p>
+    <p>(d) \(P(N=k\mid X=0)=\dfrac{\tfrac16 2^{-k}}{21/128}\). Then \(E[N\mid X=0]=\dfrac{\sum_{k=1}^6k2^{-k}}{63/64}=\dfrac{120/64}{63/64}=\dfrac{40}{21}\approx1.9048\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">8</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>Two people independently pick a number uniformly at random from \((0,1)\). Let \(m\) be the smaller number and \(M\) the larger.</p>
+  <ol>
+    <li>Find \(E[m]\) and \(E[M]\).</li>
+    <li>Find \(\text{Cov}(m,M)\).</li>
+    <li>Find \(\text{Corr}(m,M)\).</li>
+    <li>Find \(E[M\mid m]\), the best predictor of \(M\) given \(m\), and its mean squared error.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(P(m>a)=(1-a)^2\), so \(E[m]=\int_0^1(1-a)^2da=1/3\). Since \(m+M=X+Y\), \(E[M]=1-1/3=2/3\).</p>
+    <p>(b) \(mM=XY\), so \(E[mM]=E[X]E[Y]=1/4\). \(\text{Cov}(m,M)=1/4-(1/3)(2/3)=1/36\).</p>
+    <p>(c) \(E[m^2]=\int_0^12a(1-a)^2da=1/6\), so \(\text{Var}(m)=1/6-1/9=1/18\). \(1-M\) has the same distribution as \(m\), so \(\text{Var}(M)=1/18\). \(\text{Corr}=(1/36)/(1/18)=1/2\).</p>
+    <p>(d) \((m,M)\) has joint density 2 on \(0&lt;m&lt;M&lt;1\), so given \(m\), \(M\sim\text{Unif}(m,1)\) and \(E[M\mid m]=(1+m)/2\). MSE \(=E[(1-m)^2/12]\); \(E[(1-m)^2]=1-\tfrac23+\tfrac16=\tfrac12\), so MSE \(=1/24\). (Check: \(\text{Var}(M)(1-\rho^2)=\tfrac1{18}\cdot\tfrac34=\tfrac1{24}\), as it must be, because the predictor is linear.)</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">9</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>Annual returns (in percent) on a stock fund \(R_1\) have mean 8 and standard deviation 20; on a bond fund \(R_2\), mean 5 and standard deviation 10. The correlation between them is 0.25. An investor puts a fraction \(w\) of her money in stocks and \(1-w\) in bonds, so her return is \(P=wR_1+(1-w)R_2\).</p>
+  <ol>
+    <li>For \(w=1/2\), find the mean and standard deviation of \(P\).</li>
+    <li>Find the \(w\) that minimises \(\text{Var}(P)\), and the minimum standard deviation.</li>
+    <li>For \(w=1/2\), find \(\text{Corr}(R_1,P)\).</li>
+    <li>Assume the returns are jointly normal, so \(P\) is normal. For \(w=1/2\), find the probability that the portfolio loses money in a year.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>\(\text{Cov}(R_1,R_2)=0.25(20)(10)=50\).</p>
+    <p>(a) Mean \(6.5\). \(\text{Var}=\tfrac14(400)+\tfrac14(100)+2\cdot\tfrac14(50)=150\); SD \(12.25\).</p>
+    <p>(b) \(\text{Var}(P)=400w^2+100(1-w)^2+100w(1-w)\). Setting the derivative to 0: \(800w-200(1-w)+100(1-2w)=0\Rightarrow 800w=100\), \(w=1/8\). The minimum variance is \(93.75\), SD \(9.68\), which is lower than bonds alone.</p>
+    <p>(c) \(\text{Cov}(R_1,P)=\tfrac12(400)+\tfrac12(50)=225\). \(\text{Corr}=225/(20\times12.247)=0.9186\).</p>
+    <p>(d) \(P(P&lt;0)=\Phi(-6.5/12.247)=\Phi(-0.53)=1-0.7019=0.2981\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">10</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>The pair \((X,Y)\) has joint moment generating function \(M(s,t)=E[e^{sX+tY}]=0.2+0.3e^{s}+0.1e^{t}+0.4e^{s+t}\).</p>
+  <ol>
+    <li>Find the joint PMF of \((X,Y)\).</li>
+    <li>Find the marginal MGFs. Are \(X\) and \(Y\) independent?</li>
+    <li>Find \(\text{Cov}(X,Y)\) using a derivative of \(M\).</li>
+    <li>Find the MGF of \(X+Y\) and the distribution of \(X+Y\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Read off the terms \(e^{sx+ty}\): \(p(0,0)=0.2\), \(p(1,0)=0.3\), \(p(0,1)=0.1\), \(p(1,1)=0.4\).</p>
+    <p>(b) \(M_X(s)=M(s,0)=0.3+0.7e^s\) (Bernoulli 0.7); \(M_Y(t)=M(0,t)=0.5+0.5e^t\). Their product is \(0.15+0.35e^s+0.15e^t+0.35e^{s+t}\ne M(s,t)\), so they are not independent.</p>
+    <p>(c) \(\partial^2M/\partial s\,\partial t=0.4e^{s+t}\), so \(E[XY]=0.4\) and \(\text{Cov}=0.4-0.7(0.5)=0.05\).</p>
+    <p>(d) \(M_{X+Y}(t)=M(t,t)=0.2+0.4e^{t}+0.4e^{2t}\): \(P(X+Y=0)=0.2\), \(P(=1)=0.4\), \(P(=2)=0.4\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">11</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A technician tries to fix a fault. Each attempt takes a random time with mean 2 hours and variance 1 hour², and succeeds with probability 0.6, independently of its length and of the other attempts. After each failed attempt a 1-hour diagnostic is run before the next attempt. Let \(T\) be the total time until the fault is fixed.</p>
+  <ol>
+    <li>Find the expected number of attempts and the expected number of diagnostics.</li>
+    <li>Find \(E[T]\) by conditioning on the outcome of the first attempt.</li>
+    <li>Find \(\text{Var}(T)\).</li>
+    <li>Find the expected total time given that the first attempt fails.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) The number of attempts \(N\) is geometric with \(p=0.6\): \(E[N]=5/3\). Diagnostics: \(N-1\), mean \(2/3\).</p>
+    <p>(b) With first attempt time \(A_1\): success gives \(T=A_1\); failure gives \(T=A_1+1+T'\) with \(T'\) a fresh copy of \(T\). So \(E[T]=2+0.4(1+E[T])\), and \(E[T]=2.4/0.6=4\) hours.</p>
+    <p>(c) Write \(T=\sum_{i=1}^N(A_i+1)-1\), a random sum of terms with mean 3 and variance 1. \(\text{Var}(N)=0.4/0.36=10/9\).</p>
+    <p>$$\text{Var}(T)=E[N]\cdot1+\text{Var}(N)\cdot3^2=\tfrac53+10=\tfrac{35}{3}\approx11.67.$$</p>
+    <p>(Check: \(E[T]=\tfrac53\cdot3-1=4\).)</p>
+    <p>(d) The length of the first attempt is independent of its outcome, so \(E=2+1+E[T]=7\) hours.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">12</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>A sensor's output is \(Y=X^2+W\), where the signal \(X\sim\text{Unif}(-1,1)\) and the noise \(W\) is independent of \(X\) with mean 0 and variance 0.05.</p>
+  <ol>
+    <li>Find \(\text{Cov}(X,Y)\). Are \(X\) and \(Y\) independent?</li>
+    <li>Find the best linear predictor of \(Y\) from \(X\) and its mean squared error.</li>
+    <li>Find the best predictor of \(Y\) from \(X\) and its mean squared error.</li>
+    <li>Find \(\text{Corr}(X^2,Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(\text{Cov}(X,X^2+W)=E[X^3]-E[X]E[X^2]+0=0\). They are not independent: \(E[Y\mid X]=X^2\) changes with \(X\). Zero covariance only rules out a <em>linear</em> relationship.</p>
+    <p>(b) Slope \(\text{Cov}(X,Y)/\text{Var}(X)=0\), so the predictor is the constant \(E[Y]=E[X^2]=1/3\). MSE \(=\text{Var}(Y)=\text{Var}(X^2)+0.05=(\tfrac15-\tfrac19)+\tfrac1{20}=\tfrac4{45}+\tfrac1{20}=\tfrac5{36}\approx0.1389\).</p>
+    <p>(c) \(E[Y\mid X]=X^2\), with MSE \(E[\text{Var}(Y\mid X)]=0.05\), almost three times smaller.</p>
+    <p>(d) \(\text{Cov}(X^2,Y)=\text{Var}(X^2)=4/45\). \(\text{Corr}=\dfrac{4/45}{\sqrt{(4/45)(5/36)}}=\sqrt{\dfrac{4/45}{5/36}}=0.8\).</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>

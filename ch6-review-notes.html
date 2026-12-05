@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6 Review Notes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+.move { border: 1px solid var(--rule); background: var(--surface); padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; }
+.move h3 { margin: 0; font-size: 1.1rem; color: var(--accent); }
+.move p, .move ul, .move ol { margin: 0; }
+.move ul { padding-left: 1.2rem; }
+.tag { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.ex { font-style: italic; }
+.steps { padding-left: 1.4rem; margin: 0; }
+.steps li { margin-top: 4px; }
+.decoder td { white-space: normal; vertical-align: top; }
+.decoder td:first-child { width: 55%; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Chapter 6 Review: Jointly Distributed Random Variables</h1>
+  <p>§6.1–7 as a set of moves, in the order of Professor Wu's notes. Each move says what in a problem should trigger it, what to do, and works one of the notes' own examples, with the solution folded underneath. (The Chapter 6 practice exam deliberately avoids these examples.)</p>
+</header>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+</div>
+
+<h2>The decoder <span>cue → tool</span></h2>
+<div class="tablewrap">
+<table class="decoder">
+<tr><th>If the problem says or gives…</th><th>Reach for</th></tr>
+<tr><td>a joint CDF \(F(a,b)\)</td><td>\(f=\partial^2F/\partial a\,\partial b\); marginal \(F_X(a)=F(a,\infty)\); rectangle formula</td></tr>
+<tr><td>a joint PDF with an unknown \(c\)</td><td>sketch the region, integrate to 1</td></tr>
+<tr><td>"\(n\) trials, each lands in one of \(r\) categories"</td><td>multinomial; any single count is binomial</td></tr>
+<tr><td>"are \(X\) and \(Y\) independent?"</td><td>factorisation <em>and</em> a rectangular support</td></tr>
+<tr><td>the distribution of \(X+Y\) for independent \(X,Y\)</td><td>a known closed family, otherwise convolution</td></tr>
+<tr><td>a total of independent normals / Poissons / exponentials</td><td>add means and variances / add rates / gamma</td></tr>
+<tr><td>"given \(X+Y=n\)" with Poissons</td><td>binomial with \(p=\lambda_1/(\lambda_1+\lambda_2)\)</td></tr>
+<tr><td>"given \(Y=y\)" with a joint density</td><td>\(f(x,y)/f_Y(y)\), treat \(y\) as a constant</td></tr>
+<tr><td>bivariate normal and "given \(X=x\)"</td><td>the conditional mean and variance formulas</td></tr>
+<tr><td>an unknown probability or rate with a density, then observed data</td><td>continuous-given-discrete Bayes</td></tr>
+<tr><td>"largest", "smallest", "second highest", "range", "no two within \(d\)"</td><td>order statistics</td></tr>
+<tr><td>new variables \(U=g_1(X,Y)\), \(V=g_2(X,Y)\)</td><td>Jacobian method</td></tr>
+<tr><td>the density of a single function such as \(X/Y\) or \(XY\)</td><td>CDF method, or add a dummy variable and use the Jacobian</td></tr>
+</table>
+</div>
+
+<h2>1. Joint CDF <span>slides 5–6</span></h2>
+<div class="move">
+  <h3>Joint CDF to probabilities</h3>
+  <p><span class="tag">Cue</span> You are given \(F(a,b)=P(X\le a,\,Y\le b)\).</p>
+  <p><span class="tag">Move</span> Marginals come from sending the other argument to \(\infty\): \(F_X(a)=F(a,\infty)\). For upper tails and rectangles, use the inclusion–exclusion formulas below. Differentiate twice to get the density.</p>
+  $$P(X>a,Y>b)=1-F_X(a)-F_Y(b)+F(a,b),\qquad P(a_1<X\le a_2,\,b_1<Y\le b_2)=F(a_2,b_2)-F(a_1,b_2)-F(a_2,b_1)+F(a_1,b_1)$$
+  <p class="ex">Example: \(F(a,b)=(1-e^{-a})(1-e^{-2b})\) for \(a,b>0\). Find \(P(X>1,\,Y>1)\) and the joint density.</p>
+  <details><summary>Solution</summary>
+    <p>\(F_X(1)=1-e^{-1}\), \(F_Y(1)=1-e^{-2}\), \(F(1,1)=(1-e^{-1})(1-e^{-2})\). Then \(1-F_X-F_Y+F=(1-F_X)(1-F_Y)=e^{-1}e^{-2}=e^{-3}=0.0498\). Density: \(\partial^2F/\partial a\,\partial b=e^{-a}\cdot2e^{-2b}\). The CDF factors, so \(X\) and \(Y\) are independent.</p>
+  </details>
+</div>
+<h2>2. Joint PMF and marginals <span>slides 7–10</span></h2>
+<div class="move">
+  <h3>Building a joint PMF from a story</h3>
+  <p><span class="tag">Cue</span> Two counts that come out of the same random experiment (boys and girls in a family, drives of brand A and brand B in a sample).</p>
+  <p><span class="tag">Move</span> Condition on whatever drives the story (here, family size), list every \((x,y)\) cell, and check that the cells sum to 1. Marginals are row and column sums.</p>
+  $$p_X(x)=\sum_y p(x,y),\qquad p_Y(y)=\sum_x p(x,y)$$
+  <p class="ex">Example: (notes) 15% of families have 0 children, 20% have 1, 35% have 2, 30% have 3, and each child is a boy or girl with probability 1/2, independently. \(B\) = boys, \(G\) = girls. Find \(p(1,1)\), \(p(0,0)\) and \(P(B=0)\).</p>
+  <details><summary>Solution</summary>
+    <p>\(p(1,1)\): the family needs 2 children and one of each, so \(0.35\cdot\binom21(1/2)^2=0.175\).</p>
+<p>\(p(0,0)=0.15\) (no children).</p>
+<p>\(P(B=0)=0.15+0.20(1/2)+0.35(1/4)+0.30(1/8)=0.375\). This is the sum of the \(B=0\) row: \(p(0,0)+p(0,1)+p(0,2)+p(0,3)\).</p>
+  </details>
+</div>
+<h2>3. Joint PDF <span>slides 11–16</span></h2>
+<div class="move">
+  <h3>Integrating over a region</h3>
+  <p><span class="tag">Cue</span> A joint density with a constant \(c\), or a question like \(P(X&lt;Y)\) or \(P(X+Y&lt;1)\).</p>
+  <p><span class="tag">Move</span> <b>Sketch the support and the event first.</b> Pick the integration order that gives one piece; the inner limits may depend on the outer variable. Marginal: integrate out the other variable over <em>its</em> range at that point.</p>
+  $$f_X(x)=\int_{-\infty}^{\infty}f(x,y)\,dy,\qquad P((X,Y)\in C)=\iint_C f(x,y)\,dx\,dy$$
+  <p class="ex">Example: (notes) \(f(x,y)=c\,e^{-x}e^{-2y}\), \(x,y>0\). Find \(c\), \(P(X>1,Y&lt;1)\), \(P(X&lt;Y)\).</p>
+  <details><summary>Solution</summary>
+    <p>\(\int_0^\infty e^{-x}dx\int_0^\infty e^{-2y}dy=1\cdot\tfrac12\), so \(c=2\).</p>
+<p>\(P(X>1,Y&lt;1)=\int_1^\infty e^{-x}dx\int_0^1 2e^{-2y}dy=e^{-1}(1-e^{-2})=0.3181\).</p>
+<p>\(P(X&lt;Y)=\int_0^\infty 2e^{-2y}\left(\int_0^y e^{-x}dx\right)dy=\int_0^\infty2e^{-2y}(1-e^{-y})\,dy=1-\tfrac23=\tfrac13\).</p>
+<p>Shortcut worth knowing: for independent exponentials with rates \(\lambda_1,\lambda_2\), \(P(X_1&lt;X_2)=\lambda_1/(\lambda_1+\lambda_2)=1/(1+2)\).</p>
+  </details>
+</div>
+
+<div class="move">
+  <h3>Multinomial</h3>
+  <p><span class="tag">Cue</span> \(n\) independent identical trials, each ending in one of \(r\) categories; you want the joint counts.</p>
+  <p><span class="tag">Move</span> Use the multinomial PMF. A single count \(X_i\) is \(\text{Bin}(n,p_i)\). Given \(X_j=k\), the other categories split the remaining \(n-k\) trials with probabilities rescaled by \(1-p_j\).</p>
+  $$P(X_1=n_1,\dots,X_r=n_r)=\frac{n!}{n_1!\cdots n_r!}\,p_1^{n_1}\cdots p_r^{n_r},\qquad \textstyle\sum n_i=n$$
+  <p class="ex">Example: (notes) A fair die is rolled 9 times. P(1 appears three times, 2 and 3 twice each, 4 and 5 once each, 6 never)?</p>
+  <details><summary>Solution</summary>
+    <p>\(\dfrac{9!}{3!\,2!\,2!\,1!\,1!\,0!}\left(\tfrac16\right)^9=\dfrac{15120}{10{,}077{,}696}=0.0015\).</p>
+  </details>
+</div>
+
+<div class="move">
+  <h3>Bivariate normal</h3>
+  <p><span class="tag">Cue</span> \((X,Y)\sim\text{BVN}\) with \(\mu_X,\mu_Y,\sigma_X,\sigma_Y,\rho\).</p>
+  <p><span class="tag">Move</span> Each marginal is normal with its own mean and variance. For a conditional distribution, use the formula below (it comes up constantly). \(\rho=0\) means independent, but <em>only</em> because the pair is bivariate normal.</p>
+  $$Y\mid X=x\ \sim\ N\!\left(\mu_Y+\rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X),\ \ \sigma_Y^2(1-\rho^2)\right)$$
+  <p class="ex">Example: Heights of fathers \(X\sim N(70,3^2)\) and sons \(Y\sim N(70,3^2)\) with \(\rho=0.5\). Distribution of a son's height given his father is 76?</p>
+  <details><summary>Solution</summary>
+    <p>Mean \(70+0.5\cdot\tfrac33(76-70)=73\); variance \(9(1-0.25)=6.75\), SD \(2.60\). The son is predicted to be tall, but less extreme than his father (regression to the mean).</p>
+  </details>
+</div>
+<h2>4. Independence <span>slides 25–31</span></h2>
+<div class="move">
+  <h3>Testing independence (Proposition 2.1)</h3>
+  <p><span class="tag">Cue</span> "Are \(X\) and \(Y\) independent?"</p>
+  <p><span class="tag">Move</span> \(X\) and \(Y\) are independent iff \(f(x,y)=h(x)g(y)\) <b>for all</b> \(x,y\), which includes the indicator of the support. So the support must be a rectangle (a product set). A triangle such as \(x+y&lt;1\) or \(y&lt;x\) kills independence even if the formula factors. To show dependence, find one point where \(f(x,y)=0\) but \(f_X(x)f_Y(y)>0\).</p>
+  <p class="ex">Example: (notes) (i) \(6e^{-2x}e^{-3y}\) on \(x,y>0\); (ii) \(24xy\) on \(x,y>0,\ x+y&lt;1\).</p>
+  <details><summary>Solution</summary>
+    <p>(i) Independent: it factors and the support is the quadrant \((0,\infty)^2\). (ii) Not independent: \(24xy\) factors, but the support is a triangle. At \(x=y=0.8\) the joint density is 0, but both marginals are positive there.</p>
+  </details>
+</div>
+
+<div class="move">
+  <h3>Probabilities with three independent uniforms</h3>
+  <p><span class="tag">Cue</span> Several independent variables appear in one event.</p>
+  <p><span class="tag">Move</span> The joint density is the product. Condition on the variables that make the inner integral easy.</p>
+  <p class="ex">Example: (notes exercise) \(X,Y,Z\) iid \(\text{Unif}(0,1)\). Find \(P(X\ge YZ)\).</p>
+  <details><summary>Solution</summary>
+    <p>\(P(X\ge YZ)=\int_0^1\!\int_0^1P(X\ge yz)\,dy\,dz=\int_0^1\!\int_0^1(1-yz)\,dy\,dz=1-\tfrac12\cdot\tfrac12=\tfrac34\).</p>
+  </details>
+</div>
+<h2>5. Sums of independent random variables <span>slides 32–45</span></h2>
+<div class="move">
+  <h3>Convolution</h3>
+  <p><span class="tag">Cue</span> The distribution of \(X+Y\) for independent \(X,Y\), with no closed family that fits.</p>
+  <p><span class="tag">Move</span> Write down the convolution, then find where <em>both</em> densities are nonzero. That usually splits into cases in \(a\) (draw the sliding window).</p>
+  $$f_{X+Y}(a)=\int f_X(a-y)\,f_Y(y)\,dy,\qquad p_{X+Y}(k)=\sum_i p_X(k-i)\,p_Y(i)$$
+  <p class="ex">Example: (notes) \(X,Y\) iid \(\text{Unif}(0,1)\). Find the density of \(X+Y\) and \(P(X+Y>1.5)\).</p>
+  <details><summary>Solution</summary>
+    <p>We need \(0&lt;y&lt;1\) and \(0&lt;a-y&lt;1\), i.e. \(\max(0,a-1)&lt;y&lt;\min(1,a)\). For \(0&lt;a\le1\): \(f(a)=a\). For \(1&lt;a&lt;2\): \(f(a)=2-a\). This is the triangular density. \(P(X+Y>1.5)=\int_{1.5}^2(2-a)\,da=\tfrac18\).</p>
+  </details>
+</div>
+<div class="move">
+  <h3>Closed families: memorise this table</h3>
+  <p><span class="tag">Cue</span> A total of independent variables from the same family.</p>
+  <div class="tablewrap"><table class="decoder">
+  <tr><th>Independent pieces</th><th>Sum</th></tr>
+  <tr><td>\(\text{Po}(\lambda_i)\)</td><td>\(\text{Po}(\sum\lambda_i)\)</td></tr>
+  <tr><td>\(\text{Bin}(n_i,p)\), same \(p\)</td><td>\(\text{Bin}(\sum n_i,p)\)</td></tr>
+  <tr><td>\(N(\mu_i,\sigma_i^2)\)</td><td>\(N(\sum\mu_i,\ \sum\sigma_i^2)\): add <b>variances</b>, not SDs</td></tr>
+  <tr><td>\(\text{Gamma}(t_i,\lambda)\), same \(\lambda\)</td><td>\(\text{Gamma}(\sum t_i,\lambda)\)</td></tr>
+  <tr><td>\(n\) iid \(\text{Exp}(\lambda)\)</td><td>\(\text{Gamma}(n,\lambda)\): density \(\lambda e^{-\lambda t}(\lambda t)^{n-1}/(n-1)!\)</td></tr>
+  <tr><td>\(n\) iid \(\text{geo}(p)\)</td><td>\(\text{negbin}(n,p)\): \(\binom{k-1}{n-1}p^n(1-p)^{k-n}\)</td></tr>
+  <tr><td>\(Z_1^2+\dots+Z_n^2\), \(Z_i\) iid \(N(0,1)\)</td><td>\(\chi^2_n=\text{Gamma}(n/2,1/2)\)</td></tr>
+  </table></div>
+  <p><span class="tag">Trick</span> For a difference of independent normals, \(X-Y\sim N(\mu_X-\mu_Y,\ \sigma_X^2+\sigma_Y^2)\): the variances still <b>add</b>.</p>
+  <p><span class="tag">Trick</span> Gamma tail via Poisson: \(P(\text{Gamma}(n,\lambda)>t)=P(\text{fewer than }n\text{ events by }t)=\sum_{k=0}^{n-1}e^{-\lambda t}(\lambda t)^k/k!\).</p>
+  <p class="ex">Examples: (i) \(X\sim N(3,4)\), \(Y\sim N(1,5)\), independent. Find \(P(X+Y>7)\). (ii) A flashlight has a bulb and 2 spares, each lasting an Exp(1) number of hours. Find P(light lasts more than 2 hours).</p>
+  <details><summary>Solution</summary>
+    <p>(i) \(X+Y\sim N(4,9)\), SD 3: \(1-\Phi(1)=0.1587\).</p>
+    <p>(ii) The total is \(\text{Gamma}(3,1)\). \(P(>2)=e^{-2}(1+2+2^2/2)=5e^{-2}=0.6767\).</p>
+  </details>
+</div>
+<h2>6. Conditional distributions <span>slides 46–54</span></h2>
+<div class="move">
+  <h3>Discrete conditional, and the Poisson split</h3>
+  <p><span class="tag">Cue</span> "Given \(Y=y\)" with discrete variables, especially "given the total \(X+Y=n\)".</p>
+  <p><span class="tag">Move</span> Divide the joint PMF by the marginal of what you condition on. For independent Poissons the result is binomial. The reverse direction (thinning) also holds: a \(\text{Po}(\lambda)\) count with each item independently a "type 1" with probability \(p\) gives independent \(\text{Po}(\lambda p)\) and \(\text{Po}(\lambda(1-p))\) counts (the notes' post-office example).</p>
+  $$p_{X\mid Y}(x\mid y)=\frac{p(x,y)}{p_Y(y)};\qquad X\mid X+Y=n\ \sim\ \text{Bin}\!\left(n,\tfrac{\lambda_1}{\lambda_1+\lambda_2}\right)$$
+  <p class="ex">Example: (notes) \(X\sim\text{Po}(1)\), \(Y\sim\text{Po}(2)\), independent. Find \(P(X=1\mid X+Y=3)\).</p>
+  <details><summary>Solution</summary>
+    <p>\(\dfrac{P(X=1)P(Y=2)}{P(X+Y=3)}=\dfrac{e^{-1}\cdot e^{-2}2^2/2!}{e^{-3}3^3/3!}=\binom31\left(\tfrac13\right)\left(\tfrac23\right)^2=\tfrac49\).</p>
+  </details>
+</div>
+
+<div class="move">
+  <h3>Continuous conditional</h3>
+  <p><span class="tag">Cue</span> "Given \(Y=y\)" with a joint density.</p>
+  <p><span class="tag">Move</span> \(f_{X\mid Y}(x\mid y)=f(x,y)/f_Y(y)\). Treat \(y\) as a fixed number, and the answer is a density in \(x\) that integrates to 1. State its range (it may depend on \(y\)). Then \(P(X\in A\mid Y=y)=\int_A f_{X\mid Y}\,dx\).</p>
+  <p class="ex">Example: (notes) \(f(x,y)=\tfrac{12}5x(2-x-y)\) on \((0,1)^2\). Find \(f_{X\mid Y}(x\mid y)\).</p>
+  <details><summary>Solution</summary>
+    <p>\(f_Y(y)=\tfrac{12}5\int_0^1(2x-x^2-xy)\,dx=\tfrac{12}5\left(1-\tfrac13-\tfrac y2\right)=\tfrac{12}5\cdot\tfrac{4-3y}6\). So \(f_{X\mid Y}(x\mid y)=\dfrac{6x(2-x-y)}{4-3y}\), \(0&lt;x&lt;1\). (The \(\tfrac{12}5\) cancels, so you never really needed it.)</p>
+  </details>
+</div>
+
+<div class="move">
+  <h3>Continuous given discrete (Bayes with a density)</h3>
+  <p><span class="tag">Cue</span> An unknown probability or rate \(X\) has a density (the "prior"); you then observe a discrete count \(N\).</p>
+  <p><span class="tag">Move</span> Multiply the likelihood by the prior, then normalise. \(P(N=n)\) is the integral of the numerator. The integral below saves you from integrating by parts.</p>
+  $$f_{X\mid N}(x\mid n)=\frac{P(N=n\mid X=x)\,f(x)}{P(N=n)},\qquad \int_0^1x^a(1-x)^b\,dx=\frac{a!\,b!}{(a+b+1)!}$$
+  <p class="ex">Example: (notes) \(n+m\) trials share a success probability \(X\sim\text{Unif}(0,1)\). Given \(n\) successes, find the distribution of \(X\).</p>
+  <details><summary>Solution</summary>
+    <p>\(N\mid X=x\sim\text{Bin}(n+m,x)\). The numerator is \(\binom{n+m}{n}x^n(1-x)^m\cdot1\); integrating gives \(P(N=n)=\binom{n+m}n\frac{n!\,m!}{(n+m+1)!}=\frac1{n+m+1}\) (every count is equally likely). So \(f(x\mid n)=\dfrac{(n+m+1)!}{n!\,m!}x^n(1-x)^m\), a Beta\((n+1,m+1)\) density with mean \(\frac{n+1}{n+m+2}\).</p>
+  </details>
+</div>
+<h2>7. Order statistics <span>slides 55–59 (self-study, but in HW 10)</span></h2>
+<div class="move">
+  <h3>Max, min, and the \(j\)-th smallest</h3>
+  <p><span class="tag">Cue</span> "Largest", "smallest", "first to fail", "last to finish", "second highest bid".</p>
+  <p><span class="tag">Move</span> For the max and min, don't use the general formula: \(\{\max\le a\}\) means all are \(\le a\), and \(\{\min>a\}\) means all are \(>a\). For the \(j\)-th smallest, use the density formula, or count: \(X_{(j)}\le a\) iff at least \(j\) of the \(n\) values are \(\le a\) (a binomial with \(p=F(a)\)).</p>
+  $$F_{\max}(a)=F(a)^n,\quad 1-F_{\min}(a)=(1-F(a))^n,\quad f_{X_{(j)}}(x)=\frac{n!}{(j-1)!\,(n-j)!}F(x)^{j-1}(1-F(x))^{n-j}f(x)$$
+  <p class="ex">Example: (i) The min of \(n\) iid \(\text{Exp}(\lambda)\)? (ii) (notes) 3 people placed iid uniformly on a 1-mile road. P(no two within \(d=1/4\) mile)?</p>
+  <details><summary>Solution</summary>
+    <p>(i) \(P(\min>a)=(e^{-\lambda a})^n=e^{-n\lambda a}\), so the min is \(\text{Exp}(n\lambda)\) (HW 6.52). For the max, \(F(a)=(1-e^{-\lambda a})^n\).</p>
+<p>(ii) The notes' result is \((1-(n-1)d)^n\) for \(d\le1/(n-1)\): here \((1-2\cdot\tfrac14)^3=\tfrac18\). Derivation: integrate \(3!\) over \(x_1+d&lt;x_2,\ x_2+d&lt;x_3\); shifting \(y_2=x_2-d,\ y_3=x_3-2d\) leaves \(3!\) times the volume of an ordered triple in \((0,1-2d)\), which is \((1-2d)^3\).</p>
+  </details>
+</div>
+
+<div class="move">
+  <h3>Range of a sample</h3>
+  <p><span class="tag">Cue</span> "All within \(a\) of each other", "spread between the highest and lowest".</p>
+  <p><span class="tag">Move</span> In general \(F_R(a)=n\int[F(x+a)-F(x)]^{n-1}f(x)\,dx\). For \(\text{Unif}(0,1)\), use the closed form below (rescale other uniform intervals to \((0,1)\) first).</p>
+  $$F_R(a)=n(1-a)a^{n-1}+a^n,\qquad f_R(a)=n(n-1)(1-a)a^{n-2},\quad 0&lt;a&lt;1$$
+  <p class="ex">Example: 3 iid \(\text{Unif}(0,1)\) points. P(range \(&lt;1/2\))?</p>
+  <details><summary>Solution</summary>
+    <p>\(3(1/2)(1/2)^2+(1/2)^3=\tfrac38+\tfrac18=\tfrac12\).</p>
+  </details>
+</div>
+<h2>8. Functions of random variables: Jacobian <span>slides 60–64</span></h2>
+<div class="move">
+  <h3>Jacobian method</h3>
+  <p><span class="tag">Cue</span> "Find the joint density of \(U=g_1(X,Y)\) and \(V=g_2(X,Y)\)".</p>
+  <p><span class="tag">Move</span> (1) Solve for \(x,y\) in terms of \(u,v\). (2) Compute \(J=\det\begin{pmatrix}\partial g_1/\partial x&\partial g_1/\partial y\\ \partial g_2/\partial x&\partial g_2/\partial y\end{pmatrix}\). (3) \(f_{U,V}=f_{X,Y}(x(u,v),y(u,v))\,/\,|J|\). (4) <b>Translate the support</b> into \((u,v)\): this is the step people skip. (5) Integrate out the dummy variable if you only want one of them.</p>
+  $$f_{U,V}(u,v)=f_{X,Y}(x,y)\,\lvert J(x,y)\rvert^{-1}$$
+  <p class="ex">Example: (notes) \(Y_1=X_1+X_2\), \(Y_2=X_1-X_2\) with \(X_1,X_2\) iid \(N(0,1)\). Find \(f_{Y_1,Y_2}\).</p>
+  <details><summary>Solution</summary>
+    <p>\(x_1=\tfrac{y_1+y_2}2\), \(x_2=\tfrac{y_1-y_2}2\). \(J=\det\begin{pmatrix}1&1\\1&-1\end{pmatrix}=-2\), so \(|J|=2\). Then \(f=\tfrac12\cdot\tfrac1{2\pi}e^{-(x_1^2+x_2^2)/2}\), and \(x_1^2+x_2^2=\tfrac{y_1^2+y_2^2}2\), so \(f=\tfrac1{4\pi}e^{-(y_1^2+y_2^2)/4}\). This factors: \(Y_1,Y_2\) are independent \(N(0,2)\).</p>
+<p>For iid exponentials, \(Y_i=X_1+\dots+X_i\) has \(J=1\), and \(f=\lambda^ne^{-\lambda y_n}\) on \(0&lt;y_1&lt;\dots&lt;y_n\). Integrating out \(y_1,\dots,y_{n-1}\) gives \(\lambda^ny_n^{n-1}e^{-\lambda y_n}/(n-1)!\), the gamma density.</p>
+  </details>
+</div>
+
+<div class="move">
+  <h3>Density of one function: ratio or product</h3>
+  <p><span class="tag">Cue</span> "Find the density of \(X/Y\)" or "of \(XY\)".</p>
+  <p><span class="tag">Move</span> Either use the CDF method, \(P(X/Y\le a)=\iint_{x\le ay}f\), and differentiate; or add a dummy \(V=Y\), use the Jacobian, and integrate out \(v\).</p>
+  <p class="ex">Example: (notes) \(f(x,y)=e^{-(x+y)}\), \(x,y>0\). Find the density of \(X/Y\).</p>
+  <details><summary>Solution</summary>
+    <p>\(P(X\le aY)=\int_0^\infty e^{-y}(1-e^{-ay})\,dy=1-\frac1{a+1}=\frac a{a+1}\). Differentiate: \(f(a)=\dfrac1{(a+1)^2}\), \(a>0\).</p>
+  </details>
+</div>
+<h2>Common slips</h2>
+<section class="sheet">
+  <ul>
+    <li>Integrating a joint density over a rectangle when the support is a triangle; always sketch it first.</li>
+    <li>Calling \(X,Y\) independent because the formula factors, while ignoring the support.</li>
+    <li>Adding standard deviations instead of variances; forgetting that \(X-Y\) still <em>adds</em> variances.</li>
+    <li>A marginal of a triangle-supported density whose limits don't depend on \(x\).</li>
+    <li>A conditional density without its range, or one that doesn't integrate to 1.</li>
+    <li>Jacobian: using \(|J|\) instead of \(|J|^{-1}\) when \(J\) is computed from \(\partial g/\partial x\); forgetting the absolute value; not mapping the support to \((u,v)\).</li>
+    <li>Gamma sums need the <em>same</em> rate \(\lambda\); binomial sums need the same \(p\).</li>
+    <li>The bivariate normal conditional variance \(\sigma^2(1-\rho^2)\) doesn't depend on the observed value.</li>
+  </ul>
+</section>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>

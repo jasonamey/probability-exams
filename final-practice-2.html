@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Practice B</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Final Practice Exam B: Chapters 5–7</h1>
+  <p>6 problems, 100 points, in the format of the sample final: closed book, two formula sheets, 2 hours, with one long multi-part problem. A little harder than the sample. Chapter 8 is not included.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Closed book and closed notes. A calculator is allowed (no phones or tablets), plus two formula sheets (letter size, front and back), as on the real final.</li>
+    <li>Time limit: 2 hours. The total is 100 points.</li>
+    <li>Show all necessary work and justify your answers. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+    <li>Some standard normal values are below; you will not need all of them.</li>
+  </ul>
+  <span class="label">Standard normal CDF</span>
+  <div class="tablewrap">
+  <table>
+    <tr><th>z</th><td>1.00</td><td>1.22</td><td>1.50</td><td>1.51</td><td>1.645</td><td>1.96</td><td>2.00</td></tr>
+    <tr><th>Φ(z)</th><td>0.8413</td><td>0.8888</td><td>0.9332</td><td>0.9345</td><td>0.9500</td><td>0.9750</td><td>0.9772</td></tr>
+  </table>
+  </div>
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">16 points</span>
+  <p>Let \(X\) be a standard normal random variable and \(Y=X^2\).</p>
+  <ol>
+    <li>Find the probability density function of \(Y\).</li>
+    <li>Find the MGF of \(Y\), stating where it is defined.</li>
+    <li>Compute \(E[Y]\) and \(\text{Var}(Y)\) from the MGF.</li>
+    <li>Let \(X_1,X_2\) be iid \(N(0,1)\) and \(S=X_1^2+X_2^2\). Use MGFs to identify the distribution of \(S\), and compute \(P(S>2)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(g(x)=x^2\) is not one-to-one, so use the CDF: \(F_Y(y)=P(-\sqrt y\le X\le\sqrt y)=2\Phi(\sqrt y)-1\). Differentiating, \(f_Y(y)=\dfrac{\phi(\sqrt y)}{\sqrt y}=\dfrac{1}{\sqrt{2\pi y}}e^{-y/2}\,I_{(0,\infty)}(y)\).</p>
+    <p>(b) \(M_Y(t)=E[e^{tX^2}]=\int_{-\infty}^\infty\frac1{\sqrt{2\pi}}e^{-x^2(1-2t)/2}dx=(1-2t)^{-1/2}\) for \(t&lt;\frac12\) (the integrand is \((1-2t)^{-1/2}\) times a normal density with variance \(\frac1{1-2t}\)).</p>
+    <p>(c) \(M'=(1-2t)^{-3/2}\Rightarrow E[Y]=1\); \(M''=3(1-2t)^{-5/2}\Rightarrow E[Y^2]=3\); \(\text{Var}(Y)=2\).</p>
+    <p>(d) \(M_S(t)=(1-2t)^{-1}=\dfrac{1/2}{1/2-t}\), the MGF of \(\text{Exp}(\lambda=\tfrac12)\). By uniqueness \(S\sim\text{Exp}(1/2)\), and \(P(S>2)=e^{-1}=0.3679\). (This is the chance that a standard bivariate normal point falls outside the circle of radius \(\sqrt2\).)</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">30 points</span>
+  <p>Three random variables \(X\), \(Y\) and \(Z\) have joint density \(f(x,y,z)=e^{-z}\) for \(0&lt;x&lt;y&lt;z\), and 0 otherwise. Hint: \(\int_0^\infty u^ne^{-u}du=n!\).</p>
+  <ol>
+    <li>Find \(f_Z(z)\).</li>
+    <li>Find \(f_{X,Y\mid Z}(x,y\mid z)\) for \(z>0\). Are \(X\) and \(Y\) independent given \(Z\)? Justify.</li>
+    <li>Find \(f_{X,Y}(x,y)\) and the marginals \(f_X\) and \(f_Y\). Are \(X\) and \(Y\) independent? Justify.</li>
+    <li>Compute \(P(Z-Y>1)\).</li>
+    <li>Find \(f_{Y\mid X,Z}(y\mid x,z)\) and \(E[Y\mid X,Z]\).</li>
+    <li>Find \(f_{X\mid Z}(x\mid z)\) and \(E[X\mid Z]\).</li>
+    <li>Compute \(\text{Cov}(X,Z)\) and \(\text{Corr}(X,Z)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(f_Z(z)=\int_0^z\int_0^ye^{-z}dx\,dy=\frac{z^2}2e^{-z}\,I_{(0,\infty)}(z)\), a \(\text{Gamma}(3,1)\) density.</p>
+    <p>(b) \(f_{X,Y\mid Z}(x,y\mid z)=\dfrac{e^{-z}}{z^2e^{-z}/2}=\dfrac2{z^2}\) on \(0&lt;x&lt;y&lt;z\): uniform on a triangle. Not conditionally independent: the support \(\{x&lt;y\}\) is not a product set, so the density (with its indicator) cannot be written as \(h(x)g(y)\).</p>
+    <p>(c) \(f_{X,Y}(x,y)=\int_y^\infty e^{-z}dz=e^{-y}\), \(0&lt;x&lt;y\). \(f_X(x)=\int_x^\infty e^{-y}dy=e^{-x}\) (\(\text{Exp}(1)\)); \(f_Y(y)=\int_0^ye^{-y}dx=ye^{-y}\) (\(\text{Gamma}(2,1)\)). Not independent: \(f_X f_Y=ye^{-x-y}\ne e^{-y}\), and the support is not a product set.</p>
+    <p>(d) Given \(X=x,Y=y\), \(f(z\mid x,y)=e^{-z}/e^{-y}=e^{-(z-y)}\), \(z>y\): \(Z-Y\sim\text{Exp}(1)\) whatever \(x,y\) are. So \(P(Z-Y>1)=e^{-1}=0.3679\).</p>
+    <p>(e) \(f_{X,Z}(x,z)=\int_x^ze^{-z}dy=(z-x)e^{-z}\), \(0&lt;x&lt;z\). \(f_{Y\mid X,Z}(y\mid x,z)=\dfrac1{z-x}\) on \(x&lt;y&lt;z\): uniform, so \(E[Y\mid X,Z]=\dfrac{X+Z}2\).</p>
+    <p>(f) \(f_{X\mid Z}(x\mid z)=\dfrac{(z-x)e^{-z}}{z^2e^{-z}/2}=\dfrac{2(z-x)}{z^2}\), \(0&lt;x&lt;z\). \(E[X\mid Z=z]=\frac2{z^2}\int_0^zx(z-x)dx=\frac2{z^2}\cdot\frac{z^3}6=\frac z3\).</p>
+    <p>(g) \(E[X]=1\), \(E[Z]=3\), \(E[Z^2]=\int_0^\infty\frac{z^4}2e^{-z}dz=12\), \(\text{Var}(Z)=3\). \(E[XZ]=E[Z\,E[X\mid Z]]=E[Z^2]/3=4\). \(\text{Cov}(X,Z)=4-3=1\); \(\text{Corr}=1/\sqrt{1\cdot3}=0.5774\). (These are the first three arrival times of a rate-1 Poisson process.)</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">14 points</span>
+  <p>A stock's closing prices on 10 trading days are all different, and every ordering of the 10 prices is equally likely. Day \(i\) (\(2\le i\le9\)) is a <em>local high</em> if its price is above the prices on days \(i-1\) and \(i+1\). Let \(H\) be the number of local highs.</p>
+  <ol>
+    <li>Find the probability that day \(i\) is a local high, and \(E[H]\).</li>
+    <li>Find the probability that days \(i\) and \(i+1\) are both local highs, and show that days \(i\) and \(i+2\) are both local highs with probability \(2/15\).</li>
+    <li>Find \(\text{Var}(H)\).</li>
+    <li>Day \(i\) (\(2\le i\le10\)) is an <em>up day</em> if its price is above day \(i-1\)'s. Find the mean and variance of the number of up days \(U\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) The largest of three prices is equally likely to be on any of the three days: \(1/3\). \(E[H]=8/3\).</p>
+    <p>(b) 0: day \(i\) would have to be both above and below day \(i+1\). For \(i\) and \(i+2\), look at the five days \(i-1,\dots,i+3\). Both are local highs only if the largest of the five is on day \(i\) or day \(i+2\) (probability \(1/5\) each). If it is on day \(i\), we also need day \(i+2\) to be the largest of days \(i+1,i+2,i+3\) (probability \(1/3\)); the other case is symmetric. Total \(2\cdot\frac15\cdot\frac13=\frac2{15}\).</p>
+    <p>(c) Indicators three or more days apart involve disjoint sets of days and are independent. There are 7 adjacent pairs and 6 pairs at distance 2:</p>
+    <p>$$\text{Var}(H)=8\cdot\tfrac13\cdot\tfrac23+2\left[7\left(0-\tfrac19\right)+6\left(\tfrac2{15}-\tfrac19\right)\right]=\tfrac{16}9-\tfrac{14}9+\tfrac4{15}=\tfrac{22}{45}\approx0.4889.$$</p>
+    <p>(d) \(P(\text{up})=\frac12\), \(E[U]=\frac92\). Adjacent up days need three increasing prices: \(\frac16\), so \(\text{Cov}=\frac16-\frac14=-\frac1{12}\). Non-adjacent ones are independent. \(\text{Var}(U)=9\cdot\frac14+2\cdot8\cdot\left(-\frac1{12}\right)=\frac94-\frac43=\frac{11}{12}\approx0.9167\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">4</div><div class="body">
+  <span class="pts">14 points</span>
+  <p>Phone batteries fail at rates that vary from user to user. A user's failure rate \(\Lambda\) (per year) has density \(\frac12\lambda^2e^{-\lambda}\), \(\lambda>0\). Given \(\Lambda=\lambda\), the time \(T\) until the battery fails is exponential with rate \(\lambda\).</p>
+  <ol>
+    <li>Find \(E[T]\) by conditioning on \(\Lambda\).</li>
+    <li>Find \(\text{Var}(T)\) using the conditional variance formula.</li>
+    <li>Show that \(P(T>t)=M_\Lambda(-t)\) and compute it. Find \(P(T>1)\).</li>
+    <li>Find \(E[\Lambda\mid T=1]\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(E[T\mid\Lambda]=1/\Lambda\). \(E[1/\Lambda]=\int_0^\infty\frac1\lambda\cdot\frac12\lambda^2e^{-\lambda}d\lambda=\frac12\).</p>
+    <p>(b) \(\text{Var}(T\mid\Lambda)=1/\Lambda^2\), \(E[1/\Lambda^2]=\int_0^\infty\frac12e^{-\lambda}d\lambda=\frac12\). \(\text{Var}(E[T\mid\Lambda])=\frac12-\frac14=\frac14\). \(\text{Var}(T)=\frac12+\frac14=\frac34\).</p>
+    <p>(c) \(P(T>t)=E[P(T>t\mid\Lambda)]=E[e^{-\Lambda t}]=M_\Lambda(-t)\). \(\Lambda\sim\text{Gamma}(3,1)\) has \(M_\Lambda(s)=(1-s)^{-3}\), so \(P(T>t)=(1+t)^{-3}\) and \(P(T>1)=\frac18\).</p>
+    <p>(d) \(f(\lambda\mid T=1)\propto\lambda e^{-\lambda}\cdot\frac12\lambda^2e^{-\lambda}\propto\lambda^3e^{-2\lambda}\): \(\text{Gamma}(4,2)\), with mean \(4/2=2\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">5</div><div class="body">
+  <span class="pts">12 points</span>
+  <p>A random variable \(X\) has PMF \(P(X=k)=(1/2)^{k+1}\) for \(k=0,1,2,\dots\)</p>
+  <ol>
+    <li>Find the MGF of \(X\) and where it is defined.</li>
+    <li>Find \(E[X]\) and \(\text{Var}(X)\) from the MGF.</li>
+    <li>Let \(X_1,X_2,X_3\) be iid with this distribution and \(S=X_1+X_2+X_3\). Find \(M_S(t)\), \(P(S=0)\) and \(P(S=2)\).</li>
+    <li>Give the PMF of \(S\) and describe \(S\) in words.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(M(t)=\sum_{k\ge0}e^{tk}(1/2)^{k+1}=\dfrac{1/2}{1-e^t/2}=\dfrac1{2-e^t}\), for \(t&lt;\ln2\).</p>
+    <p>(b) \(M'(t)=\dfrac{e^t}{(2-e^t)^2}\Rightarrow E[X]=1\). \(M''(t)=\dfrac{e^t}{(2-e^t)^2}+\dfrac{2e^{2t}}{(2-e^t)^3}\Rightarrow E[X^2]=3\). \(\text{Var}(X)=2\).</p>
+    <p>(c) \(M_S(t)=(2-e^t)^{-3}\). Writing \(q=e^t\): \((2-q)^{-3}=\frac18(1-q/2)^{-3}=\frac18\sum_k\binom{k+2}2(q/2)^k\). So \(P(S=0)=\frac18\) and \(P(S=2)=\frac18\cdot6\cdot\frac14=\frac3{16}\).</p>
+    <p>(d) \(P(S=k)=\binom{k+2}{2}(1/2)^{k+3}\), \(k=0,1,\dots\): the number of tails before the third head in fair coin tosses (negative binomial, counted as failures).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">6</div><div class="body">
+  <span class="pts">14 points</span>
+  <p>Four sensors measure the same temperature \(\mu\). Reading \(i\) is \(X_i=\mu+e_i\), where the errors are jointly normal with mean 0 and variance 4, and every pair of errors has correlation 0.25 (they share part of the environment). Let \(\bar X\) be the average reading.</p>
+  <ol>
+    <li>Find \(\text{Var}(\bar X)\) and compare it with the value for independent sensors.</li>
+    <li>Find \(P(|\bar X-\mu|&lt;2)\).</li>
+    <li>With \(n\) sensors of the same kind, find \(\text{Var}(\bar X)\) and its limit as \(n\to\infty\). What is the smallest \(n\) for which \(\text{Var}(\bar X)\le1.2\)?</li>
+    <li>Find \(P(|X_1-X_2|>3)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>Each pair has covariance \(0.25\cdot4=1\).</p>
+    <p>(a) \(\text{Var}\left(\sum X_i\right)=4(4)+2\binom42(1)=28\), so \(\text{Var}(\bar X)=28/16=1.75\), compared with \(4/4=1\) for independent sensors.</p>
+    <p>(b) \(\bar X-\mu\sim N(0,1.75)\): \(2\Phi(2/\sqrt{1.75})-1=2\Phi(1.51)-1=2(0.9345)-1=0.8690\).</p>
+    <p>(c) \(\text{Var}(\bar X)=\frac1{n^2}\left[4n+n(n-1)\right]=1+\frac3n\to1\): the shared error cannot be averaged away. \(1+3/n\le1.2\iff n\ge15\).</p>
+    <p>(d) \(X_1-X_2=e_1-e_2\sim N(0,\,4+4-2)=N(0,6)\): \(2\left(1-\Phi(3/\sqrt6)\right)=2(1-\Phi(1.22))=2(0.1112)=0.2224\).</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>
