@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Practice Session 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Final Practice Session 1</h1>
+  <p>12 problems, 100 points, within the scope of the final: two variables at most, problems in mixed order.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Closed book and closed notes. A calculator is allowed (no phones or tablets), plus two formula sheets (letter size, front and back), as on the real final.</li>
+    <li>Suggested time: about 2.5 hours in one sitting, or four problems at a time. The total is 100 points.</li>
+    <li>Show all necessary work and justify your answers. State where each density is positive. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+    <li>Some standard normal values are below; you will not need all of them.</li>
+  </ul>
+  <span class="label">Standard normal CDF</span>
+  <div class="tablewrap">
+  <table>
+    <tr><th>z</th><td>0.25</td><td>0.35</td><td>0.71</td><td>1.00</td><td>1.50</td><td>2.00</td></tr>
+    <tr><th>Φ(z)</th><td>0.5987</td><td>0.6368</td><td>0.7611</td><td>0.8413</td><td>0.9332</td><td>0.9772</td></tr>
+  </table>
+  </div>
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>Loudness in a concert hall is measured in decibels: a sound of intensity \(I\) has level \(L=10\log_{10}I\). At a random moment \(I\) is exponential with mean 1.</p>
+  <ol>
+    <li>What values can \(L\) take? Find its CDF.</li>
+    <li>Find the density of \(L\).</li>
+    <li>Find the median of \(L\).</li>
+    <li>Compute \(P(|L|\lt3)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(I\in(0,\infty)\), so \(L\) can be any real number. \(L\) increases with \(I\), so the inequality keeps its direction: \(F_L(l)=P(10\log_{10}I\le l)=P(I\le10^{l/10})=1-e^{-10^{l/10}}\), all real \(l\).</p>
+    <p>(b) By the chain rule, with \(\frac{d}{dl}10^{l/10}=\frac{\ln10}{10}10^{l/10}\): \(f_L(l)=\frac{\ln10}{10}\,10^{l/10}\,e^{-10^{l/10}}\), \(-\infty\lt l\lt\infty\).</p>
+    <p>(c) The median of \(I\) is \(\ln2\), and the transformation is increasing, so the median of \(L\) is \(10\log_{10}(\ln2)=-1.5917\).</p>
+    <p>(d) \(P(-3\lt L\lt3)=e^{-10^{-0.3}}-e^{-10^{0.3}}=e^{-0.5012}-e^{-1.9953}=0.4698\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>The joint density of \(X\) and \(Y\) is \(f(x,y)=c(1-y)\) for \(0\lt x\lt y\lt1\), and 0 otherwise.</p>
+  <ol>
+    <li>Find \(c\), \(f_X(x)\) and \(f_Y(y)\).</li>
+    <li>Compute \(P(X+Y\lt1)\).</li>
+    <li>Find \(f_{X\mid Y}(x\mid y)\) and \(E[X\mid Y]\), and use it to find \(E[X]\).</li>
+    <li>Find \(\text{Cov}(X,Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) For fixed \(y\), \(x\) runs from 0 to \(y\): \(f_Y(y)=c\,y(1-y)\). \(\int_0^1y(1-y)dy=\frac16\), so \(c=6\) and \(f_Y(y)=6y(1-y)\), \(0\lt y\lt1\). For fixed \(x\), \(y\) runs from \(x\) to 1: \(f_X(x)=\int_x^16(1-y)dy=3(1-x)^2\), \(0\lt x\lt1\).</p>
+    <p>(b) We need \(x\lt y\lt1-x\), which requires \(x\lt\frac12\). \(\int_0^{1/2}\int_x^{1-x}6(1-y)dy\,dx=\int_0^{1/2}3\left[(1-x)^2-x^2\right]dx=\int_0^{1/2}3(1-2x)dx=\dfrac34\).</p>
+    <p>(c) \(f_{X\mid Y}(x\mid y)=\frac{6(1-y)}{6y(1-y)}=\frac1y\), \(0\lt x\lt y\): uniform on \((0,y)\). \(E[X\mid Y]=\frac Y2\). By symmetry of \(f_Y\) about \(\frac12\), \(E[Y]=\frac12\), so \(E[X]=\frac14\).</p>
+    <p>(d) \(E[XY]=E[Y\cdot\frac Y2]=\frac12E[Y^2]=\frac12\int_0^16y^3(1-y)dy=\frac12\cdot\frac3{10}=\frac3{20}\). \(\text{Cov}(X,Y)=\frac3{20}-\frac18=\dfrac1{40}\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>Eight strangers are each equally likely to have been born on any of the seven days of the week, independently. Let \(W\) be the number of <em>pairs</em> of people born on the same weekday.</p>
+  <ol>
+    <li>Find \(E[W]\).</li>
+    <li>Anna, Ben and Cara are three of the eight. Are the events “Anna and Ben match” and “Ben and Cara match” independent? Justify.</li>
+    <li>Find \(\text{Var}(W)\).</li>
+    <li>Find the expected number of different weekdays that appear among the eight birthdays.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) There are \(\binom82=28\) pairs, and each matches with probability \(\frac17\). By linearity \(E[W]=28\cdot\frac17=4\).</p>
+    <p>(b) Yes. Both happen only if Ben and Cara are both born on Anna's day: \(\left(\frac17\right)^2=\frac1{49}\), the product of the two probabilities.</p>
+    <p>(c) Pairs with no person in common are independent, and by (b) so are pairs sharing a person. So all covariances between match indicators are 0 and \(\text{Var}(W)=28\cdot\frac17\cdot\frac67=\frac{24}7=3.4286\). (Only <em>pairwise</em> independence is needed; three matches among Anna, Ben and Cara are not mutually independent.)</p>
+    <p>(d) A given weekday appears with probability \(1-\left(\frac67\right)^8\). Expected number \(=7\left[1-\left(\frac67\right)^8\right]=4.9605\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">4</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>The random variables \(X\) and \(Y\) are independent with MGFs \(M_X(t)=\left(\dfrac{3+e^t}4\right)^{6}\) and \(M_Y(t)=\left(\dfrac{3+e^t}4\right)^{10}\).</p>
+  <ol>
+    <li>Name the distribution of \(X\), and find \(E[X]\) by differentiating its MGF.</li>
+    <li>Find the distribution of \(X+Y\) and compute \(P(X+Y\le1)\).</li>
+    <li>Find the MGF of \(W=10-Y\) and name the distribution of \(W\).</li>
+    <li>Find \(\text{Cov}(X+Y,\,X-Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(\left(\frac34+\frac14e^t\right)^6\) is the MGF of \(\text{Bin}\left(6,\frac14\right)\). \(M_X'(t)=6\left(\frac{3+e^t}4\right)^5\frac{e^t}4\), so \(E[X]=M_X'(0)=\frac32\).</p>
+    <p>(b) \(M_{X+Y}(t)=M_X(t)M_Y(t)=\left(\frac{3+e^t}4\right)^{16}\), so \(X+Y\sim\text{Bin}\left(16,\frac14\right)\). \(P(X+Y\le1)=\left(\frac34\right)^{16}+16\cdot\frac14\left(\frac34\right)^{15}=0.0635\).</p>
+    <p>(c) \(M_W(t)=e^{10t}M_Y(-t)=e^{10t}\left(\frac{3+e^{-t}}4\right)^{10}=\left(\frac{3e^t+1}4\right)^{10}\): \(W\sim\text{Bin}\left(10,\frac34\right)\) (it counts failures).</p>
+    <p>(d) \(\text{Var}(X)-\text{Var}(Y)=6\cdot\frac3{16}-10\cdot\frac3{16}=-\frac34\) (the \(\text{Cov}(X,Y)\) terms cancel).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">5</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>In a negotiation, the buyer's first offer \(X\) (in $1000s) is uniform on \((0,12)\). Given \(X=x\), the final price \(Y\) is uniform on \(\left(\frac x2,\,x\right)\).</p>
+  <ol>
+    <li>Find \(E[Y]\) and \(\text{Var}(Y)\).</li>
+    <li>Find the joint density of \(X\) and \(Y\), stating the region.</li>
+    <li>Find the marginal density of \(Y\).</li>
+    <li>Find \(\rho(X,Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(E[Y\mid X]=\frac{3X}4\), and the interval has length \(\frac X2\), so \(\text{Var}(Y\mid X)=\frac{(X/2)^2}{12}=\frac{X^2}{48}\). \(E[X]=6\), \(\text{Var}(X)=12\), \(E[X^2]=48\). \(E[Y]=4.5\); \(\text{Var}(Y)=\frac{48}{48}+\frac9{16}\cdot12=7.75\).</p>
+    <p>(b) \(f(x,y)=\frac1{12}\cdot\frac1{x/2}=\dfrac1{6x}\) for \(0\lt x\lt12,\;\frac x2\lt y\lt x\).</p>
+    <p>(c) Solve \(\frac x2\lt y\lt x\) for \(x\): \(y\lt x\lt2y\), and also \(x\lt12\). So \(x\) runs from \(y\) to \(\min(2y,12)\), which gives two cases.</p>
+    <p>\(0\lt y\le6\): \(\int_y^{2y}\frac{dx}{6x}=\frac{\ln2}6\). \(6\lt y\lt12\): \(\int_y^{12}\frac{dx}{6x}=\frac16\ln\frac{12}y\). Otherwise 0.</p>
+    <p>(d) \(E[XY]=E\left[X\cdot\frac{3X}4\right]=36\), so \(\text{Cov}(X,Y)=36-27=9\). \(\rho=\dfrac9{\sqrt{12\cdot7.75}}=0.9333\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">6</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>The joint PMF of \(X\) and \(Y\) is \(p(x,y)=\dfrac{x+y}c\) for \(x=1,2,3\) and \(y=1,2\), and 0 otherwise.</p>
+  <ol>
+    <li>Find \(c\) and both marginal PMFs. Are \(X\) and \(Y\) independent?</li>
+    <li>Compute \(P(X>Y)\).</li>
+    <li>Find \(E[X\mid Y=2]\).</li>
+    <li>Find \(\text{Cov}(X,Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) The six values of \(x+y\) are 2, 3, 3, 4, 4, 5, with sum \(c=21\). \(p_X(x)=\frac{2x+3}{21}\): \(\frac5{21},\frac7{21},\frac9{21}\). \(p_Y(y)=\frac{6+3y}{21}\): \(\frac9{21},\frac{12}{21}\). Not independent: \(p(1,1)=\frac2{21}=0.0952\) but \(p_X(1)p_Y(1)=\frac{45}{441}=0.1020\).</p>
+    <p>(b) \(p(2,1)+p(3,1)+p(3,2)=\frac{3+4+5}{21}=\frac47\).</p>
+    <p>(c) \(p_{X\mid Y}(x\mid2)=\frac{x+2}{12}\), so \(E[X\mid Y=2]=\frac{1\cdot3+2\cdot4+3\cdot5}{12}=\frac{13}6\).</p>
+    <p>(d) \(E[X]=\frac{5+14+27}{21}=\frac{46}{21}\), \(E[Y]=\frac{9+24}{21}=\frac{11}7\), \(E[XY]=\frac{1(2)+2(3)+2(3)+4(4)+3(4)+6(5)}{21}=\frac{72}{21}\). \(\text{Cov}=\frac{72}{21}-\frac{46}{21}\cdot\frac{11}7=\frac{504-506}{147}=-\dfrac2{147}\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">7</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>On any morning a driver finds no queue at the toll booth with probability 0.4. Otherwise the wait is exponential with mean 5 minutes. Let \(Y\) be the wait, with \(Y=0\) if there is no queue.</p>
+  <ol>
+    <li>Find the MGF of \(Y\) and where it is defined.</li>
+    <li>Find \(E[Y]\) and \(\text{Var}(Y)\) from the MGF.</li>
+    <li>Find the MGF of \(T=Y_1+Y_2\), the total wait on two independent mornings, and explain what each term represents.</li>
+    <li>Compute \(P(T>5)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Condition on whether there is a queue: \(M_Y(t)=0.4e^{0}+0.6\cdot\dfrac{1/5}{1/5-t}=0.4+\dfrac{0.6}{1-5t}\), \(t\lt\frac15\).</p>
+    <p>(b) \(M'(t)=\frac{3}{(1-5t)^2}\), so \(E[Y]=3\). \(M''(t)=\frac{30}{(1-5t)^3}\), so \(E[Y^2]=30\) and \(\text{Var}(Y)=21\).</p>
+    <p>(c) \(M_T(t)=M_Y(t)^2=0.16+\dfrac{0.48}{1-5t}+\dfrac{0.36}{(1-5t)^2}\): no queue either day (0.16), a queue on exactly one day (0.48, one exponential wait), queues on both days (0.36, the sum of two independent exponential waits).</p>
+    <p>(d) One wait: \(P(>5)=e^{-1}\). Two waits: the convolution density is \(\int_0^s\frac1{25}e^{-s/5}dx=\frac s{25}e^{-s/5}\), and with \(u=s/5\), \(\int_5^\infty\frac s{25}e^{-s/5}ds=\int_1^\infty ue^{-u}du=2e^{-1}\). So \(P(T>5)=0.48e^{-1}+0.36(2e^{-1})=1.2e^{-1}=0.4415\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">8</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>The random variables \(X\) and \(Y\) satisfy \(\text{Var}(X)=9\), \(\text{Var}(X+Y)=19\) and \(\text{Var}(X-Y)=7\).</p>
+  <ol>
+    <li>Find \(\text{Cov}(X,Y)\), \(\text{Var}(Y)\) and \(\rho(X,Y)\).</li>
+    <li>Find \(\text{Cov}(X+2Y,\;3X-Y)\).</li>
+    <li>Find the constant \(a\) for which \(X-aY\) and \(Y\) are uncorrelated.</li>
+    <li>For that \(a\), find \(\text{Var}(X-aY)\). Can you conclude that \(X-aY\) and \(Y\) are independent?</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Subtract: \(\text{Var}(X+Y)-\text{Var}(X-Y)=4\,\text{Cov}(X,Y)=12\), so \(\text{Cov}=3\). Add: \(2(\text{Var}X+\text{Var}Y)=26\), so \(\text{Var}(Y)=4\). \(\rho=\frac3{3\cdot2}=\frac12\).</p>
+    <p>(b) \(3\,\text{Var}(X)-\text{Cov}(X,Y)+6\,\text{Cov}(Y,X)-2\,\text{Var}(Y)=27-3+18-8=34\).</p>
+    <p>(c) \(\text{Cov}(X-aY,Y)=3-4a=0\), so \(a=\frac34\).</p>
+    <p>(d) \(9-2\cdot\frac34\cdot3+\frac9{16}\cdot4=9-4.5+2.25=6.75\). No: zero covariance rules out a linear relationship only; independence does not follow from the information given.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">9</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>Baking a loaf takes a total time \(Y\), of which the first \(X\) is preparation. Their joint density is \(f(x,y)=e^{-y}\) for \(0\lt x\lt y\lt\infty\), and 0 otherwise. Let \(U=X/Y\) be the fraction of the time spent on preparation and \(V=Y\).</p>
+  <ol>
+    <li>Find the joint density of \(U\) and \(V\), stating the region.</li>
+    <li>Show that \(U\) and \(V\) are independent, and give both marginal densities.</li>
+    <li>Compute \(P\left(X\lt\frac Y3\right)\).</li>
+    <li>Use \(X=UV\) to find \(E[X]\) and \(E[X^2]\). Hint: \(\int_0^\infty u^ne^{-u}du=n!\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(x=uv\), \(y=v\). \(J=\begin{vmatrix}1/y&-x/y^2\\0&1\end{vmatrix}=\frac1y\), so \(|J|^{-1}=y=v\). The condition \(0\lt uv\lt v\) becomes \(0\lt u\lt1\). \(f_{U,V}(u,v)=ve^{-v}\), \(0\lt u\lt1,\;v>0\).</p>
+    <p>(b) The region is now a product set, and the density factors as \(1\cdot ve^{-v}\). So \(U\) and \(V\) are independent, with \(f_U(u)=1\) on \((0,1)\) (uniform) and \(f_V(v)=ve^{-v}\) on \((0,\infty)\).</p>
+    <p>(c) \(P\left(U\lt\frac13\right)=\frac13\).</p>
+    <p>(d) \(E[X]=E[U]E[V]=\frac12\int_0^\infty v^2e^{-v}dv=\frac12\cdot2=1\). \(E[X^2]=E[U^2]E[V^2]=\frac13\cdot3!=2\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">10</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>A machine makes 0, 1 or 2 faulty parts on the morning shift with probabilities 0.5, 0.3, 0.2, and 0, 1 or 2 on the evening shift with probabilities 0.4, 0.4, 0.2. The shifts are independent. Let \(X\) and \(Y\) be the two counts and \(Z=X+Y\).</p>
+  <ol>
+    <li>Find the PMF of \(Z\).</li>
+    <li>Find the conditional PMF of \(X\) given \(Z=2\), and \(E[X\mid Z=2]\).</li>
+    <li>Find \(E[Z]\) and \(\text{Var}(Z)\).</li>
+    <li>Find \(\rho(X,Z)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(p_Z(k)=\sum_ip_X(i)p_Y(k-i)\): \(p_Z(0)=0.20\), \(p_Z(1)=0.20+0.12=0.32\), \(p_Z(2)=0.10+0.12+0.08=0.30\), \(p_Z(3)=0.06+0.08=0.14\), \(p_Z(4)=0.04\). They sum to 1.</p>
+    <p>(b) Divide the three terms of \(p_Z(2)\) by 0.30: \(P(X=0)=\frac13\), \(P(X=1)=\frac25\), \(P(X=2)=\frac4{15}\). \(E[X\mid Z=2]=\frac25+\frac8{15}=\frac{14}{15}\).</p>
+    <p>(c) \(E[X]=0.7\), \(\text{Var}(X)=1.1-0.49=0.61\). \(E[Y]=0.8\), \(\text{Var}(Y)=1.2-0.64=0.56\). \(E[Z]=1.5\), \(\text{Var}(Z)=1.17\).</p>
+    <p>(d) \(\text{Cov}(X,X+Y)=\text{Var}(X)=0.61\), so \(\rho=\frac{0.61}{\sqrt{0.61\cdot1.17}}=\sqrt{\frac{0.61}{1.17}}=0.7221\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">11</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>The random variables \(X\) and \(Y\) have joint CDF \(F(x,y)=xy\left[1+\frac12(1-x)(1-y)\right]\) for \(0\le x\le1,\;0\le y\le1\).</p>
+  <ol>
+    <li>Find the marginal CDFs. What are the marginal distributions?</li>
+    <li>Find the joint density. Are \(X\) and \(Y\) independent?</li>
+    <li>Compute \(P\left(X>\frac12,\,Y>\frac12\right)\).</li>
+    <li>Compute \(P\left(Y\le\frac12\mid X=\frac14\right)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(F_X(x)=F(x,1)=x\) and \(F_Y(y)=F(1,y)=y\): both are uniform on \((0,1)\).</p>
+    <p>(b) \(F=xy+\frac12(x-x^2)(y-y^2)\), so \(f(x,y)=\frac{\partial^2F}{\partial x\partial y}=1+\frac12(1-2x)(1-2y)\) on the unit square. Not independent, since \(f_X(x)f_Y(y)=1\). Same marginals as two independent uniforms, different joint distribution.</p>
+    <p>(c) \(1-F_X\left(\frac12\right)-F_Y\left(\frac12\right)+F\left(\frac12,\frac12\right)=F\left(\frac12,\frac12\right)=\frac14\left(1+\frac18\right)=\frac9{32}\).</p>
+    <p>(d) \(f_{Y\mid X}\left(y\mid\frac14\right)=\frac{f(1/4,\,y)}1=1+\frac14(1-2y)\). \(\int_0^{1/2}\left[1+\frac14(1-2y)\right]dy=\frac12+\frac14\cdot\frac14=\frac9{16}\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">12</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>Lab A makes 16 independent measurements, each \(N(50,64)\). Lab B makes 9 independent measurements, each \(N(48,36)\), independent of Lab A. Let \(\bar X\) and \(\bar Y\) be the two sample means.</p>
+  <ol>
+    <li>Find \(P(|\bar X-50|\lt3)\).</li>
+    <li>Find the probability that Lab B's average is higher than Lab A's.</li>
+    <li>Let \(X_1\) be Lab A's first measurement. Find \(\text{Cov}(X_1,\bar X)\) and \(\rho(X_1,\bar X)\).</li>
+    <li>Show that \(\text{Cov}(X_1-\bar X,\,\bar X)=0\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(\bar X\sim N\left(50,\frac{64}{16}\right)=N(50,4)\). \(P(|\bar X-50|\lt3)=2\Phi(1.5)-1=0.8664\).</p>
+    <p>(b) \(\bar Y\sim N(48,4)\), so \(\bar X-\bar Y\sim N(2,8)\). \(P(\bar X-\bar Y\lt0)=\Phi\left(-\frac2{\sqrt8}\right)=1-\Phi(0.71)=0.2389\).</p>
+    <p>(c) Only the \(X_1\) term in the average is correlated with \(X_1\): \(\text{Cov}(X_1,\bar X)=\frac1{16}\cdot64=4\). \(\rho=\frac4{8\cdot2}=\frac14\).</p>
+    <p>(d) \(\text{Cov}(X_1,\bar X)-\text{Var}(\bar X)=4-4=0\).</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>

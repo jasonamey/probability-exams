@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Practice Session 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Final Practice Session 3</h1>
+  <p>12 problems, 100 points, within the scope of the final: two variables at most, problems in mixed order.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Closed book and closed notes. A calculator is allowed (no phones or tablets), plus two formula sheets (letter size, front and back), as on the real final.</li>
+    <li>Suggested time: about 2.5 hours in one sitting, or four problems at a time. The total is 100 points.</li>
+    <li>Show all necessary work and justify your answers. State where each density is positive. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+    <li>Some standard normal values are below; you will not need all of them.</li>
+  </ul>
+  <span class="label">Standard normal CDF</span>
+  <div class="tablewrap">
+  <table>
+    <tr><th>z</th><td>0.25</td><td>0.35</td><td>0.59</td><td>0.83</td><td>1.00</td><td>1.50</td></tr>
+    <tr><th>Φ(z)</th><td>0.5987</td><td>0.6368</td><td>0.7224</td><td>0.7967</td><td>0.8413</td><td>0.9332</td></tr>
+  </table>
+  </div>
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A fair coin is tossed until the first head appears, on toss \(N\). One of the \(N\) tosses is then picked at random, each equally likely. Let \(K\) be its number. Useful series: \(\sum_{n=1}^\infty\dfrac{x^n}n=-\ln(1-x)\) for \(|x|\lt1\).</p>
+  <ol>
+    <li>Find the joint PMF of \(N\) and \(K\).</li>
+    <li>Find \(P(K=1)\) and \(P(N=1\mid K=1)\).</li>
+    <li>Find \(E[K\mid N]\) and \(E[K]\).</li>
+    <li>Find \(\text{Cov}(N,K)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(P(N=n)=\left(\frac12\right)^n\) and given \(N=n\), \(K\) is uniform on \(1,\dots,n\): \(p(n,k)=\dfrac{(1/2)^n}n\), \(n=1,2,\dots,\;k=1,\dots,n\).</p>
+    <p>(b) \(P(K=1)=\sum_{n\ge1}\frac{(1/2)^n}n=-\ln\frac12=\ln2=0.6931\). \(P(N=1\mid K=1)=\frac{1/2}{\ln2}=0.7213\).</p>
+    <p>(c) \(E[K\mid N]=\frac{N+1}2\). \(E[N]=2\), so \(E[K]=\frac32\).</p>
+    <p>(d) \(E[NK]=E\left[N\cdot\frac{N+1}2\right]=\frac{E[N^2]+E[N]}2\). \(\text{Var}(N)=\frac{1-p}{p^2}=2\), so \(E[N^2]=6\) and \(E[NK]=4\). \(\text{Cov}=4-2\cdot\frac32=1\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>The joint density of \(X\) and \(Y\) is \(f(x,y)=c\,e^{-2y}\) for \(y>0,\;-y\lt x\lt y\), and 0 otherwise. Hint: \(\int_0^\infty u^ne^{-u}du=n!\).</p>
+  <ol>
+    <li>Find \(c\) and \(f_Y(y)\).</li>
+    <li>Find \(f_X(x)\) for every real \(x\).</li>
+    <li>Find \(f_{X\mid Y}(x\mid y)\), and \(\text{Var}(X)\) by conditioning on \(Y\).</li>
+    <li>Show that \(X\) and \(Y\) are uncorrelated. Are they independent?</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(f_Y(y)=\int_{-y}^yce^{-2y}dx=2cye^{-2y}\). With \(u=2y\), \(\int_0^\infty2cye^{-2y}dy=\frac c2\int_0^\infty ue^{-u}du=\frac c2\), so \(c=2\) and \(f_Y(y)=4ye^{-2y}\), \(y>0\).</p>
+    <p>(b) \(-y\lt x\lt y\) means \(y>|x|\): \(f_X(x)=\int_{|x|}^\infty2e^{-2y}dy=e^{-2|x|}\), \(-\infty\lt x\lt\infty\).</p>
+    <p>(c) \(f_{X\mid Y}(x\mid y)=\frac{2e^{-2y}}{4ye^{-2y}}=\frac1{2y}\) on \((-y,y)\): uniform. \(E[X\mid Y]=0\), \(\text{Var}(X\mid Y)=\frac{(2Y)^2}{12}=\frac{Y^2}3\). \(E[Y^2]=\int_0^\infty4y^3e^{-2y}dy=\frac4{16}\cdot3!=\frac32\). \(\text{Var}(X)=\frac13\cdot\frac32+0=\frac12\).</p>
+    <p>(d) \(E[X]=0\) and \(E[XY]=E[Y\,E[X\mid Y]]=0\), so \(\text{Cov}(X,Y)=0\). Not independent: the support \(|x|\lt y\) is not a product set (\(Y\) limits how large \(|X|\) can be).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A computer can only generate \(U\), uniform on \((0,1)\). You want to use it to produce other random variables.</p>
+  <ol>
+    <li>Find the density of \(Y=4\sqrt U\).</li>
+    <li>Show that \(Y'=4\sqrt{1-U}\) has the same distribution as \(Y\).</li>
+    <li>Find a function \(g\) so that \(g(U)\) is exponential with mean 3, and verify it.</li>
+    <li>Find \(\text{Cov}(U,Y')\) and explain its sign.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) For \(0\lt y\lt4\): \(P(4\sqrt U\le y)=P\left(U\le\frac{y^2}{16}\right)=\frac{y^2}{16}\), so \(f_Y(y)=\frac y8\), \(0\lt y\lt4\).</p>
+    <p>(b) The inequality flips: \(P(4\sqrt{1-U}\le y)=P\left(1-U\le\frac{y^2}{16}\right)=P\left(U\ge1-\frac{y^2}{16}\right)=\frac{y^2}{16}\), the same CDF.</p>
+    <p>(c) \(g(u)=-3\ln(1-u)\) (or \(-3\ln u\)). Check: for \(t>0\), \(P(-3\ln(1-U)\le t)=P(1-U\ge e^{-t/3})=P(U\le1-e^{-t/3})=1-e^{-t/3}\).</p>
+    <p>(d) \(E[Y']=\int_0^4y\cdot\frac y8dy=\frac83\). With \(w=1-u\): \(E[UY']=\int_0^14(1-w)\sqrt w\,dw=4\left(\frac23-\frac25\right)=\frac{16}{15}\). \(\text{Cov}=\frac{16}{15}-\frac12\cdot\frac83=-\frac4{15}\). Negative, since \(Y'\) decreases as \(U\) increases.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">4</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>Five people are at a party. Each of the 10 pairs knows each other with probability \(\frac12\), independently. A <em>trio</em> is a set of three people who all know each other.</p>
+  <ol>
+    <li>Find the expected number of trios.</li>
+    <li>Two different sets of three people share either one person or two. In each case find the covariance of their trio indicators.</li>
+    <li>Find the variance of the number of trios.</li>
+    <li>Let \(D_1\) and \(D_2\) be the numbers of people that persons 1 and 2 know. Find \(\rho(D_1,D_2)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(\binom53=10\) sets, each needing 3 acquaintances: \(10\cdot\frac18=\frac54\).</p>
+    <p>(b) Sharing one person: no pair in common, so the indicators are independent and the covariance is 0. Sharing two people: one pair in common, so both are trios with probability \(\left(\frac12\right)^5\): \(\frac1{32}-\frac1{64}=\frac1{64}\).</p>
+    <p>(c) Choose the shared pair (10 ways), then 2 of the other 3 people (3 ways): 30 unordered pairs of sets share two people. \(\text{Var}=10\cdot\frac18\cdot\frac78+2\cdot30\cdot\frac1{64}=\frac{70}{64}+\frac{60}{64}=\frac{65}{32}=2.0313\).</p>
+    <p>(d) \(D_1\) and \(D_2\) are each sums of 4 indicators, and the only one in common is “1 knows 2”. \(\text{Cov}(D_1,D_2)=\frac14\), \(\text{Var}(D_i)=4\cdot\frac14=1\), so \(\rho=\frac14\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">5</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>Let \(U\) be uniform on \((0,1)\), and let \(B\) be independent of \(U\) with \(P(B=0)=P(B=1)=\frac12\). Define \(X=U+B\).</p>
+  <ol>
+    <li>Derive the MGF of \(U\) for \(t\ne0\).</li>
+    <li>Find the MGF of \(X\), and identify the distribution of \(X\).</li>
+    <li>Find \(\text{Var}(X)\) in two ways.</li>
+    <li>Find \(\rho(B,X)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(M_U(t)=\int_0^1e^{tu}du=\dfrac{e^t-1}t\).</p>
+    <p>(b) \(M_B(t)=\frac{1+e^t}2\). By independence \(M_X(t)=\dfrac{(1+e^t)(e^t-1)}{2t}=\dfrac{e^{2t}-1}{2t}\), which is the MGF of the uniform distribution on \((0,2)\). So \(X\sim\text{Unif}(0,2)\).</p>
+    <p>(c) From the sum: \(\frac1{12}+\frac14=\frac13\). From the distribution: \(\frac{2^2}{12}=\frac13\).</p>
+    <p>(d) \(\text{Cov}(B,U+B)=\text{Var}(B)=\frac14\). \(\rho=\dfrac{1/4}{\frac12\cdot\frac1{\sqrt3}}=\frac{\sqrt3}2=0.8660\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">6</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A laptop battery lasts \(X\) hours, where \(P(X>t)=\left(1-\dfrac t{10}\right)^2\) for \(0\le t\le10\).</p>
+  <ol>
+    <li>Find the density of \(X\), and find \(E[X]\) without using it.</li>
+    <li>Find \(\text{Var}(X)\).</li>
+    <li>The battery has already lasted 4 hours. Find the probability that it lasts at least 3 more, and the expected remaining time.</li>
+    <li>Let \(N\) be the number of <em>complete</em> hours the battery lasts. Find \(E[N]\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(f(x)=-\frac d{dx}\left(1-\frac x{10}\right)^2=\frac15\left(1-\frac x{10}\right)\), \(0\lt x\lt10\). \(E[X]=\int_0^{10}P(X>t)dt=\int_0^{10}\left(1-\frac t{10}\right)^2dt=\frac{10}3\).</p>
+    <p>(b) \(E[X^2]=\int_0^{10}\frac15\left(x^2-\frac{x^3}{10}\right)dx=\frac15\left(\frac{1000}3-250\right)=\frac{50}3\). \(\text{Var}(X)=\frac{50}3-\frac{100}9=\frac{50}9\).</p>
+    <p>(c) \(P(X>4+s\mid X>4)=\frac{(1-(4+s)/10)^2}{(0.6)^2}=\left(1-\frac s6\right)^2\), \(0\le s\le6\). At \(s=3\) this is \(\frac14\). Expected remaining time \(\int_0^6\left(1-\frac s6\right)^2ds=2\) hours.</p>
+    <p>(d) \(N\ge i\iff X\ge i\). \(E[N]=\sum_{i=1}^{9}P(N\ge i)=\sum_{i=1}^9\left(1-\frac i{10}\right)^2=\frac{81+64+\cdots+1}{100}=\frac{285}{100}=2.85\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">7</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>The random variables \(X\) and \(Y\) are independent, each uniform on \((0,1)\). Define \(U=2X+Y\) and \(V=X+Y\).</p>
+  <ol>
+    <li>Find the joint density of \(U\) and \(V\), and describe the region with inequalities.</li>
+    <li>Find the density of \(U\).</li>
+    <li>Compute \(P(2X+Y>2.5)\).</li>
+    <li>Find \(\rho(U,V)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(x=u-v\), \(y=2v-u\). \(J=\begin{vmatrix}2&1\\1&1\end{vmatrix}=1\), so \(f_{U,V}(u,v)=1\) on \(0\lt u-v\lt1,\;0\lt2v-u\lt1\).</p>
+    <p>(b) For fixed \(u\), solve both conditions for \(v\): \(u-1\lt v\lt u\) and \(\frac u2\lt v\lt\frac{u+1}2\). So \(v\) runs from the larger lower limit to the smaller upper limit.</p>
+    <p>\(0\lt u\le1\): from \(\frac u2\) to \(u\), \(f_U(u)=\frac u2\). \(1\lt u\le2\): from \(\frac u2\) to \(\frac{u+1}2\), \(f_U(u)=\frac12\). \(2\lt u\lt3\): from \(u-1\) to \(\frac{u+1}2\), \(f_U(u)=\frac{3-u}2\). Otherwise 0.</p>
+    <p>(c) \(\int_{2.5}^3\frac{3-u}2du=\frac{(0.5)^2}4=\frac1{16}\).</p>
+    <p>(d) \(\text{Cov}(2X+Y,X+Y)=2\,\text{Var}(X)+\text{Var}(Y)=\frac3{12}=\frac14\). \(\text{Var}(U)=\frac5{12}\), \(\text{Var}(V)=\frac2{12}\). \(\rho=\dfrac{1/4}{\sqrt{10/144}}=\frac3{\sqrt{10}}=0.9487\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">8</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A packet holds 10 seeds. The germination probability \(P\) varies from packet to packet and is uniform on \((0.4,1)\). Given \(P=p\), the seeds germinate independently with probability \(p\). Let \(Y\) be the number that germinate.</p>
+  <ol>
+    <li>Find \(E[Y]\).</li>
+    <li>Find \(\text{Var}(Y)\), and compare it with the variance if every packet had \(p=0.7\).</li>
+    <li>Let \(I_1\) and \(I_2\) be the indicators that seeds 1 and 2 germinate. Find \(\text{Cov}(I_1,I_2)\) and \(\rho(I_1,I_2)\).</li>
+    <li>Find \(\text{Cov}(P,Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(E[Y\mid P]=10P\) and \(E[P]=0.7\), so \(E[Y]=7\).</p>
+    <p>(b) \(\text{Var}(P)=\frac{0.36}{12}=0.03\), \(E[P^2]=0.49+0.03=0.52\). \(E[10P(1-P)]=10(0.7-0.52)=1.8\). \(\text{Var}(10P)=3\). \(\text{Var}(Y)=4.8\), compared with \(10(0.7)(0.3)=2.1\).</p>
+    <p>(c) \(E[I_1I_2]=E[E[I_1I_2\mid P]]=E[P^2]=0.52\), so \(\text{Cov}=0.52-0.49=0.03\). \(\text{Var}(I_1)=0.21\), \(\rho=\frac{0.03}{0.21}=\frac17\). The seeds are independent given \(P\), but not unconditionally.</p>
+    <p>(d) \(E[PY]=E[P\cdot10P]=5.2\), so \(\text{Cov}(P,Y)=5.2-0.7(7)=0.3\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">9</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>The number \(X\) is equally likely to be 0, 1, 2 or 3. Independently, \(Y\) is the number of heads in two tosses of a fair coin. Let \(Z=X+Y\).</p>
+  <ol>
+    <li>Find the PMF of \(Z\).</li>
+    <li>Find \(E[X\mid Z=4]\).</li>
+    <li>Compute \(P(X>Y)\).</li>
+    <li>Find \(\text{Var}(Z)\) and \(\text{Cov}(Z,Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(p_Y=\left(\frac14,\frac24,\frac14\right)\). In units of \(\frac1{16}\), \(p_Z(k)=\sum_jp_Y(j)p_X(k-j)\) gives \(1,3,4,4,3,1\) for \(k=0,1,2,3,4,5\).</p>
+    <p>(b) \(Z=4\) happens as \((X,Y)=(2,2)\) with weight 1 or \((3,1)\) with weight 2. \(E[X\mid Z=4]=\frac{2\cdot1+3\cdot2}3=\frac83\).</p>
+    <p>(c) \(\frac14P(X>0)+\frac12P(X>1)+\frac14P(X>2)=\frac14\cdot\frac34+\frac12\cdot\frac24+\frac14\cdot\frac14=\frac12\).</p>
+    <p>(d) \(\text{Var}(X)=\frac{0+1+4+9}4-\left(\frac32\right)^2=\frac54\), \(\text{Var}(Y)=\frac12\). \(\text{Var}(Z)=\frac74\), \(\text{Cov}(Z,Y)=\text{Var}(Y)=\frac12\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">10</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>The joint density of \(X\) and \(Y\) is \(f(x,y)=c\,xy\) for \(0\lt x\lt1,\;0\lt y\lt2x\), and 0 otherwise.</p>
+  <ol>
+    <li>Find \(c\) and both marginal densities.</li>
+    <li>Compute \(P(Y\lt X)\).</li>
+    <li>Find \(f_{X\mid Y}(x\mid y)\) and compute \(P\left(X>\frac34\mid Y=1\right)\).</li>
+    <li>Find \(E[Y\mid X]\), and use it to find \(\text{Cov}(X,Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(f_X(x)=\int_0^{2x}cxy\,dy=2cx^3\), which integrates to \(\frac c2\), so \(c=2\): \(f_X(x)=4x^3\), \(0\lt x\lt1\). For fixed \(y\in(0,2)\), \(y\lt2x\iff x>\frac y2\): \(f_Y(y)=\int_{y/2}^12xy\,dx=y\left(1-\frac{y^2}4\right)\), \(0\lt y\lt2\).</p>
+    <p>(b) \(\int_0^1\int_0^x2xy\,dy\,dx=\int_0^1x^3dx=\frac14\).</p>
+    <p>(c) \(f_{X\mid Y}(x\mid y)=\dfrac{2x}{1-y^2/4}\), \(\frac y2\lt x\lt1\). At \(y=1\): \(\frac83x\) on \(\left(\frac12,1\right)\), so \(P\left(X>\frac34\mid Y=1\right)=\frac43\left(1-\frac9{16}\right)=\frac7{12}\).</p>
+    <p>(d) \(f_{Y\mid X}(y\mid x)=\frac{2xy}{4x^3}=\frac y{2x^2}\), so \(E[Y\mid X]=\int_0^{2X}\frac{y^2}{2X^2}dy=\frac{4X}3\). Then \(\text{Cov}(X,Y)=\text{Cov}\left(X,\frac{4X}3\right)=\frac43\text{Var}(X)\). \(E[X]=\frac45\), \(E[X^2]=\frac23\), \(\text{Var}(X)=\frac2{75}\). \(\text{Cov}=\frac8{225}=0.0356\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">11</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>The random variables \(X\) and \(Y\) are independent with MGFs \(M_X(t)=e^{10t+2t^2}\) and \(M_Y(t)=e^{5t+4.5t^2}\). A profit is \(T=3X-2Y+5\).</p>
+  <ol>
+    <li>Find the MGF of \(T\) and name its distribution.</li>
+    <li>Compute \(P(T>30)\).</li>
+    <li>Find the constant \(a\) for which \(T\) and \(X+aY\) are uncorrelated.</li>
+    <li>For that \(a\), find the joint MGF of \(T\) and \(X+aY\), and decide whether they are independent.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(M_T(t)=e^{5t}M_X(3t)M_Y(-2t)=e^{5t}e^{30t+18t^2}e^{-10t+18t^2}=e^{25t+36t^2}\): \(T\sim N(25,72)\).</p>
+    <p>(b) \(P\left(Z>\frac5{\sqrt{72}}\right)=1-\Phi(0.59)=1-0.7224=0.2776\).</p>
+    <p>(c) \(\text{Var}(X)=4\), \(\text{Var}(Y)=9\). \(\text{Cov}(3X-2Y,\,X+aY)=3(4)-2a(9)=0\), so \(a=\frac23\).</p>
+    <p>(d) \(E\left[e^{sT+t(X+\frac23Y)}\right]=e^{5s}M_X(3s+t)M_Y\left(-2s+\frac23t\right)\). The quadratic part is \(2(3s+t)^2+4.5\left(-2s+\frac23t\right)^2=36s^2+4t^2+(12-12)st\), and the linear part is \(25s+\frac{40}3t\). So it equals \(e^{25s+36s^2}\cdot e^{\frac{40}3t+4t^2}=M_T(s)\,M_{X+\frac23Y}(t)\). It factors, so they are independent.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">12</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A gondola on a Ferris wheel of radius 15 m is stopped at a random moment. Its angle \(\Theta\) is uniform on \((0,2\pi)\). Its horizontal distance from the centre line is \(W=15\cos\Theta\) (negative to the left), and its height is \(H=20+15\sin\Theta\).</p>
+  <ol>
+    <li>Find the density of \(W\).</li>
+    <li>Find \(E[W]\) and \(\text{Var}(W)\).</li>
+    <li>Compute \(P(H>27.5)\).</li>
+    <li>Find \(\text{Cov}(W,H)\). Are \(W\) and \(H\) independent?</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) For \(-15\lt w\lt15\), let \(\alpha=\arccos\frac w{15}\in(0,\pi)\). \(15\cos\theta\le w\) exactly when \(\alpha\le\theta\le2\pi-\alpha\), so \(F_W(w)=\frac{2\pi-2\alpha}{2\pi}=1-\frac1\pi\arccos\frac w{15}\). Differentiating, \(f_W(w)=\dfrac1{\pi\sqrt{225-w^2}}\), \(-15\lt w\lt15\).</p>
+    <p>(b) \(E[W]=\frac{15}{2\pi}\int_0^{2\pi}\cos\theta\,d\theta=0\). \(E[W^2]=\frac{225}{2\pi}\int_0^{2\pi}\cos^2\theta\,d\theta=\frac{225}2\), so \(\text{Var}(W)=112.5\).</p>
+    <p>(c) \(H>27.5\iff\sin\Theta>\frac12\iff\frac\pi6\lt\Theta\lt\frac{5\pi}6\): probability \(\frac{2\pi/3}{2\pi}=\frac13\).</p>
+    <p>(d) \(\text{Cov}(W,H)=225\,E[\cos\Theta\sin\Theta]-0=\frac{225}{2\pi}\int_0^{2\pi}\frac12\sin2\theta\,d\theta=0\). Not independent: \(W^2+(H-20)^2=225\) always, so knowing \(W\) leaves at most two possible heights.</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>

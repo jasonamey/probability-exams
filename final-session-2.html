@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Practice Session 2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Final Practice Session 2</h1>
+  <p>12 problems, 100 points, within the scope of the final: two variables at most, problems in mixed order.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Closed book and closed notes. A calculator is allowed (no phones or tablets), plus two formula sheets (letter size, front and back), as on the real final.</li>
+    <li>Suggested time: about 2.5 hours in one sitting, or four problems at a time. The total is 100 points.</li>
+    <li>Show all necessary work and justify your answers. State where each density is positive. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+    <li>Some standard normal values are below; you will not need all of them.</li>
+  </ul>
+  <span class="label">Standard normal CDF</span>
+  <div class="tablewrap">
+  <table>
+    <tr><th>z</th><td>0.50</td><td>0.83</td><td>1.00</td><td>1.20</td><td>1.47</td><td>1.96</td></tr>
+    <tr><th>Φ(z)</th><td>0.6915</td><td>0.7967</td><td>0.8413</td><td>0.8849</td><td>0.9292</td><td>0.9750</td></tr>
+  </table>
+  </div>
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A phone's remaining charge lasts \(X\) hours, exponential with mean 1. The call you are about to make takes \(Y\) hours, uniform on \((0,1)\), independent of \(X\).</p>
+  <ol>
+    <li>Find the probability that the phone lasts through the call.</li>
+    <li>Find the probability that the charge is at least twice what the call needs.</li>
+    <li>Given that the phone lasts through the call, find the density of \(Y\) and its expected value.</li>
+    <li>Find the expected charge left after the call, \(E[g(X,Y)]\) with \(g(x,y)=x-y\) if \(x>y\) and 0 otherwise.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(P(X>Y)=\int_0^1P(X>y)\,dy=\int_0^1e^{-y}dy=1-e^{-1}=0.6321\).</p>
+    <p>(b) \(P(X\ge2Y)=\int_0^1e^{-2y}dy=\frac{1-e^{-2}}2=0.4323\).</p>
+    <p>(c) \(P(Y\le y\mid X>Y)=\frac{\int_0^ye^{-s}ds}{1-e^{-1}}\), so the density is \(\frac{e^{-y}}{1-e^{-1}}\), \(0\lt y\lt1\): long calls become less likely. By parts, \(\int_0^1ye^{-y}dy=1-2e^{-1}\), so the mean is \(\frac{1-2e^{-1}}{1-e^{-1}}=0.4180\).</p>
+    <p>(d) \(\int_0^1\int_y^\infty(x-y)e^{-x}dx\,dy\). With \(u=x-y\) the inner integral is \(e^{-y}\int_0^\infty ue^{-u}du=e^{-y}\). So the answer is \(\int_0^1e^{-y}dy=1-e^{-1}=0.6321\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>The joint density of \(X\) and \(Y\) is \(f(x,y)=c\,x\) for \(0\lt x\lt1,\;0\lt y\lt1-x^2\), and 0 otherwise.</p>
+  <ol>
+    <li>Find \(c\) and both marginal densities.</li>
+    <li>Find \(f_{Y\mid X}(y\mid x)\), \(E[Y\mid X]\) and \(P\left(Y>\frac12\mid X=\frac12\right)\).</li>
+    <li>Find \(f_{X\mid Y}(x\mid y)\).</li>
+    <li>Compute \(P(Y\lt X^2)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(f_X(x)=\int_0^{1-x^2}cx\,dy=cx(1-x^2)\), and \(\int_0^1cx(1-x^2)dx=\frac c4\), so \(c=4\): \(f_X(x)=4x(1-x^2)\), \(0\lt x\lt1\). For fixed \(y\), \(y\lt1-x^2\iff x\lt\sqrt{1-y}\): \(f_Y(y)=\int_0^{\sqrt{1-y}}4x\,dx=2(1-y)\), \(0\lt y\lt1\).</p>
+    <p>(b) \(\frac{4x}{4x(1-x^2)}=\frac1{1-x^2}\), \(0\lt y\lt1-x^2\): uniform. \(E[Y\mid X]=\frac{1-X^2}2\). At \(x=\frac12\), uniform on \(\left(0,\frac34\right)\): \(P\left(Y>\frac12\right)=\frac{1/4}{3/4}=\frac13\).</p>
+    <p>(c) \(\dfrac{4x}{2(1-y)}=\dfrac{2x}{1-y}\), \(0\lt x\lt\sqrt{1-y}\).</p>
+    <p>(d) \(y\) runs from 0 to the smaller of \(x^2\) and \(1-x^2\); they cross at \(x=\frac1{\sqrt2}\). \(\int_0^{1/\sqrt2}4x\cdot x^2dx+\int_{1/\sqrt2}^14x(1-x^2)dx=\left[x^4\right]_0^{1/\sqrt2}+\left[2x^2-x^4\right]_{1/\sqrt2}^1=\frac14+\left(1-\frac34\right)=\frac12\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>You roll a fair die. If it shows 1, 2, 3 or 4, you collect that many dollars and the game ends. If it shows 5 or 6, you collect that many dollars and roll again under the same rules. Let \(X\) be your total winnings and \(N\) the number of rolls.</p>
+  <ol>
+    <li>Find \(E[N]\).</li>
+    <li>Find \(E[X]\) by conditioning on the first roll.</li>
+    <li>Find \(E[X^2]\) the same way, and \(\text{Var}(X)\).</li>
+    <li>Find the expected winnings given that the first roll is a 6.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Each roll ends the game with probability \(\frac23\), so \(N\) is geometric and \(E[N]=\frac32\).</p>
+    <p>(b) After a 5 or 6 the game starts afresh: \(E[X]=\frac{1+2+3+4}6+\frac{5+E[X]}6+\frac{6+E[X]}6=\frac{21}6+\frac13E[X]\), so \(E[X]=\frac{21}4=5.25\).</p>
+    <p>(c) After a 5, the total is \(5+X'\) with \(E[(5+X')^2]=25+10E[X]+E[X^2]\), and similarly after a 6. \(E[X^2]=\frac{1+4+9+16}6+\frac{25+10(5.25)+E[X^2]}6+\frac{36+12(5.25)+E[X^2]}6=\frac{206.5}6+\frac13E[X^2]\), so \(E[X^2]=51.625\). \(\text{Var}(X)=51.625-27.5625=24.0625\).</p>
+    <p>(d) \(6+E[X]=11.25\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">4</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>The random variables \(X\) and \(Y\) have joint MGF \(M(s,t)=\exp\left\{2(e^s-1)+3(e^t-1)+(e^{s+t}-1)\right\}\).</p>
+  <ol>
+    <li>Find the marginal MGFs and name the distributions of \(X\) and \(Y\).</li>
+    <li>Are \(X\) and \(Y\) independent?</li>
+    <li>Find \(E[XY]=\left.\dfrac{\partial^2M}{\partial s\,\partial t}\right|_{s=t=0}\), \(\text{Cov}(X,Y)\) and \(\rho(X,Y)\).</li>
+    <li>Find the MGF of \(X+Y\). Is \(X+Y\) Poisson? Find its mean and variance.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(M_X(s)=M(s,0)=e^{3(e^s-1)}\): \(X\sim\text{Po}(3)\). \(M_Y(t)=M(0,t)=e^{4(e^t-1)}\): \(Y\sim\text{Po}(4)\).</p>
+    <p>(b) No: \(M_X(s)M_Y(t)=e^{3(e^s-1)+4(e^t-1)}\ne M(s,t)\).</p>
+    <p>(c) \(\frac{\partial M}{\partial s}=(2e^s+e^{s+t})M\). Differentiate in \(t\): \(e^{s+t}M+(2e^s+e^{s+t})(3e^t+e^{s+t})M\). At \((0,0)\): \(1+3\cdot4=13\). \(\text{Cov}=13-12=1\), \(\rho=\frac1{\sqrt{12}}=0.2887\).</p>
+    <p>(d) Set \(s=t\): \(M_{X+Y}(t)=\exp\{5(e^t-1)+(e^{2t}-1)\}\). This is not of the form \(e^{\lambda(e^t-1)}\), so it is not Poisson. Mean \(3+4=7\); variance \(3+4+2(1)=9\), and a Poisson variable would have them equal.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">5</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A technician has scheduled one hour for a job whose actual length \(X\) (in hours) is exponential with mean 1. Let \(Y=|X-1|\) be the scheduling error.</p>
+  <ol>
+    <li>Find the CDF of \(Y\).</li>
+    <li>Find the density of \(Y\).</li>
+    <li>Compute the probability that the error is less than half an hour.</li>
+    <li>Find \(E[Y]\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(|X-1|\le y\iff1-y\le X\le1+y\), but \(X\) cannot be negative, so there are two cases.</p>
+    <p>\(0\lt y\lt1\): \(F_Y(y)=e^{-(1-y)}-e^{-(1+y)}\). \(y\ge1\): the lower bound is below 0, so \(F_Y(y)=P(X\le1+y)=1-e^{-(1+y)}\). \(F_Y(y)=0\) for \(y\le0\).</p>
+    <p>(b) \(f_Y(y)=e^{-1}(e^y+e^{-y})\) for \(0\lt y\lt1\), and \(f_Y(y)=e^{-(1+y)}\) for \(y>1\).</p>
+    <p>(c) \(F_Y\left(\frac12\right)=e^{-1/2}-e^{-3/2}=0.3834\).</p>
+    <p>(d) Use the density of \(X\): \(\int_0^1(1-x)e^{-x}dx+\int_1^\infty(x-1)e^{-x}dx\). The first is \((1-e^{-1})-(1-2e^{-1})=e^{-1}\); the second, with \(u=x-1\), is \(e^{-1}\int_0^\infty ue^{-u}du=e^{-1}\). Total \(2e^{-1}=0.7358\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">6</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>For a randomly chosen household, let \(X\) be the number of cars (0, 1 or 2) and let \(Y=1\) if someone in the household commutes by train, \(Y=0\) otherwise. The joint PMF is below, and it is known that \(E[X]=1\).</p><div class="tablewrap"><table><tr><th></th><th>X = 0</th><th>X = 1</th><th>X = 2</th></tr><tr><th>Y = 0</th><td>0.10</td><td>0.30</td><td>a</td></tr><tr><th>Y = 1</th><td>0.20</td><td>b</td><td>0.10</td></tr></table></div><p></p>
+  <ol>
+    <li>Find \(a\) and \(b\).</li>
+    <li>Find \(\text{Cov}(X,Y)\) and \(\rho(X,Y)\), and interpret the sign.</li>
+    <li>Find \(E[X\mid Y=0]\) and \(E[X\mid Y=1]\), and check that they average to \(E[X]\).</li>
+    <li>Find \(\text{Var}(X+Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Total probability: \(a+b=0.3\). \(E[X]=0.30+2a+b+0.20=1\), so \(2a+b=0.5\). Hence \(a=0.2,\;b=0.1\).</p>
+    <p>(b) \(E[Y]=0.4\), \(E[XY]=0.1+0.2=0.3\), \(\text{Cov}=0.3-0.4=-0.1\). \(p_X=(0.3,0.4,0.3)\), \(\text{Var}(X)=0.6\), \(\text{Var}(Y)=0.24\). \(\rho=\frac{-0.1}{\sqrt{0.144}}=-0.2635\). Households with more cars are less likely to have a train commuter.</p>
+    <p>(c) \(E[X\mid Y=0]=\frac{0.3+0.4}{0.6}=\frac76\), \(E[X\mid Y=1]=\frac{0.1+0.2}{0.4}=\frac34\). \(0.6\cdot\frac76+0.4\cdot\frac34=0.7+0.3=1\).</p>
+    <p>(d) \(0.6+0.24+2(-0.1)=0.64\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">7</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>The random variables \(X\) and \(Y\) are independent standard normal. Define \(U=\dfrac{3X+4Y}5\) and \(V=\dfrac{4X-3Y}5\).</p>
+  <ol>
+    <li>Find the joint density of \(U\) and \(V\). (Check first that \(u^2+v^2=x^2+y^2\).)</li>
+    <li>What are the marginal distributions of \(U\) and \(V\)? Are they independent?</li>
+    <li>Compute \(P(3X+4Y>5)\).</li>
+    <li>Compute \(P(3X+4Y>5,\;4X\lt3Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(u^2+v^2=\frac{(9+16)x^2+(16+9)y^2+(24-24)xy}{25}=x^2+y^2\). \(J=\frac1{25}\begin{vmatrix}3&4\\4&-3\end{vmatrix}=-1\), so \(|J|^{-1}=1\). \(f_{U,V}(u,v)=\frac1{2\pi}e^{-(x^2+y^2)/2}=\frac1{2\pi}e^{-(u^2+v^2)/2}\) for all real \(u,v\).</p>
+    <p>(b) The density factors as \(\frac1{\sqrt{2\pi}}e^{-u^2/2}\cdot\frac1{\sqrt{2\pi}}e^{-v^2/2}\), so \(U\) and \(V\) are independent, each \(N(0,1)\).</p>
+    <p>(c) \(P(U>1)=1-\Phi(1)=0.1587\).</p>
+    <p>(d) \(4X\lt3Y\iff V\lt0\). By independence, \(P(U>1)P(V\lt0)=0.1587\cdot\frac12=0.0793\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">8</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>Walking to the station takes \(X\) hours, uniform on \((0,1)\). The wait for a train is \(Y\) hours, with density \(2(1-y)\) for \(0\lt y\lt1\), independent of \(X\). Let \(Z=X+Y\).</p>
+  <ol>
+    <li>Find the density of \(Z\).</li>
+    <li>Compute the probability that the total is more than one hour.</li>
+    <li>Find \(E[Z]\) and \(\text{Var}(Z)\).</li>
+    <li>Find \(\text{Cov}(Z,\,X-Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(f_Z(z)=\int f_X(z-y)f_Y(y)dy\), with \(0\lt y\lt1\) and \(0\lt z-y\lt1\), that is \(z-1\lt y\lt z\).</p>
+    <p>\(0\lt z\le1\): \(\int_0^z2(1-y)dy=2z-z^2\). \(1\lt z\lt2\): \(\int_{z-1}^12(1-y)dy=\left[-(1-y)^2\right]_{z-1}^1=(2-z)^2\). Otherwise 0.</p>
+    <p>(b) \(\int_1^2(2-z)^2dz=\frac13\).</p>
+    <p>(c) \(E[Y]=\int_0^12y(1-y)dy=\frac13\), \(E[Y^2]=\int_0^12y^2(1-y)dy=\frac16\), \(\text{Var}(Y)=\frac1{18}\). \(E[Z]=\frac12+\frac13=\frac56\), \(\text{Var}(Z)=\frac1{12}+\frac1{18}=\frac5{36}\).</p>
+    <p>(d) \(\text{Var}(X)-\text{Var}(Y)=\frac1{12}-\frac1{18}=\frac1{36}\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">9</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A basketball player makes each free throw with probability 0.7, independently, and takes 10 of them. Let \(B\) be the number of times two consecutive shots both go in (three makes in a row count as two).</p>
+  <ol>
+    <li>Find \(E[B]\).</li>
+    <li>Let \(I_i=1\) if shots \(i\) and \(i+1\) both go in. Find \(\text{Cov}(I_1,I_2)\) and \(\text{Cov}(I_1,I_3)\).</li>
+    <li>Find \(\text{Var}(B)\).</li>
+    <li>Find \(E[B]\) given that the fifth shot was missed.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(B=\sum_{i=1}^9I_i\) with \(P(I_i=1)=0.49\), so \(E[B]=4.41\).</p>
+    <p>(b) \(I_1I_2=1\) needs three makes: \(0.343-0.49^2=0.1029\). \(I_1\) and \(I_3\) use different shots, so they are independent and the covariance is 0.</p>
+    <p>(c) There are 8 adjacent pairs: \(\text{Var}(B)=9(0.49)(0.51)+2\cdot8(0.1029)=2.2491+1.6464=3.8955\).</p>
+    <p>(d) The miss makes \(I_4=I_5=0\). The other 7 indicators do not involve shot 5: \(7(0.49)=3.43\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">10</div><div class="body">
+  <span class="pts">9 points</span>
+  <p>For each joint density below, find the constant \(c\), decide whether \(X\) and \(Y\) are independent (justify), and compute the probability.</p>
+  <ol>
+    <li>\(f(x,y)=c(1+x)(1+y)\) for \(0\lt x\lt1,\;0\lt y\lt1\); \(P\left(X\lt\frac12\right)\).</li>
+    <li>\(f(x,y)=c\,e^{-(x+y)}\) for \(0\lt x\lt y\lt\infty\); \(P(X>1)\).</li>
+    <li>\(f(x,y)=c(x+y^2)\) for \(0\lt x\lt1,\;0\lt y\lt1\); \(P(X>Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(\int_0^1(1+x)dx=\frac32\), so \(c=\left(\frac23\right)^2=\frac49\). Independent: the support is a rectangle and \(f=h(x)g(y)\). \(f_X(x)=\frac23(1+x)\), so \(P\left(X\lt\frac12\right)=\frac23\left(\frac12+\frac18\right)=\frac5{12}\).</p>
+    <p>(b) \(f_X(x)=ce^{-x}\int_x^\infty e^{-y}dy=ce^{-2x}\), which integrates to \(\frac c2\), so \(c=2\). Not independent: the formula factors, but the support \(x\lt y\) is not a product set. \(P(X>1)=\int_1^\infty2e^{-2x}dx=e^{-2}=0.1353\).</p>
+    <p>(c) \(\iint(x+y^2)=\frac12+\frac13=\frac56\), so \(c=\frac65\). Not independent: \(x+y^2\) cannot be written as \(h(x)g(y)\); the marginals are \(\frac65\left(x+\frac13\right)\) and \(\frac65\left(\frac12+y^2\right)\), whose product is not \(f\). \(P(X>Y)=\frac65\int_0^1\int_0^x(x+y^2)dy\,dx=\frac65\int_0^1\left(x^2+\frac{x^3}3\right)dx=\frac65\cdot\frac5{12}=\frac12\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">11</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>A coffee shop's daily sales are independent normal random variables with mean $100 and standard deviation $12. Let \(S\) be the total for days 1–7 and \(T\) the total for days 5–11.</p>
+  <ol>
+    <li>Find \(\text{Cov}(S,T)\) and \(\rho(S,T)\).</li>
+    <li>Find \(\text{Var}(T-S)\).</li>
+    <li>Compute \(P(T>S+50)\).</li>
+    <li>Find \(E[T\mid S_{5,6,7}=330]\), where \(S_{5,6,7}\) is the total for days 5, 6 and 7.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) The shared days are 5, 6, 7: \(\text{Cov}(S,T)=3\cdot144=432\). \(\text{Var}(S)=\text{Var}(T)=7\cdot144\), so \(\rho=\frac37=0.4286\).</p>
+    <p>(b) The shared days cancel, leaving days 8–11 minus days 1–4: \(8\cdot144=1152\).</p>
+    <p>(c) \(T-S\sim N(0,1152)\). \(P\left(Z>\frac{50}{\sqrt{1152}}\right)=1-\Phi(1.47)=1-0.9292=0.0708\).</p>
+    <p>(d) Days 8–11 are independent of days 5–7: \(330+4(100)=730\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">12</div><div class="body">
+  <span class="pts">8 points</span>
+  <p>At a call centre, 30% of calls are from businesses and 70% from individuals. Business calls have mean 8 minutes and standard deviation 3; individual calls have mean 3 and standard deviation 2. Let \(T\) be the length of a random call.</p>
+  <ol>
+    <li>Find \(E[T]\).</li>
+    <li>Find \(\text{Var}(T)\), and say how much of it comes from the difference between the two kinds of caller.</li>
+    <li>Let \(B=1\) for a business call and 0 otherwise. Find \(\text{Cov}(B,T)\) and \(\rho(B,T)\).</li>
+    <li>Find the mean and variance of the total length of 40 independent calls.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(0.3(8)+0.7(3)=4.5\).</p>
+    <p>(b) \(E[\text{Var}(T\mid B)]=0.3(9)+0.7(4)=5.5\). \(\text{Var}(E[T\mid B])=0.3(8-4.5)^2+0.7(3-4.5)^2=3.675+1.575=5.25\). \(\text{Var}(T)=10.75\), of which 5.25 (about 49%) is due to the kind of caller.</p>
+    <p>(c) \(E[BT]=0.3(8)=2.4\), so \(\text{Cov}=2.4-0.3(4.5)=1.05\). \(\rho=\frac{1.05}{\sqrt{0.21\cdot10.75}}=0.6988\).</p>
+    <p>(d) Mean \(40(4.5)=180\), variance \(40(10.75)=430\).</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>
