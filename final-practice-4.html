@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Practice D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Final Practice Exam D</h1>
+  <p>4 problems, 100 points, built on the sample final: one long multi-part problem plus shorter ones, a little harder than the sample. Two variables at most.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Closed book and closed notes. A calculator is allowed (no phones or tablets), plus two formula sheets (letter size, front and back), as on the real final.</li>
+    <li>Time limit: 2 hours. The total is 100 points.</li>
+    <li>Show all necessary work and justify your answers. State where each density is positive. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+  </ul>
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">18 points</span>
+  <p>Let \(X\) be an exponential random variable with rate \(\lambda>0\). Hint: \(\int_0^\infty u^ne^{-u}du=n!\).</p>
+  <ol>
+    <li>Find \(E[X^n]\), where \(n\) is a positive integer.</li>
+    <li>Find the probability density function of \(Y=1-e^{-\lambda X}\), and name the distribution of \(Y\).</li>
+    <li>Find the probability density function of \(W=\dfrac1{\sqrt X}\).</li>
+    <li>Find \(\text{Cov}(X,Y)\) and \(\rho(X,Y)\). \(Y\) is completely determined by \(X\); why is the correlation not 1?</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Substitute \(u=\lambda x\): \(E[X^n]=\int_0^\infty x^n\lambda e^{-\lambda x}dx=\frac1{\lambda^n}\int_0^\infty u^ne^{-u}du=\dfrac{n!}{\lambda^n}\).</p>
+    <p>(b) \(x\in(0,\infty)\) gives \(y\in(0,1)\), and \(Y\) increases with \(X\). The inverse is \(x=-\frac1\lambda\ln(1-y)\), with \(\frac{dx}{dy}=\frac1{\lambda(1-y)}\). So \(f_Y(y)=\lambda e^{\ln(1-y)}\cdot\frac1{\lambda(1-y)}=1\) for \(0\lt y\lt1\): \(Y\sim\text{Unif}(0,1)\).</p>
+    <p>(c) \(W\) decreases in \(X\), so the inequality flips. For \(w>0\): \(P\left(\frac1{\sqrt X}\le w\right)=P\left(\sqrt X\ge\frac1w\right)=P\left(X\ge\frac1{w^2}\right)=e^{-\lambda/w^2}\). Differentiating, \(f_W(w)=\dfrac{2\lambda}{w^3}e^{-\lambda/w^2}\,I_{(0,\infty)}(w)\).</p>
+    <p>(d) \(E[XY]=E[X]-E[Xe^{-\lambda X}]=\frac1\lambda-\int_0^\infty\lambda xe^{-2\lambda x}dx=\frac1\lambda-\lambda\cdot\frac1{4\lambda^2}=\frac3{4\lambda}\). \(\text{Cov}(X,Y)=\frac3{4\lambda}-\frac1\lambda\cdot\frac12=\frac1{4\lambda}\). With \(\text{SD}(X)=\frac1\lambda\) and \(\text{SD}(Y)=\frac1{\sqrt{12}}\), \(\rho=\frac{\sqrt{12}}4=\frac{\sqrt3}2=0.8660\). Correlation measures <em>linear</em> relationship, and \(Y=1-e^{-\lambda X}\) is not a linear function of \(X\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">18 points</span>
+  <p>The random variables \(X\) and \(Y\) are iid with common MGF \(M(t)=\dfrac1{1-2t}\) for \(t\lt\frac12\). Define \(U=X-Y\).</p>
+  <ol>
+    <li>Name the distribution of \(X\) and compute \(P(X>3)\).</li>
+    <li>Find the MGF of \(U\), stating where it is defined.</li>
+    <li>Compute the expected value and variance of \(U\) from its MGF.</li>
+    <li>Let \(S\) be independent of \(X\) with \(P(S=1)=P(S=-1)=\frac12\). Show that \(SX\) has the same distribution as \(U\), and use this to compute \(P(|U|>2)\) and \(P(U>4)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(\frac1{1-2t}=\frac{1/2}{1/2-t}\), which is \(\frac\lambda{\lambda-t}\) with \(\lambda=\frac12\). An MGF determines the distribution, so \(X\sim\text{Exp}\left(\frac12\right)\) (mean 2). \(P(X>3)=e^{-3/2}=0.2231\).</p>
+    <p>(b) \(M_U(t)=E[e^{tX}]E[e^{-tY}]=M(t)M(-t)=\dfrac1{(1-2t)(1+2t)}=\dfrac1{1-4t^2}\). We need both \(t\lt\frac12\) and \(-t\lt\frac12\), so \(|t|\lt\frac12\).</p>
+    <p>(c) \(M_U'(t)=\dfrac{8t}{(1-4t^2)^2}\), so \(E[U]=0\). \(M_U''(t)=\dfrac8{(1-4t^2)^2}+\dfrac{128t^2}{(1-4t^2)^3}\), so \(E[U^2]=8\) and \(\text{Var}(U)=8\). (Check: \(\text{Var}(X)+\text{Var}(Y)=4+4\).)</p>
+    <p>(d) Condition on \(S\): \(E[e^{tSX}]=\frac12M(t)+\frac12M(-t)=\frac12\left(\frac1{1-2t}+\frac1{1+2t}\right)=\frac12\cdot\frac{2}{1-4t^2}=\frac1{1-4t^2}=M_U(t)\) for \(|t|\lt\frac12\). Equal MGFs near 0 mean equal distributions. So \(|U|\) has the distribution of \(|SX|=X\), and \(P(|U|>2)=P(X>2)=e^{-1}=0.3679\). \(P(U>4)=P(S=1)P(X>4)=\frac12e^{-2}=0.0677\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">44 points</span>
+  <p>The random variables \(X\) and \(Y\) have joint density $$f(x,y)=\begin{cases}c\,y&\text{if }0\lt x\lt1,\;x^2\lt y\lt1\\0&\text{otherwise}\end{cases}$$ for some constant \(c\).</p>
+  <ol>
+    <li>Sketch the region where \(f>0\). Find \(c\) and \(f_X(x)\).</li>
+    <li>Find \(f_Y(y)\). Are \(X\) and \(Y\) independent? Justify.</li>
+    <li>Compute \(P(Y>X)\).</li>
+    <li>Find \(f_{Y\mid X}(y\mid x)\) for \(0\lt x\lt1\), and compute \(P\left(Y>\frac12\mid X=\frac12\right)\).</li>
+    <li>Find \(f_{X\mid Y}(x\mid y)\) for \(0\lt y\lt1\), name this distribution, and give \(E[X\mid Y]\) and \(\text{Var}(X\mid Y)\).</li>
+    <li>Use part (e) to find \(E[X]\) and \(\text{Var}(X)\).</li>
+    <li>Find \(\text{Cov}(X,Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) The region lies above the parabola \(y=x^2\) and below \(y=1\). For fixed \(x\): \(\int_{x^2}^1cy\,dy=\frac c2(1-x^4)\). \(\int_0^1\frac c2(1-x^4)dx=\frac c2\cdot\frac45=\frac{2c}5=1\), so \(c=\frac52\) and \(f_X(x)=\frac54(1-x^4)\,I_{(0,1)}(x)\).</p>
+    <p>(b) Solve \(x^2\lt y\) for \(x\): for fixed \(y\), \(x\) runs from \(0\) to \(\sqrt y\). \(f_Y(y)=\int_0^{\sqrt y}\frac52y\,dx=\frac52y^{3/2}\,I_{(0,1)}(y)\). Not independent: the support is not a rectangle. For example \(f(0.9,0.1)=0\) while \(f_X(0.9)f_Y(0.1)>0\).</p>
+    <p>(c) On \(0\lt x\lt1\) we have \(x>x^2\), so \(y>x\) is already inside the region. For fixed \(y\), \(x\) runs from \(0\) to \(y\): \(\int_0^1\int_0^y\frac52y\,dx\,dy=\int_0^1\frac52y^2dy=\dfrac56\).</p>
+    <p>(d) \(f_{Y\mid X}(y\mid x)=\dfrac{\frac52y}{\frac54(1-x^4)}=\dfrac{2y}{1-x^4}\) for \(x^2\lt y\lt1\). At \(x=\frac12\) this is \(\frac{32}{15}y\) on \(\left(\frac14,1\right)\), so \(P\left(Y>\frac12\mid X=\frac12\right)=\frac{16}{15}\left(1-\frac14\right)=\dfrac45\).</p>
+    <p>(e) \(f_{X\mid Y}(x\mid y)=\dfrac{\frac52y}{\frac52y^{3/2}}=\dfrac1{\sqrt y}\) for \(0\lt x\lt\sqrt y\): uniform on \((0,\sqrt y)\). So \(E[X\mid Y]=\frac{\sqrt Y}2\) and \(\text{Var}(X\mid Y)=\frac{(\sqrt Y)^2}{12}=\frac Y{12}\).</p>
+    <p>(f) \(E[\sqrt Y]=\int_0^1\frac52y^2dy=\frac56\) and \(E[Y]=\int_0^1\frac52y^{5/2}dy=\frac57\). \(E[X]=\frac12\cdot\frac56=\frac5{12}\). \(\text{Var}(X)=\frac{E[Y]}{12}+\frac14\text{Var}(\sqrt Y)=\frac5{84}+\frac14\left(\frac57-\frac{25}{36}\right)=\frac5{84}+\frac5{1008}=\dfrac{65}{1008}=0.0645\).</p>
+    <p>(g) \(E[XY]=E[Y\,E[X\mid Y]]=\frac12E[Y^{3/2}]=\frac12\int_0^1\frac52y^3dy=\frac5{16}\). \(\text{Cov}(X,Y)=\frac5{16}-\frac5{12}\cdot\frac57=\frac5{16}-\frac{25}{84}=\dfrac5{336}=0.0149\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">4</div><div class="body">
+  <span class="pts">20 points</span>
+  <p>Let \(X\) and \(Y\) be independent random variables, each with density \(2x\) for \(0\lt x\lt1\) (and 0 otherwise). Define \(U=XY\) and \(V=X\).</p>
+  <ol>
+    <li>Find the joint density of \(U\) and \(V\), and describe the region where it is positive.</li>
+    <li>Find the density of \(U\). Are \(U\) and \(V\) independent? Justify.</li>
+    <li>Compute \(P\left(XY\le e^{-1}\right)\).</li>
+    <li>Find \(E[U\mid V]\) and \(\text{Cov}(U,V)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Solve: \(x=v\), \(y=u/v\). The Jacobian of \((u,v)\) with respect to \((x,y)\) is \(\begin{vmatrix}y&x\\1&0\end{vmatrix}=-x\), so \(|J|^{-1}=\frac1v\). \(0\lt x\lt1\) gives \(0\lt v\lt1\), and \(0\lt\frac uv\lt1\) gives \(0\lt u\lt v\). Hence $$f_{U,V}(u,v)=(2v)\left(\frac{2u}v\right)\frac1v=\frac{4u}v,\qquad 0\lt u\lt v\lt1.$$</p>
+    <p>(b) For fixed \(u\), \(v\) runs from \(u\) to \(1\): \(f_U(u)=\int_u^1\frac{4u}vdv=-4u\ln u\) for \(0\lt u\lt1\). Not independent: the support \(0\lt u\lt v\lt1\) is a triangle, not a rectangle, so the density with its indicator does not factor.</p>
+    <p>(c) By parts, \(\int-4u\ln u\,du=-2u^2\ln u+u^2\). At \(u=e^{-1}\) this is \(2e^{-2}+e^{-2}\), and at \(0\) it tends to 0. So \(P(XY\le e^{-1})=3e^{-2}=0.4060\).</p>
+    <p>(d) \(E[U\mid V]=E[XY\mid X]=X\,E[Y]=\frac23V\), since \(E[Y]=\int_0^12y^2dy=\frac23\). \(\text{Cov}(U,V)=E[V\,E[U\mid V]]-E[U]E[V]=\frac23E[V^2]-\frac23(E[V])^2=\frac23\text{Var}(V)\). \(E[V^2]=\frac12\), so \(\text{Var}(V)=\frac12-\frac49=\frac1{18}\) and \(\text{Cov}(U,V)=\dfrac1{27}=0.0370\).</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>

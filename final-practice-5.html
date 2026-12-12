@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Practice E</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Final Practice Exam E</h1>
+  <p>4 problems, 100 points, built on the sample final: one long multi-part problem plus shorter ones, a little harder than the sample. Two variables at most.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Closed book and closed notes. A calculator is allowed (no phones or tablets), plus two formula sheets (letter size, front and back), as on the real final.</li>
+    <li>Time limit: 2 hours. The total is 100 points.</li>
+    <li>Show all necessary work and justify your answers. State where each density is positive. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+    <li>Some standard normal values are below; you will not need all of them.</li>
+  </ul>
+  <span class="label">Standard normal CDF</span>
+  <div class="tablewrap">
+  <table>
+    <tr><th>z</th><td>0.40</td><td>0.50</td><td>0.67</td><td>1.00</td><td>1.50</td><td>2.00</td></tr>
+    <tr><th>Φ(z)</th><td>0.6554</td><td>0.6915</td><td>0.7486</td><td>0.8413</td><td>0.9332</td><td>0.9772</td></tr>
+  </table>
+  </div>
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">20 points</span>
+  <p>Let \(X\) have density \(2x\) for \(0\lt x\lt1\) (and 0 otherwise), and let \(Y\) be uniform on \((0,1)\), independent of \(X\). Define \(Z=X+Y\) and \(W=X-Y\).</p>
+  <ol>
+    <li>Find the density of \(Z\) for every real number \(z\).</li>
+    <li>Compute \(P\left(Z>\frac32\right)\), \(E[Z]\) and \(\text{Var}(Z)\).</li>
+    <li>Find the joint density of \(Z\) and \(W\), and describe the region where it is positive.</li>
+    <li>Find \(\text{Cov}(Z,W)\). Are \(Z\) and \(W\) independent?</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(f_Z(z)=\int f_X(x)f_Y(z-x)dx\), where we need \(0\lt x\lt1\) and \(0\lt z-x\lt1\), that is \(z-1\lt x\lt z\).</p>
+    <p>If \(0\lt z\le1\), \(x\) runs from \(0\) to \(z\): \(\int_0^z2x\,dx=z^2\). If \(1\lt z\lt2\), \(x\) runs from \(z-1\) to \(1\): \(\int_{z-1}^12x\,dx=1-(z-1)^2=2z-z^2\). Otherwise \(f_Z(z)=0\).</p>
+    <p>(b) \(P\left(Z>\frac32\right)=\int_{3/2}^2(2z-z^2)dz=\left[z^2-\frac{z^3}3\right]_{3/2}^2=\frac43-\frac98=\dfrac5{24}\). \(E[Z]=\frac23+\frac12=\frac76\). \(\text{Var}(X)=\frac12-\frac49=\frac1{18}\), so by independence \(\text{Var}(Z)=\frac1{18}+\frac1{12}=\frac5{36}\).</p>
+    <p>(c) \(x=\frac{z+w}2\), \(y=\frac{z-w}2\), and \(J=\begin{vmatrix}1&1\\1&-1\end{vmatrix}=-2\), so \(|J|^{-1}=\frac12\). $$f_{Z,W}(z,w)=2\cdot\frac{z+w}2\cdot\frac12=\frac{z+w}2,\qquad 0\lt z+w\lt2,\;\;0\lt z-w\lt2.$$ The region is the square with corners \((0,0),(1,1),(2,0),(1,-1)\).</p>
+    <p>(d) \(\text{Cov}(X+Y,X-Y)=\text{Var}(X)-\text{Cov}(X,Y)+\text{Cov}(Y,X)-\text{Var}(Y)=\frac1{18}-\frac1{12}=-\frac1{36}\). Since the covariance is not 0, \(Z\) and \(W\) are not independent. (The support, a tilted square, shows the same thing.)</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">44 points</span>
+  <p>The random variables \(X\) and \(Y\) have joint density $$f(x,y)=\begin{cases}\frac12\,x\,e^{-x}&\text{if }0\lt y\lt x\lt\infty\\0&\text{otherwise.}\end{cases}$$ Hint: you may use the identity \(\int_0^\infty u^ne^{-u}du=n!\) to reduce the amount of computation.</p>
+  <ol>
+    <li>Find \(f_X(x)\), and verify that \(f\) is a valid joint density.</li>
+    <li>Find \(f_{Y\mid X}(y\mid x)\) for \(x>0\), name this distribution, and give \(E[Y\mid X]\).</li>
+    <li>Find \(f_Y(y)\). Are \(X\) and \(Y\) independent? Justify.</li>
+    <li>Compute \(P(X-Y>1)\).</li>
+    <li>Find \(f_{X\mid Y}(x\mid y)\) for \(y>0\), and compute \(P(X>3\mid Y=1)\).</li>
+    <li>Find \(E[X\mid Y=y]\) for \(y>0\).</li>
+    <li>Find \(\text{Var}(Y)\) by conditioning on \(X\), and find \(\rho(X,Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) For fixed \(x>0\), \(y\) runs from \(0\) to \(x\): \(f_X(x)=\int_0^x\frac12xe^{-x}dy=\frac12x^2e^{-x}\,I_{(0,\infty)}(x)\). \(f\ge0\), and \(\int_0^\infty\frac12x^2e^{-x}dx=\frac{2!}2=1\), so \(f\) is valid.</p>
+    <p>(b) \(f_{Y\mid X}(y\mid x)=\dfrac{\frac12xe^{-x}}{\frac12x^2e^{-x}}=\dfrac1x\) for \(0\lt y\lt x\): uniform on \((0,x)\). \(E[Y\mid X]=\frac X2\).</p>
+    <p>(c) For fixed \(y>0\), \(x\) runs from \(y\) to \(\infty\). By parts, \(\int_y^\infty xe^{-x}dx=(y+1)e^{-y}\), so \(f_Y(y)=\frac12(y+1)e^{-y}\,I_{(0,\infty)}(y)\). Not independent: the formula does not involve \(y\), but the support \(0\lt y\lt x\) is not a product set, so \(f\) with its indicator is not \(h(x)g(y)\). Also, \(f_{Y\mid X}\) depends on \(x\).</p>
+    <p>(d) The region is \(y>0,\;x>y+1\). Using the same integral with lower limit \(y+1\): \(\int_0^\infty\frac12\int_{y+1}^\infty xe^{-x}dx\,dy=\int_0^\infty\frac12(y+2)e^{-(y+1)}dy=\frac{e^{-1}}2(1!+2)=\frac32e^{-1}=0.5518\).</p>
+    <p>(e) \(f_{X\mid Y}(x\mid y)=\dfrac{\frac12xe^{-x}}{\frac12(y+1)e^{-y}}=\dfrac{x\,e^{-(x-y)}}{y+1}\) for \(x>y\). With \(y=1\): \(P(X>3\mid Y=1)=\frac e2\int_3^\infty xe^{-x}dx=\frac e2\cdot4e^{-3}=2e^{-2}=0.2707\).</p>
+    <p>(f) Substitute \(u=x-y\), so the limits become \(0\) to \(\infty\): \(E[X\mid Y=y]=\frac1{y+1}\int_0^\infty(u+y)^2e^{-u}du=\frac1{y+1}\left(2!+2y\cdot1!+y^2\right)=\dfrac{y^2+2y+2}{y+1}\).</p>
+    <p>(g) \(E[X]=\frac{3!}2=3\), \(E[X^2]=\frac{4!}2=12\), \(\text{Var}(X)=3\). \(\text{Var}(Y\mid X)=\frac{X^2}{12}\), so \(\text{Var}(Y)=\frac{E[X^2]}{12}+\text{Var}\left(\frac X2\right)=1+\frac34=\frac74\).</p>
+    <p>\(E[Y]=\frac32\) and \(E[XY]=E\left[X\cdot\frac X2\right]=6\), so \(\text{Cov}(X,Y)=6-\frac92=\frac32\). \(\rho=\dfrac{3/2}{\sqrt{3\cdot7/4}}=\dfrac3{\sqrt{21}}=0.6547\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">18 points</span>
+  <p>The random variable \(X\) is normal with mean 1 and variance 4. Given \(X=x\), the random variable \(Y\) is normal with mean \(2x-1\) and variance 9.</p>
+  <ol>
+    <li>Find \(E[Y]\) and \(\text{Var}(Y)\).</li>
+    <li>Find the MGF of \(Y\) by conditioning on \(X\). What is the distribution of \(Y\)?</li>
+    <li>Find \(\text{Cov}(X,Y)\) and \(\rho(X,Y)\).</li>
+    <li>Let \(W=Y-2X+1\). Find the joint MGF \(E\left[e^{sX+tW}\right]\) and use it to show that \(X\) and \(W\) are independent. Then compute \(P(Y>2X+5)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(E[Y]=E[2X-1]=1\). \(\text{Var}(Y)=E[9]+\text{Var}(2X-1)=9+4\cdot4=25\).</p>
+    <p>(b) An \(N(\mu,\sigma^2)\) variable has MGF \(e^{\mu t+\sigma^2t^2/2}\). So \(E[e^{tY}\mid X]=e^{(2X-1)t+9t^2/2}\), and $$M_Y(t)=e^{-t+9t^2/2}\,E[e^{2tX}]=e^{-t+9t^2/2}\,M_X(2t)=e^{-t+9t^2/2}\,e^{2t+8t^2}=e^{t+25t^2/2}.$$ This is the MGF of \(N(1,25)\), so \(Y\sim N(1,25)\), in agreement with (a).</p>
+    <p>(c) \(E[XY]=E[X(2X-1)]=2E[X^2]-E[X]=2(4+1)-1=9\). \(\text{Cov}(X,Y)=9-1\cdot1=8\). \(\rho=\dfrac8{2\cdot5}=0.8\).</p>
+    <p>(d) Given \(X\), \(W=Y-(2X-1)\sim N(0,9)\), so \(E[e^{tW}\mid X]=e^{9t^2/2}\), which does not involve \(X\). Then \(E[e^{sX+tW}]=E\left[e^{sX}E[e^{tW}\mid X]\right]=M_X(s)\,e^{9t^2/2}=e^{s+2s^2}\cdot e^{9t^2/2}\). Setting \(s=0\) gives \(M_W(t)=e^{9t^2/2}\), so the joint MGF is \(M_X(s)M_W(t)\) and \(X\), \(W\) are independent, with \(W\sim N(0,9)\).</p>
+    <p>\(Y>2X+5\iff W>6\), so the probability is \(1-\Phi\left(\frac63\right)=1-\Phi(2)=0.0228\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">4</div><div class="body">
+  <span class="pts">18 points</span>
+  <p>The random variable \(X\) has density \(f(x)=c(1+x)\) for \(-1\lt x\lt1\), and 0 otherwise. Define \(Y=X^2\).</p>
+  <ol>
+    <li>Find \(c\) and the CDF of \(X\).</li>
+    <li>Find the probability density function of \(Y\).</li>
+    <li>Let \(U\) be uniform on \((0,1)\). Show that \(U^2\) has the same distribution as \(Y\), and use this to find \(E[Y]\) and \(\text{Var}(Y)\).</li>
+    <li>Compute \(P\left(X>0\mid Y>\frac14\right)\) and \(\text{Cov}(X,Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(\int_{-1}^1c(1+x)dx=2c=1\), so \(c=\frac12\). For \(-1\le x\le1\), \(F(x)=\int_{-1}^x\frac12(1+s)ds=\dfrac{(1+x)^2}4\); \(F(x)=0\) below \(-1\) and \(1\) above \(1\).</p>
+    <p>(b) \(X^2\) is not monotone on \((-1,1)\), so use the CDF. For \(0\lt y\lt1\): \(F_Y(y)=P(-\sqrt y\le X\le\sqrt y)=\dfrac{(1+\sqrt y)^2-(1-\sqrt y)^2}4=\sqrt y\). So \(f_Y(y)=\dfrac1{2\sqrt y}\,I_{(0,1)}(y)\).</p>
+    <p>(c) For \(0\lt y\lt1\), \(P(U^2\le y)=P(U\le\sqrt y)=\sqrt y=F_Y(y)\) (no negative branch, since \(U>0\)). Same CDF, same distribution. So \(E[Y]=E[U^2]=\frac13\), \(E[Y^2]=E[U^4]=\frac15\), and \(\text{Var}(Y)=\frac15-\frac19=\frac4{45}\).</p>
+    <p>(d) \(Y>\frac14\iff X>\frac12\) or \(X\lt-\frac12\). \(P\left(X>\frac12\right)=1-\frac{(3/2)^2}4=\frac7{16}\) and \(P\left(X\lt-\frac12\right)=\frac{(1/2)^2}4=\frac1{16}\), so the conditional probability is \(\dfrac{7/16}{8/16}=\dfrac78\).</p>
+    <p>\(E[X]=\int_{-1}^1\frac12(x+x^2)dx=\frac13\) and \(E[XY]=E[X^3]=\int_{-1}^1\frac12(x^3+x^4)dx=\frac15\). \(\text{Cov}(X,Y)=\frac15-\frac13\cdot\frac13=\dfrac4{45}=0.0889\).</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>
