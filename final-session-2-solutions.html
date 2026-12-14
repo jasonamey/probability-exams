@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Practice Session 2: Detailed Solutions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+
+.problem { display: block; border-top: 2px solid var(--fg); padding-top: 18px; scroll-margin-top: 12px; }
+.problem > * + * { margin-top: 14px; }
+h2 { border: 0; margin: 0; padding: 0; }
+section.problem > h3 { font-size: 1.05rem; margin: 40px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 2.1rem minmax(0,1fr); font-weight: 600; line-height: 1.5; }
+h3 .pl { font-family: var(--mono); color: var(--accent); font-weight: 500; }
+.problem p { margin-bottom: 0; } .problem ul { margin-bottom: 0; padding-left: 1.3rem; } .problem li { margin-top: 4px; }
+.stem { background: var(--surface); border: 1px solid var(--rule); padding: 12px 18px; }
+.stem p { margin: 4px 0; } .stem p:empty { display: none; } .stem ol { margin: 6px 0 4px; padding-left: 1.4rem; list-style: lower-alpha; }
+.tag { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: block; }
+.ans { background: var(--answer); border: 1px solid var(--accent); padding: 8px 16px 10px; overflow-x: auto; overflow-y: hidden; }
+.ans .tag { color: var(--accent); } .ans p, .note p { margin: 2px 0 0; }
+.note { border-left: 3px solid var(--rule); padding: 2px 0 2px 14px; font-size: 16.5px; }
+.note.warn { border-left-color: var(--warn); } .note.warn .tag { color: var(--warn); }
+:root { --warn: #a2481d; } 
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --warn: #eaa27c; } }
+:root[data-theme="dark"] { --warn: #eaa27c; }
+figure { margin: 0; } figure svg { width: 100%; height: auto; display: block; }
+figcaption { color: var(--muted); font-size: 15.5px; margin-top: 4px; line-height: 1.45; }
+svg text { font-family: var(--mono); font-size: 12px; fill: var(--fg); } svg .it { font-style: italic; font-size: 14px; } svg .b2 { fill: var(--warn); }
+.ax { stroke: var(--muted); stroke-width: 1; } .rg { fill: var(--accent); opacity: .16; } .rg2 { fill: var(--accent); opacity: .28; }
+.cu { fill: none; stroke: var(--accent); stroke-width: 2; } .cu2 { fill: none; stroke: var(--warn); stroke-width: 2; stroke-dasharray: 6 4; }
+.ds { fill: none; stroke: var(--muted); stroke-dasharray: 3 4; } .sl { stroke: var(--fg); stroke-width: 2; } .dot { fill: var(--fg); }
+.toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 2px 20px; margin: 0; padding: 0; list-style: none; font-size: 16px; }
+.toc a, .links a, .up { color: var(--accent); } .toc .n { font-family: var(--mono); font-size: 13px; color: var(--muted); } .nb { white-space: nowrap; }
+.toc a { text-decoration: none; display: grid; grid-template-columns: 1.9rem minmax(0,1fr); align-items: baseline; } .toc a:hover { text-decoration: underline; }
+.up { font-family: var(--mono); font-size: 13px; }
+@media (max-width: 600px) { .katex-display { font-size: .88em; } }
+@media print { .up, .links { display: none; } .ans, .note, figure { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+
+<header id="top">
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Final Practice Session 2: Detailed Solutions</h1>
+  <p>All 12 problems, explained from the idea to the last line of algebra.</p>
+</header>
+<p class="links" style="margin:0"><a href="final-session-2.html">Open the exam without solutions</a> · <a href="index.html">All exams</a></p>
+<section class="sheet" aria-label="How to use this page">
+  <span class="label">How to use this page</span>
+  <p>Try each problem on paper first. Each solution starts with what the problem is about and which method fits. Then every part is worked step by step, with a boxed answer. “Check” notes confirm an answer a second way, and “Watch out” notes point to common mistakes.</p>
+  <span class="label">Standard normal CDF</span>
+  <div class="tablewrap">
+  <table>
+    <tr><th>z</th><td>0.50</td><td>0.83</td><td>1.00</td><td>1.20</td><td>1.47</td><td>1.96</td></tr>
+    <tr><th>Φ(z)</th><td>0.6915</td><td>0.7967</td><td>0.8413</td><td>0.8849</td><td>0.9292</td><td>0.9750</td></tr>
+  </table>
+  </div>
+</section>
+<nav aria-label="Problems"><ul class="toc"><li><a href="#p1"><span class="n">1</span><span>An exponential and a uniform, compared</span></a></li><li><a href="#p2"><span class="n">2</span><span>A joint density on a region with a curved edge</span></a></li><li><a href="#p3"><span class="n">3</span><span>A game that restarts itself</span></a></li><li><a href="#p4"><span class="n">4</span><span>Reading everything out of a joint MGF</span></a></li><li><a href="#p5"><span class="n">5</span><span>The distribution of an absolute value</span></a></li><li><a href="#p6"><span class="n">6</span><span>A joint PMF table with missing entries</span></a></li><li><a href="#p7"><span class="n">7</span><span>Rotating two independent normals</span></a></li><li><a href="#p8"><span class="n">8</span><span>The density of a sum: convolution</span></a></li><li><a href="#p9"><span class="n">9</span><span>Counting with indicators when the indicators overlap</span></a></li><li><a href="#p10"><span class="n">10</span><span>Three densities: are they independent?</span></a></li><li><a href="#p11"><span class="n">11</span><span>Two totals that share some days</span></a></li><li><a href="#p12"><span class="n">12</span><span>A mixture of two kinds of call</span></a></li></ul></nav>
+<section class="problem" id="p1">
+<span class="pts">Problem 1 · 8 points</span>
+<h2>An exponential and a uniform, compared</h2>
+<div class="stem"><span class="tag">The problem</span><p>A phone's remaining charge lasts \(X\) hours, exponential with mean 1. The call you are about to make takes \(Y\) hours, uniform on \((0,1)\), independent of \(X\).</p>
+  <ol>
+    <li>Find the probability that the phone lasts through the call.</li>
+    <li>Find the probability that the charge is at least twice what the call needs.</li>
+    <li>Given that the phone lasts through the call, find the density of \(Y\) and its expected value.</li>
+    <li>Find the expected charge left after the call, \(E[g(X,Y)]\) with \(g(x,y)=x-y\) if \(x>y\) and 0 otherwise.</li>
+  </ol></div>
+<p><strong>What the problem gives you.</strong> There are two independent random quantities. The charge \(X\) is exponential with mean 1, so its rate is <span class="nb">\(\lambda=1/\text{mean}=1\).</span> The call length \(Y\) is uniform on <span class="nb">\((0,1)\).</span> Their densities are</p>
+$$f_X(x)=e^{-x}\ (x\gt 0),\qquad f_Y(y)=1\ (0\lt y\lt 1).$$
+<p>Because they are independent, the joint density is the product of the two:</p>
+$$f(x,y)=f_X(x)\,f_Y(y)=e^{-x},\qquad x\gt 0,\ 0\lt y\lt 1.$$
+<p><strong>The main idea.</strong> Every question here compares \(X\) with \(Y\) (“does the charge outlast the call?”). Any probability about two continuous variables together is a double integral of the joint density over the region of the \((x,y)\) plane where the event happens. So for each part: write the event as an inequality, see which region that is, set the limits, integrate.</p>
+<figure><svg viewBox="0 0 520 210" style="max-width:520px" role="img" aria-label="Strip with region x greater than y shaded"><polygon class="rg" points="34.0,180.0 484.0,180.0 484.0,47.2 146.5,47.2"/><line class="ax" x1="34.0" y1="180.0" x2="484.0" y2="180.0"/><line class="ax" x1="34.0" y1="180.0" x2="34.0" y2="14.0"/><text class="it" x="488.0" y="184.0">x</text><text class="it" x="30.0" y="11.0" text-anchor="middle">y</text><line class="ax" x1="146.5" y1="177.0" x2="146.5" y2="183.0"/><text x="146.5" y="197.0" text-anchor="middle">1</text><line class="ax" x1="259.0" y1="177.0" x2="259.0" y2="183.0"/><text x="259.0" y="197.0" text-anchor="middle">2</text><line class="ax" x1="371.5" y1="177.0" x2="371.5" y2="183.0"/><text x="371.5" y="197.0" text-anchor="middle">3</text><line class="ax" x1="31.0" y1="47.2" x2="37.0" y2="47.2"/><text x="27.0" y="51.2" text-anchor="end">1</text><polyline class="cu" points="34.0,180.0 169.0,20.6"/><polyline class="cu2" points="34.0,180.0 292.8,27.3"/><polyline class="ds" points="34.0,47.2 484.0,47.2"/><line class="sl" x1="95.9" y1="107.0" x2="478.4" y2="107.0"/><circle class="dot" cx="95.9" cy="107.0" r="3.5"/><circle class="dot" cx="478.4" cy="107.0" r="3.5"/><text class="sm" x="173.5" y="26.0">x = y</text><text class="sm b2" x="299.5" y="31.3">x = 2y</text><text class="sm" x="247.8" y="97.7">fixed y: x from y to ∞</text></svg><figcaption>The joint density lives on the strip 0 &lt; y &lt; 1, x > 0. The shaded part is where X > Y. The dashed line is the boundary for part (b); there, the region starts further right.</figcaption></figure>
+<div class="note sense"><span class="tag">Key fact</span><p>The one fact you will use over and over is the exponential tail. For rate 1, \(P(X\gt a)=\int_a^\infty e^{-x}dx=\left[-e^{-x}\right]_a^\infty=0-(-e^{-a})=e^{-a}\) for any <span class="nb">\(a\ge0\).</span></p></div>
+<h3><span class="pl">(a)</span><span>Find the probability that the phone lasts through the call.</span></h3>
+<p><strong>Step 1. Turn the words into an inequality.</strong> “The phone lasts through the call” means the charge is longer than the call: <span class="nb">\(X\gt Y\).</span></p>
+<p><strong>Step 2. Choose the order of integration.</strong> We need all points with <span class="nb">\(x\gt y\).</span> The variable \(y\) has simple fixed limits, 0 to 1, so make it the outer integral. Then freeze \(y\) and ask: which \(x\) are allowed? Every \(x\) bigger than <span class="nb">\(y\),</span> so \(x\) runs from \(y\) up to <span class="nb">\(\infty\).</span></p>
+$$P(X\gt Y)=\int_0^1\int_y^\infty e^{-x}\,dx\,dy$$
+<p><strong>Step 3. Do the inner integral.</strong> Treat \(y\) as a constant. This is just the exponential tail:</p>
+$$\int_y^\infty e^{-x}dx=e^{-y}$$
+<p>In words: if the call takes exactly \(y\) hours, the phone survives it with probability <span class="nb">\(e^{-y}\).</span></p>
+<p><strong>Step 4. Do the outer integral.</strong> This averages that survival probability over all possible call lengths:</p>
+$$\int_0^1e^{-y}dy=\left[-e^{-y}\right]_0^1=-e^{-1}-(-1)=1-e^{-1}$$
+<div class="ans"><span class="tag">Answer</span><p>\(P(X\gt Y)=1-e^{-1}\approx0.6321\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>What we did is “condition on <span class="nb">\(Y\),</span> then average”: \(P(X\gt Y)=\int P(X\gt y)f_Y(y)\,dy\). On an exam you can start from that line and skip the double integral, as long as you say that independence lets you replace \(P(X\gt Y\mid Y=y)\) with <span class="nb">\(P(X\gt y)\).</span></p></div>
+<h3><span class="pl">(b)</span><span>Find the probability that the charge is at least twice what the call needs.</span></h3>
+<p><strong>Step 1. Translate.</strong> “At least twice what the call needs” means <span class="nb">\(X\ge2Y\).</span> (With continuous variables \(\ge\) and \(\gt \) give the same probability, because a single line has no area.)</p>
+<p><strong>Step 2. Set the limits.</strong> Nothing changes except the lower limit of <span class="nb">\(x\).</span> For a frozen <span class="nb">\(y\),</span> we now need \(x\) to be at least <span class="nb">\(2y\):</span></p>
+$$P(X\ge2Y)=\int_0^1\int_{2y}^\infty e^{-x}\,dx\,dy=\int_0^1e^{-2y}\,dy$$
+<p><strong>Step 3. Integrate.</strong> The antiderivative of \(e^{-2y}\) is \(-\frac12e^{-2y}\) (divide by the coefficient of <span class="nb">\(y\)):</span></p>
+$$\left[-\tfrac12e^{-2y}\right]_0^1=-\tfrac12e^{-2}+\tfrac12=\frac{1-e^{-2}}2$$
+<div class="ans"><span class="tag">Answer</span><p>\(P(X\ge2Y)=\dfrac{1-e^{-2}}2\approx0.4323\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>This should be smaller than part (a), because having twice the charge is a stricter requirement. <span class="nb">\(0.4323\lt 0.6321\),</span> as expected.</p></div>
+<h3><span class="pl">(c)</span><span>Given that the phone lasts through the call, find the density of \(Y\) and its expected value.</span></h3>
+<p><strong>The idea.</strong> We are told that the event \(A=\{X\gt Y\}\) happened, and we want to know how that changes what we believe about <span class="nb">\(Y\).</span> Before knowing anything, \(Y\) was uniform. After learning that the phone survived, short calls should become more plausible, because short calls are easier to survive.</p>
+<p><strong>Step 1. Write the conditional CDF.</strong> To find a density, find a CDF and differentiate. Use the definition <span class="nb">\(P(B\mid A)=P(B\cap A)/P(A)\),</span> with <span class="nb">\(B=\{Y\le y\}\):</span></p>
+$$P(Y\le y\mid X\gt Y)=\frac{P(Y\le y,\ X\gt Y)}{P(X\gt Y)}$$
+<p><strong>Step 2. The numerator.</strong> This is the integral from part (a), except that the call length only runs up to \(y\) instead of 1. Use \(s\) for the integration variable, because \(y\) is now the fixed upper limit:</p>
+$$P(Y\le y,\ X\gt Y)=\int_0^ye^{-s}\,ds$$
+<p><strong>Step 3. The denominator.</strong> Part (a) gave <span class="nb">\(1-e^{-1}\).</span></p>
+<p><strong>Step 4. Differentiate in <span class="nb">\(y\).</span></strong> By the fundamental theorem of calculus, the derivative of \(\int_0^ye^{-s}ds\) is <span class="nb">\(e^{-y}\).</span> The denominator is just a constant.</p>
+$$f_{Y\mid A}(y)=\frac{e^{-y}}{1-e^{-1}},\qquad 0\lt y\lt 1$$
+<p>This density decreases in <span class="nb">\(y\),</span> which confirms the intuition: given survival, shorter calls are more likely.</p>
+<p><strong>Step 5. The expected value.</strong> Multiply by \(y\) and integrate over the support:</p>
+$$E[Y\mid X\gt Y]=\frac1{1-e^{-1}}\int_0^1y\,e^{-y}\,dy$$
+<p>We need integration by parts, <span class="nb">\(\int u\,dv=uv-\int v\,du\).</span> Take \(u=y\) (it gets simpler when differentiated) and <span class="nb">\(dv=e^{-y}dy\),</span> so \(du=dy\) and <span class="nb">\(v=-e^{-y}\):</span></p>
+$$\begin{aligned}\int_0^1ye^{-y}dy&amp;=\left[-ye^{-y}\right]_0^1+\int_0^1e^{-y}dy\\&amp;=-e^{-1}+(1-e^{-1})\\&amp;=1-2e^{-1}\approx0.2642\end{aligned}$$
+<p>Now divide: <span class="nb">\(0.2642/0.6321=0.4180\).</span></p>
+<div class="ans"><span class="tag">Answer</span><p>\(f(y\mid X\gt Y)=\dfrac{e^{-y}}{1-e^{-1}}\) for <span class="nb">\(0\lt y\lt 1\),</span> and \(E[Y\mid X\gt Y]=\dfrac{1-2e^{-1}}{1-e^{-1}}\approx0.4180\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>Without any information <span class="nb">\(E[Y]=0.5\).</span> Learning that the phone survived pulls the mean down to 0.418. That is the right direction.</p></div>
+<h3><span class="pl">(d)</span><span>Find the expected charge left after the call, \(E[g(X,Y)]\) with \(g(x,y)=x-y\) if \(x>y\) and 0 otherwise.</span></h3>
+<p><strong>What is being asked.</strong> The leftover charge is \(X-Y\) if the phone survives and 0 if it dies. The rule for the expectation of a function of two variables is</p>
+$$E[g(X,Y)]=\iint g(x,y)\,f(x,y)\,dx\,dy$$
+<p><strong>Step 1. Drop the region where <span class="nb">\(g=0\).</span></strong> When \(x\le y\) the function is 0 and adds nothing. Only \(x\gt y\) is left, which is the same region as part (a), so the limits are the same:</p>
+$$E[g(X,Y)]=\int_0^1\int_y^\infty(x-y)e^{-x}\,dx\,dy$$
+<p><strong>Step 2. Simplify the inner integral by shifting.</strong> Let <span class="nb">\(u=x-y\),</span> so \(x=u+y\) and <span class="nb">\(dx=du\).</span> The limits change too: when <span class="nb">\(x=y\),</span> <span class="nb">\(u=0\);</span> when <span class="nb">\(x\to\infty\),</span> <span class="nb">\(u\to\infty\).</span></p>
+$$\int_y^\infty(x-y)e^{-x}dx=\int_0^\infty u\,e^{-(u+y)}du=e^{-y}\int_0^\infty u\,e^{-u}du$$
+<p>We could pull out \(e^{-y}\) because it does not involve <span class="nb">\(u\).</span> The last integral is the mean of an exponential with rate 1, which is 1. So the inner integral is <span class="nb">\(e^{-y}\).</span></p>
+<p><strong>Step 3. Outer integral.</strong> It is the same as in part (a): <span class="nb">\(\int_0^1e^{-y}dy=1-e^{-1}\).</span></p>
+<div class="ans"><span class="tag">Answer</span><p>\(E[\text{charge left}]=1-e^{-1}\approx0.6321\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>Why is this the same number as part (a)? Memorylessness. If the phone survives the call, the remaining charge is again exponential with mean 1, whatever the call length was. So \(E[\text{leftover}]=P(\text{survives})\times1\).</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p2">
+<span class="pts">Problem 2 · 9 points</span>
+<h2>A joint density on a region with a curved edge</h2>
+<div class="stem"><span class="tag">The problem</span><p>The joint density of \(X\) and \(Y\) is \(f(x,y)=c\,x\) for \(0\lt x\lt1,\;0\lt y\lt1-x^2\), and 0 otherwise.</p>
+  <ol>
+    <li>Find \(c\) and both marginal densities.</li>
+    <li>Find \(f_{Y\mid X}(y\mid x)\), \(E[Y\mid X]\) and \(P\left(Y>\frac12\mid X=\frac12\right)\).</li>
+    <li>Find \(f_{X\mid Y}(x\mid y)\).</li>
+    <li>Compute \(P(Y\lt X^2)\).</li>
+  </ol></div>
+<p><strong>What the problem gives you.</strong> The density is <span class="nb">\(cx\),</span> but only on the region under the curve <span class="nb">\(y=1-x^2\),</span> above the \(x\)-axis, for \(x\) between 0 and 1. The formula is easy. All of the difficulty is in the limits, so start with a picture.</p>
+<figure><svg viewBox="0 0 400 300" style="max-width:400px" role="img" aria-label="Region under 1 minus x squared, with the part below x squared darker"><polygon class="rg" points="34.0,270.0 34.0,41.4 41.4,41.6 48.8,42.0 56.2,42.7 63.6,43.7 71.0,45.0 78.3,46.6 85.7,48.4 93.1,50.6 100.5,53.0 107.9,55.7 115.3,58.7 122.7,62.0 130.1,65.6 137.5,69.4 144.9,73.6 152.3,78.0 159.7,82.7 167.0,87.7 174.4,93.0 181.8,98.6 189.2,104.4 196.6,110.6 204.0,117.0 211.4,123.7 218.8,130.7 226.2,138.0 233.6,145.6 241.0,153.4 248.3,161.6 255.7,170.0 263.1,178.7 270.5,187.7 277.9,197.0 285.3,206.6 292.7,216.4 300.1,226.6 307.5,237.0 314.9,247.7 322.3,258.7 329.7,270.0"/><polygon class="rg2" points="34.0,270.0 34.0,270.0 39.2,269.9 44.5,269.7 49.7,269.4 54.9,268.9 60.1,268.2 65.4,267.4 70.6,266.5 75.8,265.4 81.0,264.2 86.3,262.9 91.5,261.4 96.7,259.7 101.9,257.9 107.2,256.0 112.4,253.9 117.6,251.7 122.8,249.4 128.1,246.9 133.3,244.2 138.5,241.4 143.8,238.5 149.0,235.4 154.2,232.2 159.4,228.9 164.7,225.4 169.9,221.7 175.1,217.9 180.3,214.0 185.6,209.9 190.8,205.7 196.0,201.4 201.2,196.9 206.5,192.2 211.7,187.4 216.9,182.5 222.2,177.4 227.4,172.2 232.6,166.9 237.8,161.4 243.1,155.7 243.1,155.7 245.2,158.1 247.4,160.5 249.6,162.9 251.7,165.4 253.9,167.9 256.0,170.4 258.2,172.9 260.4,175.4 262.5,178.0 264.7,180.6 266.9,183.2 269.0,185.9 271.2,188.6 273.4,191.3 275.5,194.0 277.7,196.7 279.9,199.5 282.0,202.3 284.2,205.1 286.4,208.0 288.5,210.8 290.7,213.7 292.8,216.6 295.0,219.6 297.2,222.5 299.3,225.5 301.5,228.6 303.7,231.6 305.8,234.7 308.0,237.8 310.2,240.9 312.3,244.0 314.5,247.2 316.7,250.4 318.8,253.6 321.0,256.8 323.2,260.1 325.3,263.4 327.5,266.7 329.7,270.0"/><line class="ax" x1="34.0" y1="270.0" x2="374.0" y2="270.0"/><line class="ax" x1="34.0" y1="270.0" x2="34.0" y2="14.0"/><text class="it" x="378.0" y="274.0">x</text><text class="it" x="30.0" y="11.0" text-anchor="middle">y</text><line class="ax" x1="243.0" y1="267.0" x2="243.0" y2="273.0"/><text x="243.0" y="287.0" text-anchor="middle">1/√2</text><line class="ax" x1="329.7" y1="267.0" x2="329.7" y2="273.0"/><text x="329.7" y="287.0" text-anchor="middle">1</text><line class="ax" x1="31.0" y1="155.7" x2="37.0" y2="155.7"/><text x="27.0" y="159.7" text-anchor="end">½</text><line class="ax" x1="31.0" y1="41.4" x2="37.0" y2="41.4"/><text x="27.0" y="45.4" text-anchor="end">1</text><polyline class="cu" points="34.0,41.4 41.4,41.6 48.8,42.0 56.2,42.7 63.6,43.7 71.0,45.0 78.3,46.6 85.7,48.4 93.1,50.6 100.5,53.0 107.9,55.7 115.3,58.7 122.7,62.0 130.1,65.6 137.5,69.4 144.9,73.6 152.3,78.0 159.7,82.7 167.0,87.7 174.4,93.0 181.8,98.6 189.2,104.4 196.6,110.6 204.0,117.0 211.4,123.7 218.8,130.7 226.2,138.0 233.6,145.6 241.0,153.4 248.3,161.6 255.7,170.0 263.1,178.7 270.5,187.7 277.9,197.0 285.3,206.6 292.7,216.4 300.1,226.6 307.5,237.0 314.9,247.7 322.3,258.7 329.7,270.0"/><polyline class="cu2" points="34.0,270.0 41.4,269.9 48.8,269.4 56.2,268.7 63.6,267.7 71.0,266.4 78.3,264.9 85.7,263.0 93.1,260.9 100.5,258.4 107.9,255.7 115.3,252.7 122.7,249.4 130.1,245.9 137.5,242.0 144.9,237.9 152.3,233.4 159.7,228.7 167.0,223.7 174.4,218.4 181.8,212.9 189.2,207.0 196.6,200.9 204.0,194.4 211.4,187.7 218.8,180.7 226.2,173.4 233.6,165.9 241.0,158.0 248.3,149.9 255.7,141.4 263.1,132.7 270.5,123.7 277.9,114.4 285.3,104.9 292.7,95.0 300.1,84.9 307.5,74.4 314.9,63.7 322.3,52.7 329.7,41.4"/><line class="sl" x1="122.7" y1="270.0" x2="122.7" y2="62.0"/><circle class="dot" cx="122.7" cy="270.0" r="3.5"/><circle class="dot" cx="122.7" cy="62.0" r="3.5"/><text class="sm" x="128.6" y="144.3">fixed x</text><text class="sm" x="51.7" y="34.6">y = 1 − x²</text><text class="sm b2" x="329.7" y="48.3">y = x²</text></svg><figcaption>The support is everything under the solid curve. The darker part, below both curves, is the event Y &lt; X² from part (d).</figcaption></figure>
+<p><strong>How to read limits from the picture.</strong></p>
+<ul><li><strong>Integrating out \(y\)</strong> (to get something about <span class="nb">\(x\)):</span> freeze \(x\) and move vertically. You enter the region at \(y=0\) and leave at the curve, <span class="nb">\(y=1-x^2\).</span></li><li><strong>Integrating out \(x\)</strong> (to get something about <span class="nb">\(y\)):</span> freeze \(y\) and move horizontally. You enter at \(x=0\) and leave at the same curve, but now you need it solved for <span class="nb">\(x\).</span></li></ul>
+<h3><span class="pl">(a)</span><span>Find \(c\) and both marginal densities.</span></h3>
+<p><strong>Step 1. Marginal of <span class="nb">\(X\).</span></strong> The marginal density of \(X\) is the joint density with \(y\) integrated out. Freeze <span class="nb">\(x\);</span> then \(y\) goes from 0 to <span class="nb">\(1-x^2\).</span> The integrand \(cx\) has no \(y\) in it, so it is a constant here, and the integral is (constant) × (length of the interval):</p>
+$$f_X(x)=\int_0^{1-x^2}cx\,dy=cx(1-x^2),\qquad 0\lt x\lt 1$$
+<p><strong>Step 2. Find <span class="nb">\(c\).</span></strong> A density must integrate to 1:</p>
+$$1=\int_0^1c(x-x^3)\,dx=c\left[\frac{x^2}2-\frac{x^4}4\right]_0^1=c\left(\frac12-\frac14\right)=\frac c4$$
+<p>so \(c=4\) and \(f_X(x)=4x(1-x^2)\) on <span class="nb">\(0\lt x\lt 1\).</span></p>
+<p><strong>Step 3. Marginal of <span class="nb">\(Y\).</span></strong> Now freeze \(y\) and ask which \(x\) are in the region. Solve the boundary condition for <span class="nb">\(x\),</span> one step at a time:</p>
+$$\begin{aligned}y&amp;\lt 1-x^2\\x^2&amp;\lt 1-y&amp;&amp;\text{(add }x^2\text{, subtract }y\text{ on both sides)}\\x&amp;\lt \sqrt{1-y}&amp;&amp;\text{(square root; }x\gt 0\text{, so there is no negative branch)}\end{aligned}$$
+<p>So \(x\) runs from 0 to <span class="nb">\(\sqrt{1-y}\):</span></p>
+$$f_Y(y)=\int_0^{\sqrt{1-y}}4x\,dx=\left[2x^2\right]_0^{\sqrt{1-y}}=2(1-y),\qquad 0\lt y\lt 1$$
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(c=4\);</span> \(\;f_X(x)=4x(1-x^2)\) for <span class="nb">\(0\lt x\lt 1\);</span> \(\;f_Y(y)=2(1-y)\) for \(0\lt y\lt 1\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>Both should integrate to 1. \(\int_0^12(1-y)dy=[2y-y^2]_0^1=1\). Doing this for the second marginal is a ten-second way to catch a wrong limit.</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>The limit \(\sqrt{1-y}\) must depend on <span class="nb">\(y\).</span> If you write <span class="nb">\(f_Y(y)=\int_0^1 4x\,dx\),</span> you are using the limits of a rectangle, and the answer (the constant 2) does not integrate to 1.</p></div>
+<h3><span class="pl">(b)</span><span>Find \(f_{Y\mid X}(y\mid x)\), \(E[Y\mid X]\) and \(P\left(Y>\frac12\mid X=\frac12\right)\).</span></h3>
+<p><strong>Step 1. The conditional density.</strong> The definition is joint over marginal, where the marginal belongs to the variable you are conditioning on:</p>
+$$f_{Y\mid X}(y\mid x)=\frac{f(x,y)}{f_X(x)}=\frac{4x}{4x(1-x^2)}=\frac1{1-x^2},\qquad 0\lt y\lt 1-x^2$$
+<p><strong>Step 2. Recognise it.</strong> This expression contains no <span class="nb">\(y\).</span> A density that is constant in \(y\) over an interval is uniform. So given <span class="nb">\(X=x\),</span> \(Y\) is uniform on <span class="nb">\((0,1-x^2)\):</span> one over the interval length, as it should be.</p>
+<p><strong>Step 3. Conditional mean.</strong> The mean of a uniform is the midpoint, so <span class="nb">\(E[Y\mid X=x]=\frac{1-x^2}2\).</span> The notation \(E[Y\mid X]\) with a capital \(X\) means “put the random variable back in”:</p>
+$$E[Y\mid X]=\frac{1-X^2}2$$
+<p><strong>Step 4. The probability.</strong> At \(x=\frac12\) the interval is \(\left(0,\,1-\frac14\right)=\left(0,\frac34\right)\). For a uniform, probability is (favourable length) / (total length). The favourable part is from \(\frac12\) to <span class="nb">\(\frac34\):</span></p>
+$$P\left(Y\gt \tfrac12\,\Big|\,X=\tfrac12\right)=\frac{\frac34-\frac12}{\frac34}=\frac{1/4}{3/4}=\frac13$$
+<div class="ans"><span class="tag">Answer</span><p>\(Y\mid X=x\sim\text{Unif}(0,1-x^2)\); <span class="nb">\(\;E[Y\mid X]=\dfrac{1-X^2}2\);</span> \(\;P\left(Y\gt \frac12\mid X=\frac12\right)=\dfrac13\)</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>When you condition on \(X=\frac12\) you do <strong>not</strong> compute \(P(Y\gt \frac12,X=\frac12)/P(X=\frac12)\), because that is \(0/0\) for a continuous variable. You plug \(x=\frac12\) into the conditional density and work with that one-variable density.</p></div>
+<h3><span class="pl">(c)</span><span>Find \(f_{X\mid Y}(x\mid y)\).</span></h3>
+<p>Same rule, with the other marginal in the denominator:</p>
+$$f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_Y(y)}=\frac{4x}{2(1-y)}=\frac{2x}{1-y}$$
+<p><strong>The support matters.</strong> With \(y\) fixed, \(x\) is allowed between 0 and <span class="nb">\(\sqrt{1-y}\),</span> which is the horizontal slice we found in part (a). Unlike part (b), this is not uniform, because \(x\) still appears in the formula: larger \(x\) values are more likely.</p>
+<div class="ans"><span class="tag">Answer</span><p>\(f_{X\mid Y}(x\mid y)=\dfrac{2x}{1-y}\) for \(0\lt x\lt \sqrt{1-y}\) (with <span class="nb">\(0\lt y\lt 1\))</span></p></div>
+<div class="note chk"><span class="tag">Check</span><p>For fixed <span class="nb">\(y\):</span> \(\int_0^{\sqrt{1-y}}\frac{2x}{1-y}dx=\frac{1}{1-y}\left[x^2\right]_0^{\sqrt{1-y}}=\frac{1-y}{1-y}=1\).</p></div>
+<h3><span class="pl">(d)</span><span>Compute \(P(Y\lt X^2)\).</span></h3>
+<p><strong>Step 1. See what the event adds.</strong> We need points that are in the support (<span class="nb">\(y\lt 1-x^2\))</span> <strong>and</strong> satisfy <span class="nb">\(y\lt x^2\).</span> For a frozen <span class="nb">\(x\),</span> both conditions put a ceiling on <span class="nb">\(y\).</span> To satisfy both, \(y\) must stay below the <strong>lower</strong> ceiling:</p>
+$$0\lt y\lt \min(x^2,\ 1-x^2)$$
+<p><strong>Step 2. Find where the lower ceiling switches.</strong> Set the two curves equal: \(x^2=1-x^2\) gives <span class="nb">\(2x^2=1\),</span> so <span class="nb">\(x=\frac1{\sqrt2}\approx0.707\).</span></p>
+<ul><li>For <span class="nb">\(x\lt \frac1{\sqrt2}\),</span> \(x^2\) is small, so \(x^2\) is the lower ceiling. (Test <span class="nb">\(x=0.5\):</span> \(0.25\) vs <span class="nb">\(0.75\).)</span></li><li>For <span class="nb">\(x\gt \frac1{\sqrt2}\),</span> \(1-x^2\) is the lower ceiling. (Test <span class="nb">\(x=0.9\):</span> \(0.81\) vs <span class="nb">\(0.19\).)</span></li></ul>
+<p><strong>Step 3. Split the integral at the crossing.</strong></p>
+$$P(Y\lt X^2)=\int_0^{1/\sqrt2}\int_0^{x^2}4x\,dy\,dx+\int_{1/\sqrt2}^1\int_0^{1-x^2}4x\,dy\,dx$$
+<p><strong>Step 4. First piece.</strong> The inner integral is <span class="nb">\(4x\cdot x^2=4x^3\):</span></p>
+$$\int_0^{1/\sqrt2}4x^3dx=\left[x^4\right]_0^{1/\sqrt2}=\left(\frac1{\sqrt2}\right)^4=\frac14$$
+<p><strong>Step 5. Second piece.</strong> The inner integral is <span class="nb">\(4x(1-x^2)=4x-4x^3\):</span></p>
+$$\int_{1/\sqrt2}^1(4x-4x^3)dx=\left[2x^2-x^4\right]_{1/\sqrt2}^1=(2-1)-\left(1-\frac14\right)=\frac14$$
+<div class="ans"><span class="tag">Answer</span><p>\(P(Y\lt X^2)=\frac14+\frac14=\dfrac12\)</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>The tempting mistake is \(\int_0^1\int_0^{x^2}4x\,dy\,dx=1\). Getting a probability of exactly 1 is the warning sign: it counts points above the curve <span class="nb">\(1-x^2\),</span> where the density is actually 0.</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p3">
+<span class="pts">Problem 3 · 8 points</span>
+<h2>A game that restarts itself</h2>
+<div class="stem"><span class="tag">The problem</span><p>You roll a fair die. If it shows 1, 2, 3 or 4, you collect that many dollars and the game ends. If it shows 5 or 6, you collect that many dollars and roll again under the same rules. Let \(X\) be your total winnings and \(N\) the number of rolls.</p>
+  <ol>
+    <li>Find \(E[N]\).</li>
+    <li>Find \(E[X]\) by conditioning on the first roll.</li>
+    <li>Find \(E[X^2]\) the same way, and \(\text{Var}(X)\).</li>
+    <li>Find the expected winnings given that the first roll is a 6.</li>
+  </ol></div>
+<p><strong>What is going on.</strong> The number of rolls is random, and each roll both pays you and decides whether you continue. Listing all possible games would never end: (3), (5,2), (5,6,1), ... The way out is to notice the <strong>self-similar structure</strong>. After a 5 or a 6, you are holding some money and standing at the start of a brand-new copy of the same game.</p>
+<p>That lets us write an equation in which the unknown appears on both sides, then solve it. The tool is the law of total expectation, conditioning on the first roll <span class="nb">\(D\):</span></p>
+$$E[X]=\sum_{d=1}^6E[X\mid D=d]\,P(D=d)=\frac16\sum_{d=1}^6E[X\mid D=d]$$
+<h3><span class="pl">(a)</span><span>Find \(E[N]\).</span></h3>
+<p><strong>Step 1. What ends the game?</strong> A roll of 1, 2, 3 or 4, which has probability \(\frac46=\frac23\) each time. The rolls are independent.</p>
+<p><strong>Step 2. Recognise the distribution.</strong> \(N\) counts independent trials up to and including the first “success” (here, a game-ending roll). That is a geometric random variable with <span class="nb">\(p=\frac23\),</span> and its mean is <span class="nb">\(\frac1p\).</span></p>
+$$E[N]=\frac1{2/3}=\frac32$$
+<div class="ans"><span class="tag">Answer</span><p>\(E[N]=\dfrac32\) rolls</p></div>
+<h3><span class="pl">(b)</span><span>Find \(E[X]\) by conditioning on the first roll.</span></h3>
+<p><strong>Step 1. Find the conditional expectation for each first roll.</strong></p>
+<ul><li>If the first roll is <span class="nb">\(d=1,2,3,4\),</span> the game is over and you have exactly \(d\) dollars: <span class="nb">\(E[X\mid D=d]=d\).</span></li><li>If the first roll is 5, you hold 5 and start over. Your total is <span class="nb">\(5+X'\),</span> where \(X'\) is the winnings from a fresh copy of the game, so <span class="nb">\(E[X']=E[X]\).</span> Hence <span class="nb">\(E[X\mid D=5]=5+E[X]\).</span></li><li>In the same way <span class="nb">\(E[X\mid D=6]=6+E[X]\).</span></li></ul>
+<p><strong>Step 2. Average over the six equally likely rolls.</strong> Write <span class="nb">\(\mu=E[X]\):</span></p>
+$$\mu=\frac{1+2+3+4+(5+\mu)+(6+\mu)}6=\frac{21+2\mu}6$$
+<p><strong>Step 3. Solve.</strong> Multiply by 6: <span class="nb">\(6\mu=21+2\mu\),</span> so <span class="nb">\(4\mu=21\).</span></p>
+<div class="ans"><span class="tag">Answer</span><p>\(E[X]=\dfrac{21}4=5.25\) dollars</p></div>
+<div class="note chk"><span class="tag">Check</span><p>Another way: the last roll is uniform on 1 to 4 (mean 2.5). Before it there are \(N-1\) rolls that were each 5 or 6 (mean 5.5), and <span class="nb">\(E[N-1]=\frac12\).</span> Total <span class="nb">\(2.5+\frac12(5.5)=5.25\).</span></p></div>
+<h3><span class="pl">(c)</span><span>Find \(E[X^2]\) the same way, and \(\text{Var}(X)\).</span></h3>
+<p><strong>Step 1. Why <span class="nb">\(E[X^2]\)?</span></strong> We want \(\text{Var}(X)=E[X^2]-(E[X])^2\), and we already have <span class="nb">\(E[X]\).</span> We find \(E[X^2]\) with the same restart trick.</p>
+<p><strong>Step 2. The conditional second moments.</strong> If <span class="nb">\(D=d\le4\),</span> then <span class="nb">\(X^2=d^2\).</span> If <span class="nb">\(D=5\),</span> then <span class="nb">\(X=5+X'\),</span> and we must square the whole sum <strong>before</strong> taking expectations:</p>
+$$E[(5+X')^2]=E[25+10X'+X'^2]=25+10E[X]+E[X^2]$$
+<p>The same expansion for 6 gives <span class="nb">\(36+12E[X]+E[X^2]\).</span></p>
+<p><strong>Step 3. Put in <span class="nb">\(E[X]=5.25\).</span></strong> Then \(10(5.25)=52.5\) and <span class="nb">\(12(5.25)=63\).</span> Write <span class="nb">\(m=E[X^2]\):</span></p>
+$$m=\frac{1+4+9+16+(25+52.5+m)+(36+63+m)}6=\frac{206.5+2m}6$$
+<p><strong>Step 4. Solve.</strong> <span class="nb">\(6m=206.5+2m\),</span> so \(4m=206.5\) and <span class="nb">\(m=51.625\).</span></p>
+<p><strong>Step 5. Variance.</strong></p>
+$$\text{Var}(X)=51.625-(5.25)^2=51.625-27.5625=24.0625$$
+<div class="ans"><span class="tag">Answer</span><p>\(E[X^2]=51.625\) and \(\text{Var}(X)=24.0625\) (standard deviation about 4.91 dollars)</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>Two classic errors: writing \(E[(5+X')^2]=25+E[X^2]\) (forgetting the cross term <span class="nb">\(10E[X]\)),</span> and writing \((5+E[X])^2\) (squaring the mean rather than taking the mean of the square).</p></div>
+<h3><span class="pl">(d)</span><span>Find the expected winnings given that the first roll is a 6.</span></h3>
+<p>If the first roll is a 6, you already have 6 dollars and a new game begins. This is one of the conditional expectations from part (b):</p>
+$$E[X\mid D=6]=6+E[X]=6+5.25$$
+<div class="ans"><span class="tag">Answer</span><p>\(E[X\mid\text{first roll is }6]=11.25\) dollars</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>The game does not “remember” your earlier winnings. What has been earned is simply added; what is still to come has the same distribution as at the start.</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p4">
+<span class="pts">Problem 4 · 9 points</span>
+<h2>Reading everything out of a joint MGF</h2>
+<div class="stem"><span class="tag">The problem</span><p>The random variables \(X\) and \(Y\) have joint MGF \(M(s,t)=\exp\left\{2(e^s-1)+3(e^t-1)+(e^{s+t}-1)\right\}\).</p>
+  <ol>
+    <li>Find the marginal MGFs and name the distributions of \(X\) and \(Y\).</li>
+    <li>Are \(X\) and \(Y\) independent?</li>
+    <li>Find \(E[XY]=\left.\dfrac{\partial^2M}{\partial s\,\partial t}\right|_{s=t=0}\), \(\text{Cov}(X,Y)\) and \(\rho(X,Y)\).</li>
+    <li>Find the MGF of \(X+Y\). Is \(X+Y\) Poisson? Find its mean and variance.</li>
+  </ol></div>
+<p><strong>What a joint MGF is.</strong> By definition \(M(s,t)=E\left[e^{sX+tY}\right]\). One function contains all the information about the pair <span class="nb">\((X,Y)\):</span> both marginals, whether they are independent, and all the moments. Each part of this problem extracts one of those.</p>
+<p><strong>The pattern to recognise.</strong> A Poisson random variable with mean \(\lambda\) has MGF <span class="nb">\(e^{\lambda(e^t-1)}\).</span> The exponent here is full of pieces like <span class="nb">\(\lambda(e^{\cdots}-1)\),</span> so expect Poissons.</p>
+<h3><span class="pl">(a)</span><span>Find the marginal MGFs and name the distributions of \(X\) and \(Y\).</span></h3>
+<p><strong>The rule.</strong> To get the MGF of \(X\) alone, remove \(Y\) by setting its variable to 0: \(M(s,0)=E[e^{sX+0\cdot Y}]=E[e^{sX}]=M_X(s)\).</p>
+<p><strong>Step 1. Set <span class="nb">\(t=0\).</span></strong> Then \(e^t=1\) and <span class="nb">\(e^{s+t}=e^s\):</span></p>
+$$\begin{aligned}M_X(s)&amp;=\exp\{2(e^s-1)+3(1-1)+(e^s-1)\}\\&amp;=\exp\{3(e^s-1)\}\end{aligned}$$
+<p>This matches \(e^{\lambda(e^s-1)}\) with <span class="nb">\(\lambda=3\).</span></p>
+<p><strong>Step 2. Set <span class="nb">\(s=0\).</span></strong> Now the first piece vanishes and <span class="nb">\(e^{s+t}=e^t\):</span></p>
+$$M_Y(t)=\exp\{0+3(e^t-1)+(e^t-1)\}=\exp\{4(e^t-1)\}$$
+<p>which is Poisson with <span class="nb">\(\lambda=4\).</span></p>
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(M_X(s)=e^{3(e^s-1)}\),</span> so <span class="nb">\(X\sim\text{Poisson}(3)\).</span> <span class="nb">\(\;M_Y(t)=e^{4(e^t-1)}\),</span> so \(Y\sim\text{Poisson}(4)\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>Why are we allowed to name the distribution? The <strong>uniqueness property</strong>: an MGF (finite near 0) belongs to exactly one distribution. Say “by uniqueness of the MGF” on the exam.</p></div>
+<h3><span class="pl">(b)</span><span>Are \(X\) and \(Y\) independent?</span></h3>
+<p><strong>The test.</strong> \(X\) and \(Y\) are independent exactly when the joint MGF equals the product of the marginal MGFs for all <span class="nb">\(s,t\).</span> Multiply the marginals by adding exponents:</p>
+$$M_X(s)M_Y(t)=\exp\{3(e^s-1)+4(e^t-1)\}$$
+<p>The actual joint MGF has exponent \(2(e^s-1)+3(e^t-1)+(e^{s+t}-1)\). These are different functions. The term \(e^{s+t}\) mixes \(s\) and \(t\) and cannot be split into a piece with only \(s\) plus a piece with only <span class="nb">\(t\).</span></p>
+<div class="ans"><span class="tag">Answer</span><p>Not independent, because \(M(s,t)\ne M_X(s)M_Y(t)\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>Where this comes from: if \(A,B,C\) are independent Poissons with means 2, 3, 1, then \(X=A+C\) and \(Y=B+C\) have this joint MGF. The shared piece \(C\) creates the dependence. This picture will check every answer below.</p></div>
+<h3><span class="pl">(c)</span><span>Find \(E[XY]=\left.\dfrac{\partial^2M}{\partial s\,\partial t}\right|_{s=t=0}\), \(\text{Cov}(X,Y)\) and \(\rho(X,Y)\).</span></h3>
+<p><strong>The rule.</strong> Differentiating \(E[e^{sX+tY}]\) once in \(s\) brings down an <span class="nb">\(X\),</span> and once in \(t\) brings down a <span class="nb">\(Y\).</span> Setting \(s=t=0\) turns the exponential into 1, leaving <span class="nb">\(E[XY]\).</span></p>
+<p><strong>Step 1. Name the exponent.</strong> Let \(K(s,t)=2(e^s-1)+3(e^t-1)+(e^{s+t}-1)\), so <span class="nb">\(M=e^K\).</span></p>
+<p><strong>Step 2. Differentiate in \(s\)</strong> (treat \(t\) as a constant). Chain rule: the derivative of \(e^K\) is <span class="nb">\(K_s\,e^K\).</span></p>
+$$\frac{\partial M}{\partial s}=(2e^s+e^{s+t})\,M$$
+<p><strong>Step 3. Differentiate that in <span class="nb">\(t\).</span></strong> It is a product of two factors that both depend on <span class="nb">\(t\),</span> so use the product rule:</p>
+$$\frac{\partial^2M}{\partial s\,\partial t}=\underbrace{e^{s+t}}_{\text{derivative of the bracket}}M+(2e^s+e^{s+t})\underbrace{(3e^t+e^{s+t})M}_{\partial M/\partial t}$$
+<p><strong>Step 4. Put in <span class="nb">\(s=t=0\).</span></strong> Every exponential is 1, and \(M(0,0)=1\) always (it is <span class="nb">\(E[e^0]\)):</span></p>
+$$E[XY]=1\cdot1+(2+1)(3+1)\cdot1=1+12=13$$
+<p><strong>Step 5. Covariance.</strong> For a Poisson, mean = variance = <span class="nb">\(\lambda\),</span> so \(E[X]=3\) and <span class="nb">\(E[Y]=4\):</span></p>
+$$\text{Cov}(X,Y)=E[XY]-E[X]E[Y]=13-12=1$$
+<p><strong>Step 6. Correlation.</strong> Divide by the two standard deviations, \(\sqrt3\) and <span class="nb">\(\sqrt4\):</span></p>
+$$\rho=\frac{1}{\sqrt3\sqrt4}=\frac1{\sqrt{12}}=0.2887$$
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(E[XY]=13\),</span> <span class="nb">\(\;\text{Cov}(X,Y)=1\),</span> \(\;\rho=\dfrac1{\sqrt{12}}\approx0.2887\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>With \(X=A+C\) and <span class="nb">\(Y=B+C\),</span> the only shared part is <span class="nb">\(C\),</span> so \(\text{Cov}(X,Y)=\text{Var}(C)=1\). It matches.</p></div>
+<h3><span class="pl">(d)</span><span>Find the MGF of \(X+Y\). Is \(X+Y\) Poisson? Find its mean and variance.</span></h3>
+<p><strong>Step 1. Get the MGF of the sum.</strong> \(M_{X+Y}(t)=E[e^{t(X+Y)}]=E[e^{tX+tY}]\), which is the joint MGF with <strong>both</strong> variables equal to <span class="nb">\(t\):</span></p>
+$$\begin{aligned}M_{X+Y}(t)=M(t,t)&amp;=\exp\{2(e^t-1)+3(e^t-1)+(e^{2t}-1)\}\\&amp;=\exp\{5(e^t-1)+(e^{2t}-1)\}\end{aligned}$$
+<p><strong>Step 2. Is it Poisson?</strong> A Poisson MGF has an exponent of the form \(\lambda(e^t-1)\) only. The extra \(e^{2t}\) term does not fit, so no. The familiar fact “a sum of Poissons is Poisson” requires <strong>independence</strong>, which we do not have.</p>
+<p><strong>Step 3. Mean and variance.</strong> Means always add, independent or not:</p>
+$$E[X+Y]=3+4=7$$
+<p>Variances need the covariance term:</p>
+$$\text{Var}(X+Y)=\text{Var}(X)+\text{Var}(Y)+2\,\text{Cov}(X,Y)=3+4+2(1)=9$$
+<div class="ans"><span class="tag">Answer</span><p>\(M_{X+Y}(t)=\exp\{5(e^t-1)+(e^{2t}-1)\}\); not Poisson; mean 7, variance 9</p></div>
+<div class="note chk"><span class="tag">Check</span><p>A Poisson variable has equal mean and variance. Here <span class="nb">\(7\ne9\),</span> a second proof that the sum is not Poisson.</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p5">
+<span class="pts">Problem 5 · 8 points</span>
+<h2>The distribution of an absolute value</h2>
+<div class="stem"><span class="tag">The problem</span><p>A technician has scheduled one hour for a job whose actual length \(X\) (in hours) is exponential with mean 1. Let \(Y=|X-1|\) be the scheduling error.</p>
+  <ol>
+    <li>Find the CDF of \(Y\).</li>
+    <li>Find the density of \(Y\).</li>
+    <li>Compute the probability that the error is less than half an hour.</li>
+    <li>Find \(E[Y]\).</li>
+  </ol></div>
+<p><strong>What is going on.</strong> We know the distribution of \(X\) and want the distribution of a function of it, <span class="nb">\(Y=|X-1|\).</span> The reliable method is the <strong>CDF method</strong>:</p>
+<ul><li>Write <span class="nb">\(F_Y(y)=P(Y\le y)\).</span></li><li>Replace \(Y\) with its formula and solve the inequality for <span class="nb">\(X\).</span></li><li>Evaluate with the CDF of <span class="nb">\(X\),</span> then differentiate to get the density.</li></ul>
+<p>For \(X\) exponential with mean 1: \(F_X(x)=1-e^{-x}\) for <span class="nb">\(x\ge0\),</span> and \(F_X(x)=0\) for <span class="nb">\(x\lt 0\).</span> That second half is easy to forget, and here it matters.</p>
+<p><strong>Which values can \(Y\) take?</strong> An absolute value is never negative. \(X\) can be arbitrarily large, so \(Y\) can be too. The support is <span class="nb">\(y\gt 0\).</span> But the function is not one-to-one: an error of half an hour can come from \(X=0.5\) or from <span class="nb">\(X=1.5\).</span></p>
+<h3><span class="pl">(a)</span><span>Find the CDF of \(Y\).</span></h3>
+<p><strong>Step 1. Undo the absolute value.</strong> For <span class="nb">\(y\gt 0\),</span> “\(|X-1|\) is at most \(y\)” means \(X-1\) is within \(y\) of zero in either direction:</p>
+$$|X-1|\le y\iff-y\le X-1\le y\iff1-y\le X\le1+y$$
+<p>We added 1 to all three parts. Adding never flips an inequality.</p>
+<p><strong>Step 2. Look at the lower end.</strong> \(X\) cannot be negative, and the lower end \(1-y\) is negative when <span class="nb">\(y\gt 1\).</span> So there are two cases.</p>
+<p><strong>Case 1: <span class="nb">\(0\lt y\lt 1\).</span></strong> Both ends are positive, so use \(F_X\) at both:</p>
+$$\begin{aligned}F_Y(y)&amp;=F_X(1+y)-F_X(1-y)\\&amp;=\left(1-e^{-(1+y)}\right)-\left(1-e^{-(1-y)}\right)\\&amp;=e^{-(1-y)}-e^{-(1+y)}\end{aligned}$$
+<p><strong>Case 2: <span class="nb">\(y\ge1\).</span></strong> The lower end is at or below 0, and there is no probability below 0, so only the upper end matters:</p>
+$$F_Y(y)=P(0\le X\le1+y)=1-e^{-(1+y)}$$
+<div class="ans"><span class="tag">Answer</span><p>\(F_Y(y)=\begin{cases}0&amp;y\le0\\e^{-(1-y)}-e^{-(1+y)}&amp;0\lt y\lt 1\\1-e^{-(1+y)}&amp;y\ge1\end{cases}\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>The pieces should meet at <span class="nb">\(y=1\).</span> Case 1 gives <span class="nb">\(e^0-e^{-2}=1-e^{-2}\).</span> Case 2 gives <span class="nb">\(1-e^{-2}\).</span> They agree.</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>If you use the Case 1 formula for <span class="nb">\(y\gt 1\),</span> the term \(e^{-(1-y)}=e^{y-1}\) grows without limit and the “CDF” goes above 1.</p></div>
+<h3><span class="pl">(b)</span><span>Find the density of \(Y\).</span></h3>
+<p>Differentiate each piece in <span class="nb">\(y\).</span></p>
+<p><strong>For <span class="nb">\(0\lt y\lt 1\).</span></strong> The chain rule needs the derivative of each exponent. For \(-(1-y)=y-1\) it is <span class="nb">\(+1\).</span> For \(-(1+y)\) it is <span class="nb">\(-1\):</span></p>
+$$f_Y(y)=e^{-(1-y)}\cdot1-e^{-(1+y)}\cdot(-1)=e^{-(1-y)}+e^{-(1+y)}$$
+<p>Factor out <span class="nb">\(e^{-1}\):</span> \(e^{-1+y}+e^{-1-y}=e^{-1}(e^y+e^{-y})\).</p>
+<p><strong>For <span class="nb">\(y\gt 1\).</span></strong> \(\frac d{dy}\left(1-e^{-(1+y)}\right)=e^{-(1+y)}\).</p>
+<div class="ans"><span class="tag">Answer</span><p>\(f_Y(y)=e^{-1}(e^y+e^{-y})\) for <span class="nb">\(0\lt y\lt 1\);</span> \(\;f_Y(y)=e^{-(1+y)}\) for <span class="nb">\(y\gt 1\);</span> 0 otherwise</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>Meaning: for \(0\lt y\lt 1\) there are two ways to miss by <span class="nb">\(y\),</span> finishing early (<span class="nb">\(X=1-y\))</span> and finishing late (<span class="nb">\(X=1+y\)),</span> and the density adds both contributions. For \(y\gt 1\) only the late one is possible, since you cannot finish more than an hour early.</p></div>
+<h3><span class="pl">(c)</span><span>Compute the probability that the error is less than half an hour.</span></h3>
+<p>This is the CDF at <span class="nb">\(y=\frac12\),</span> which falls in Case 1:</p>
+$$F_Y\left(\tfrac12\right)=e^{-(1-1/2)}-e^{-(1+1/2)}=e^{-1/2}-e^{-3/2}=0.6065-0.2231$$
+<div class="ans"><span class="tag">Answer</span><p>\(P\left(Y\lt \frac12\right)=e^{-1/2}-e^{-3/2}\approx0.3834\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>Directly: \(P(0.5\lt X\lt 1.5)=F_X(1.5)-F_X(0.5)=0.7769-0.3935=0.3834\).</p></div>
+<h3><span class="pl">(d)</span><span>Find \(E[Y]\).</span></h3>
+<p><strong>Choose the easier route.</strong> You could integrate <span class="nb">\(y\,f_Y(y)\),</span> but \(f_Y\) has two pieces. It is simpler to use \(E[g(X)]=\int g(x)f_X(x)\,dx\) with the density of <span class="nb">\(X\),</span> so you never need <span class="nb">\(f_Y\).</span></p>
+<p><strong>Step 1. Split the absolute value.</strong> \(|x-1|\) equals \(1-x\) when \(x\lt 1\) and \(x-1\) when <span class="nb">\(x\gt 1\):</span></p>
+$$E|X-1|=\int_0^1(1-x)e^{-x}dx+\int_1^\infty(x-1)e^{-x}dx$$
+<p><strong>Step 2. First integral.</strong> Split it into two known integrals. By parts (see Problem 1(c)), <span class="nb">\(\int_0^1xe^{-x}dx=1-2e^{-1}\):</span></p>
+$$\int_0^1e^{-x}dx-\int_0^1xe^{-x}dx=(1-e^{-1})-(1-2e^{-1})=e^{-1}$$
+<p><strong>Step 3. Second integral.</strong> Let <span class="nb">\(u=x-1\),</span> so \(x=u+1\) and the limits become 0 to <span class="nb">\(\infty\):</span></p>
+$$\int_0^\infty u\,e^{-(u+1)}du=e^{-1}\int_0^\infty ue^{-u}du=e^{-1}\cdot1=e^{-1}$$
+<p><strong>Step 4. Add.</strong></p>
+<div class="ans"><span class="tag">Answer</span><p>\(E[Y]=e^{-1}+e^{-1}=2e^{-1}\approx0.7358\) hours (about 44 minutes)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>The two halves are equal for a reason. <span class="nb">\(E[X-1]=0\),</span> so the average amount above 1 must balance the average amount below 1.</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p6">
+<span class="pts">Problem 6 · 8 points</span>
+<h2>A joint PMF table with missing entries</h2>
+<div class="stem"><span class="tag">The problem</span><p>For a randomly chosen household, let \(X\) be the number of cars (0, 1 or 2) and let \(Y=1\) if someone in the household commutes by train, \(Y=0\) otherwise. The joint PMF is below, and it is known that \(E[X]=1\).</p><div class="tablewrap"><table><tr><th></th><th>X = 0</th><th>X = 1</th><th>X = 2</th></tr><tr><th>Y = 0</th><td>0.10</td><td>0.30</td><td>a</td></tr><tr><th>Y = 1</th><td>0.20</td><td>b</td><td>0.10</td></tr></table></div><p></p>
+  <ol>
+    <li>Find \(a\) and \(b\).</li>
+    <li>Find \(\text{Cov}(X,Y)\) and \(\rho(X,Y)\), and interpret the sign.</li>
+    <li>Find \(E[X\mid Y=0]\) and \(E[X\mid Y=1]\), and check that they average to \(E[X]\).</li>
+    <li>Find \(\text{Var}(X+Y)\).</li>
+  </ol></div>
+<p><strong>What is going on.</strong> Everything about two discrete variables can be read from their joint table. Each cell is <span class="nb">\(P(X=x,Y=y)\).</span> Row totals give the PMF of <span class="nb">\(Y\),</span> column totals give the PMF of <span class="nb">\(X\).</span> Two cells are missing, so we need two equations.</p>
+<h3><span class="pl">(a)</span><span>Find \(a\) and \(b\).</span></h3>
+<p><strong>Equation 1: the table must sum to 1.</strong></p>
+$$\begin{aligned}0.10+0.30+a+0.20+b+0.10&amp;=1\\0.70+a+b&amp;=1\\a+b&amp;=0.30\end{aligned}$$
+<p><strong>Equation 2: <span class="nb">\(E[X]=1\).</span></strong> First get the column totals:</p>
+$$P(X=0)=0.30,\qquad P(X=1)=0.30+b,\qquad P(X=2)=a+0.10$$
+<p>Then take the weighted average of the values:</p>
+$$\begin{aligned}E[X]&amp;=0(0.30)+1(0.30+b)+2(a+0.10)\\&amp;=0.50+b+2a\end{aligned}$$
+<p>Set this equal to 1: <span class="nb">\(2a+b=0.50\).</span></p>
+<p><strong>Solve.</strong> Subtract Equation 1 from Equation 2: <span class="nb">\((2a+b)-(a+b)=0.50-0.30\),</span> so <span class="nb">\(a=0.20\).</span> Then <span class="nb">\(b=0.30-0.20=0.10\).</span></p>
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(a=0.20\),</span> \(\;b=0.10\)</p></div>
+<p>The completed table, with totals:</p>
+<div class="tablewrap"><table><tr><th></th><th>X = 0</th><th>X = 1</th><th>X = 2</th><th>P(Y = y)</th></tr><tr><th>Y = 0</th><td>0.10</td><td>0.30</td><td>0.20</td><td>0.60</td></tr><tr><th>Y = 1</th><td>0.20</td><td>0.10</td><td>0.10</td><td>0.40</td></tr><tr><th>P(X = x)</th><td>0.30</td><td>0.40</td><td>0.30</td><td>1.00</td></tr></table></div>
+<h3><span class="pl">(b)</span><span>Find \(\text{Cov}(X,Y)\) and \(\rho(X,Y)\), and interpret the sign.</span></h3>
+<p><strong>Step 1. <span class="nb">\(E[Y]\).</span></strong> \(Y\) is 0 or 1, so <span class="nb">\(E[Y]=P(Y=1)=0.40\).</span></p>
+<p><strong>Step 2. <span class="nb">\(E[XY]\).</span></strong> Multiply \(x\cdot y\cdot\)(cell) over all cells. Any cell with \(x=0\) or \(y=0\) contributes nothing, so only two survive:</p>
+$$E[XY]=(1)(1)(0.10)+(2)(1)(0.10)=0.30$$
+<p><strong>Step 3. Covariance.</strong></p>
+$$\text{Cov}(X,Y)=E[XY]-E[X]E[Y]=0.30-(1)(0.40)=-0.10$$
+<p><strong>Step 4. The variances.</strong></p>
+$$\begin{aligned}E[X^2]&amp;=0^2(0.30)+1^2(0.40)+2^2(0.30)=1.60\\\text{Var}(X)&amp;=1.60-1^2=0.60\end{aligned}$$
+<p>\(Y\) is Bernoulli with <span class="nb">\(p=0.4\),</span> so \(\text{Var}(Y)=p(1-p)=0.4(0.6)=0.24\).</p>
+<p><strong>Step 5. Correlation.</strong></p>
+$$\rho=\frac{-0.10}{\sqrt{0.60}\sqrt{0.24}}=\frac{-0.10}{\sqrt{0.144}}=\frac{-0.10}{0.3795}=-0.2635$$
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(\text{Cov}(X,Y)=-0.10\),</span> <span class="nb">\(\;\rho\approx-0.2635\).</span> The sign is negative: households with more cars are less likely to include a train commuter</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>Why compute \(\rho\) as well? The size of a covariance depends on the units. Correlation always lies between \(-1\) and <span class="nb">\(1\),</span> so \(-0.26\) can be read directly as a fairly weak negative relationship.</p></div>
+<h3><span class="pl">(c)</span><span>Find \(E[X\mid Y=0]\) and \(E[X\mid Y=1]\), and check that they average to \(E[X]\).</span></h3>
+<p><strong>Conditioning on a row.</strong> Given <span class="nb">\(Y=0\),</span> only the first row is possible. Its entries sum to 0.60, not 1, so divide by 0.60 to make it a proper PMF:</p>
+$$P(X=x\mid Y=0)=\frac{0.10}{0.60},\ \frac{0.30}{0.60},\ \frac{0.20}{0.60}$$
+<p>Then take the mean of that PMF:</p>
+$$E[X\mid Y=0]=\frac{0(0.10)+1(0.30)+2(0.20)}{0.60}=\frac{0.70}{0.60}=\frac76\approx1.167$$
+<p>The second row, which sums to 0.40, works the same way:</p>
+$$E[X\mid Y=1]=\frac{0(0.20)+1(0.10)+2(0.10)}{0.40}=\frac{0.30}{0.40}=\frac34$$
+<p><strong>The check</strong> is the law of total expectation, <span class="nb">\(E[X]=E\big[E[X\mid Y]\big]\).</span> Weight each conditional mean by the probability of its row:</p>
+$$0.60\cdot\frac76+0.40\cdot\frac34=0.70+0.30=1=E[X]$$
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(E[X\mid Y=0]=\dfrac76\),</span> <span class="nb">\(\;E[X\mid Y=1]=\dfrac34\),</span> and they average to \(E[X]=1\)</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>Use a <strong>weighted</strong> average. The plain average \(\frac12\left(\frac76+\frac34\right)=0.958\) is wrong, because the two kinds of household are not equally common.</p></div>
+<h3><span class="pl">(d)</span><span>Find \(\text{Var}(X+Y)\).</span></h3>
+$$\text{Var}(X+Y)=\text{Var}(X)+\text{Var}(Y)+2\,\text{Cov}(X,Y)=0.60+0.24+2(-0.10)$$
+<div class="ans"><span class="tag">Answer</span><p>\(\text{Var}(X+Y)=0.64\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>The negative covariance makes the sum <strong>less</strong> variable than it would be under independence (0.84). When one is high the other tends to be low, and they partly cancel.</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p7">
+<span class="pts">Problem 7 · 8 points</span>
+<h2>Rotating two independent normals</h2>
+<div class="stem"><span class="tag">The problem</span><p>The random variables \(X\) and \(Y\) are independent standard normal. Define \(U=\dfrac{3X+4Y}5\) and \(V=\dfrac{4X-3Y}5\).</p>
+  <ol>
+    <li>Find the joint density of \(U\) and \(V\). (Check first that \(u^2+v^2=x^2+y^2\).)</li>
+    <li>What are the marginal distributions of \(U\) and \(V\)? Are they independent?</li>
+    <li>Compute \(P(3X+4Y>5)\).</li>
+    <li>Compute \(P(3X+4Y>5,\;4X\lt3Y)\).</li>
+  </ol></div>
+<p><strong>What is going on.</strong> We start with two variables and define two new ones from them, then want the joint density of the new pair. That is the <strong>Jacobian (change of variables)</strong> method:</p>
+$$f_{U,V}(u,v)=f_{X,Y}(x,y)\,\left|J\right|^{-1},\qquad J=\begin{vmatrix}\partial u/\partial x&amp;\partial u/\partial y\\\partial v/\partial x&amp;\partial v/\partial y\end{vmatrix}$$
+<p>where \(x\) and \(y\) on the right side must finally be written in terms of \(u\) and <span class="nb">\(v\).</span></p>
+<p><strong>The starting density.</strong> Independent standard normals multiply:</p>
+$$f_{X,Y}(x,y)=\frac1{\sqrt{2\pi}}e^{-x^2/2}\cdot\frac1{\sqrt{2\pi}}e^{-y^2/2}=\frac1{2\pi}e^{-(x^2+y^2)/2}$$
+<p>Notice that \(x\) and \(y\) only appear through <span class="nb">\(x^2+y^2\).</span> That is why the hint is so useful.</p>
+<h3><span class="pl">(a)</span><span>Find the joint density of \(U\) and \(V\). (Check first that \(u^2+v^2=x^2+y^2\).)</span></h3>
+<p><strong>Step 1. Check the hint.</strong> Square each expression:</p>
+$$u^2=\frac{9x^2+24xy+16y^2}{25},\qquad v^2=\frac{16x^2-24xy+9y^2}{25}$$
+<p>Add them. The \(+24xy\) and \(-24xy\) cancel:</p>
+$$u^2+v^2=\frac{25x^2+25y^2}{25}=x^2+y^2$$
+<p><strong>Step 2. The Jacobian.</strong> The partial derivatives of \(u=\frac35x+\frac45y\) and \(v=\frac45x-\frac35y\) are just the coefficients:</p>
+$$J=\begin{vmatrix}3/5&amp;4/5\\4/5&amp;-3/5\end{vmatrix}=\left(\frac35\right)\left(-\frac35\right)-\left(\frac45\right)\left(\frac45\right)=-\frac9{25}-\frac{16}{25}=-1$$
+<p>We use the absolute value: <span class="nb">\(|J|=1\),</span> so <span class="nb">\(|J|^{-1}=1\).</span></p>
+<p><strong>Step 3. Substitute.</strong> The density depends only on <span class="nb">\(x^2+y^2\),</span> and that equals <span class="nb">\(u^2+v^2\),</span> so we never have to solve for \(x\) and \(y\) individually:</p>
+$$f_{U,V}(u,v)=\frac1{2\pi}e^{-(u^2+v^2)/2}$$
+<p><strong>Step 4. Support.</strong> \((x,y)\) can be any point of the plane, and so can <span class="nb">\((u,v)\).</span></p>
+<div class="ans"><span class="tag">Answer</span><p>\(f_{U,V}(u,v)=\dfrac1{2\pi}e^{-(u^2+v^2)/2}\) for all real \(u,v\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>Geometrically, this transformation turns (and reflects) the plane without stretching it. \(|J|=1\) says areas are unchanged, and \(u^2+v^2=x^2+y^2\) says distances from the origin are unchanged. The bell-shaped hill is round, so turning it changes nothing.</p></div>
+<h3><span class="pl">(b)</span><span>What are the marginal distributions of \(U\) and \(V\)? Are they independent?</span></h3>
+<p><strong>Factor the joint density.</strong> Split the exponential of a sum into a product:</p>
+$$\frac1{2\pi}e^{-(u^2+v^2)/2}=\underbrace{\frac1{\sqrt{2\pi}}e^{-u^2/2}}_{N(0,1)\text{ in }u}\cdot\underbrace{\frac1{\sqrt{2\pi}}e^{-v^2/2}}_{N(0,1)\text{ in }v}$$
+<p>It is a function of \(u\) times a function of <span class="nb">\(v\),</span> <strong>and</strong> the support is the whole plane, with no condition linking \(u\) and <span class="nb">\(v\).</span> Both are needed for independence, and both hold.</p>
+<div class="ans"><span class="tag">Answer</span><p>\(U\sim N(0,1)\) and <span class="nb">\(V\sim N(0,1)\),</span> and they are independent</p></div>
+<div class="note chk"><span class="tag">Check</span><p>Directly: \(\text{Var}(U)=\frac9{25}+\frac{16}{25}=1\), and \(\text{Cov}(U,V)=\frac35\cdot\frac45\text{Var}(X)-\frac45\cdot\frac35\text{Var}(Y)=\frac{12}{25}-\frac{12}{25}=0\).</p></div>
+<h3><span class="pl">(c)</span><span>Compute \(P(3X+4Y>5)\).</span></h3>
+<p><strong>Rewrite the event in terms of <span class="nb">\(U\).</span></strong> Since <span class="nb">\(3X+4Y=5U\),</span></p>
+$$3X+4Y\gt 5\iff5U\gt 5\iff U\gt 1$$
+<p>(Dividing by a positive number keeps the direction.) \(U\) is standard normal, so use the table:</p>
+$$P(U\gt 1)=1-\Phi(1)=1-0.8413$$
+<div class="ans"><span class="tag">Answer</span><p>\(P(3X+4Y\gt 5)=0.1587\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>Without <span class="nb">\(U\):</span> \(3X+4Y\) is normal with mean 0 and variance <span class="nb">\(9+16=25\),</span> so the standard deviation is 5 and \(P\left(Z\gt \frac55\right)=0.1587\).</p></div>
+<h3><span class="pl">(d)</span><span>Compute \(P(3X+4Y>5,\;4X\lt3Y)\).</span></h3>
+<p><strong>Step 1. Translate the second event.</strong> Move everything to one side: <span class="nb">\(4X\lt 3Y\iff4X-3Y\lt 0\).</span> And <span class="nb">\(4X-3Y=5V\),</span> so this is <span class="nb">\(V\lt 0\).</span></p>
+<p><strong>Step 2. Use independence.</strong> The joint event is <span class="nb">\(\{U\gt 1\}\cap\{V\lt 0\}\).</span> Because \(U\) and \(V\) are independent, the probabilities multiply. By symmetry of the standard normal, <span class="nb">\(P(V\lt 0)=\frac12\):</span></p>
+$$P(U\gt 1,\ V\lt 0)=P(U\gt 1)\,P(V\lt 0)=0.1587\times\tfrac12$$
+<div class="ans"><span class="tag">Answer</span><p>\(P(3X+4Y\gt 5,\ 4X\lt 3Y)\approx0.0793\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>This is the payoff of the whole problem. In terms of \(X\) and <span class="nb">\(Y\),</span> both conditions involve both variables and it would be an awkward double integral. In terms of \(U\) and <span class="nb">\(V\),</span> it is a product of two table look-ups.</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p8">
+<span class="pts">Problem 8 · 9 points</span>
+<h2>The density of a sum: convolution</h2>
+<div class="stem"><span class="tag">The problem</span><p>Walking to the station takes \(X\) hours, uniform on \((0,1)\). The wait for a train is \(Y\) hours, with density \(2(1-y)\) for \(0\lt y\lt1\), independent of \(X\). Let \(Z=X+Y\).</p>
+  <ol>
+    <li>Find the density of \(Z\).</li>
+    <li>Compute the probability that the total is more than one hour.</li>
+    <li>Find \(E[Z]\) and \(\text{Var}(Z)\).</li>
+    <li>Find \(\text{Cov}(Z,\,X-Y)\).</li>
+  </ol></div>
+<p><strong>What is going on.</strong> \(Z=X+Y\) is the sum of two independent continuous variables. Its density is the <strong>convolution</strong>:</p>
+$$f_Z(z)=\int_{-\infty}^\infty f_X(z-y)\,f_Y(y)\,dy$$
+<p>In words: to get a total of <span class="nb">\(z\),</span> the wait can be any <span class="nb">\(y\),</span> and then the walk must be exactly <span class="nb">\(z-y\).</span> Add up over all <span class="nb">\(y\).</span></p>
+<p>The formula says \(-\infty\) to <span class="nb">\(\infty\),</span> but the densities are zero in most places. <strong>Finding the true limits is the whole problem.</strong> Both densities must be positive at once.</p>
+<figure><svg viewBox="0 0 460 230" style="max-width:460px" role="img" aria-label="Allowed values of y for each z"><polygon class="rg" points="34.0,200.0 215.8,51.2 397.6,51.2 215.8,200.0"/><line class="ax" x1="34.0" y1="200.0" x2="434.0" y2="200.0"/><line class="ax" x1="34.0" y1="200.0" x2="34.0" y2="14.0"/><text class="it" x="438.0" y="204.0">z</text><text class="it" x="30.0" y="11.0" text-anchor="middle">y</text><line class="ax" x1="215.8" y1="197.0" x2="215.8" y2="203.0"/><text x="215.8" y="217.0" text-anchor="middle">1</text><line class="ax" x1="397.6" y1="197.0" x2="397.6" y2="203.0"/><text x="397.6" y="217.0" text-anchor="middle">2</text><line class="ax" x1="31.0" y1="51.2" x2="37.0" y2="51.2"/><text x="27.0" y="55.2" text-anchor="end">1</text><polyline class="cu" points="34.0,200.0 215.8,51.2"/><polyline class="cu" points="215.8,200.0 397.6,51.2"/><polyline class="ds" points="215.8,51.2 397.6,51.2"/><polyline class="ds" points="215.8,200.0 215.8,51.2"/><line class="sl" x1="143.1" y1="200.0" x2="143.1" y2="110.7"/><circle class="dot" cx="143.1" cy="200.0" r="3.5"/><circle class="dot" cx="143.1" cy="110.7" r="3.5"/><line class="sl" x1="306.7" y1="125.6" x2="306.7" y2="51.2"/><circle class="dot" cx="306.7" cy="125.6" r="3.5"/><circle class="dot" cx="306.7" cy="51.2" r="3.5"/><text class="sm" x="70.4" y="118.2">y = z</text><text class="sm" x="339.5" y="125.6">y = z − 1</text><text class="sm" x="88.5" y="200.0"></text></svg><figcaption>For each total z, the allowed values of y form a vertical slice of the shaded region. Left of z = 1 it runs from 0 to z; right of z = 1 it runs from z − 1 to 1.</figcaption></figure>
+<h3><span class="pl">(a)</span><span>Find the density of \(Z\).</span></h3>
+<p><strong>Step 1. Write both support conditions in terms of <span class="nb">\(y\).</span></strong></p>
+<ul><li>From <span class="nb">\(f_Y\):</span> <span class="nb">\(0\lt y\lt 1\).</span></li><li>From <span class="nb">\(f_X(z-y)\):</span> <span class="nb">\(0\lt z-y\lt 1\).</span> Solve this for <span class="nb">\(y\).</span> Multiply by <span class="nb">\(-1\),</span> which <strong>flips</strong> both inequalities: <span class="nb">\(-1\lt y-z\lt 0\).</span> Then add <span class="nb">\(z\):</span> <span class="nb">\(z-1\lt y\lt z\).</span></li></ul>
+<p><strong>Step 2. Combine them.</strong> \(y\) must be above both lower limits and below both upper limits:</p>
+$$\max(0,\,z-1)\lt y\lt \min(1,\,z)$$
+<p><strong>Step 3. Where do the max and min switch?</strong> At \(z=1\) in both cases. \(Z\) ranges over <span class="nb">\((0,2)\),</span> so there are two cases.</p>
+<ul><li><span class="nb">\(0\lt z\le1\):</span> then <span class="nb">\(z-1\le0\),</span> so the lower limit is <span class="nb">\(0\),</span> and the upper limit is <span class="nb">\(z\).</span></li><li><span class="nb">\(1\lt z\lt 2\):</span> then <span class="nb">\(z-1\gt 0\),</span> so the lower limit is <span class="nb">\(z-1\),</span> and the upper limit is <span class="nb">\(1\).</span></li></ul>
+<p><strong>Step 4. Integrate.</strong> Inside the limits <span class="nb">\(f_X(z-y)=1\),</span> so the integrand is just <span class="nb">\(f_Y(y)=2(1-y)\).</span></p>
+<p>For <span class="nb">\(0\lt z\le1\):</span></p>
+$$f_Z(z)=\int_0^z2(1-y)\,dy=\left[2y-y^2\right]_0^z=2z-z^2$$
+<p>For <span class="nb">\(1\lt z\lt 2\),</span> use the antiderivative \(-(1-y)^2\) (differentiate it to check: <span class="nb">\(+2(1-y)\)):</span></p>
+$$f_Z(z)=\left[-(1-y)^2\right]_{z-1}^1=0+\big(1-(z-1)\big)^2=(2-z)^2$$
+<div class="ans"><span class="tag">Answer</span><p>\(f_Z(z)=\begin{cases}2z-z^2&amp;0\lt z\le1\\ (2-z)^2&amp;1\lt z\lt 2\\0&amp;\text{otherwise}\end{cases}\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>At \(z=1\) both pieces give 1, so they join up. The total area is \(\int_0^1(2z-z^2)dz+\int_1^2(2-z)^2dz=\frac23+\frac13=1\).</p></div>
+<h3><span class="pl">(b)</span><span>Compute the probability that the total is more than one hour.</span></h3>
+<p>“More than one hour” is <span class="nb">\(Z\gt 1\),</span> where the second piece of the density applies. Substitute <span class="nb">\(w=2-z\):</span> when <span class="nb">\(z=1\),</span> <span class="nb">\(w=1\);</span> when <span class="nb">\(z=2\),</span> <span class="nb">\(w=0\);</span> and <span class="nb">\(dz=-dw\),</span> which swaps the limits back:</p>
+$$P(Z\gt 1)=\int_1^2(2-z)^2dz=\int_0^1w^2dw=\left[\frac{w^3}3\right]_0^1$$
+<div class="ans"><span class="tag">Answer</span><p>\(P(Z\gt 1)=\dfrac13\)</p></div>
+<h3><span class="pl">(c)</span><span>Find \(E[Z]\) and \(\text{Var}(Z)\).</span></h3>
+<p><strong>Use linearity, not <span class="nb">\(f_Z\).</span></strong> There is no need for the density of <span class="nb">\(Z\).</span> Means add, and for independent variables variances add.</p>
+<p><strong>Step 1. \(X\) is uniform on <span class="nb">\((0,1)\):</span></strong> \(E[X]=\frac12\) and \(\text{Var}(X)=\frac{(1-0)^2}{12}=\frac1{12}\).</p>
+<p><strong>Step 2. Moments of <span class="nb">\(Y\):</span></strong></p>
+$$E[Y]=\int_0^1y\cdot2(1-y)dy=\left[y^2-\frac{2y^3}3\right]_0^1=\frac13$$
+$$E[Y^2]=\int_0^1y^2\cdot2(1-y)dy=\left[\frac{2y^3}3-\frac{y^4}2\right]_0^1=\frac23-\frac12=\frac16$$
+$$\text{Var}(Y)=\frac16-\left(\frac13\right)^2=\frac16-\frac19=\frac1{18}$$
+<p><strong>Step 3. Add.</strong></p>
+$$E[Z]=\frac12+\frac13=\frac56,\qquad\text{Var}(Z)=\frac1{12}+\frac1{18}=\frac3{36}+\frac2{36}=\frac5{36}$$
+<div class="ans"><span class="tag">Answer</span><p>\(E[Z]=\dfrac56\) hour (50 minutes), \(\;\text{Var}(Z)=\dfrac5{36}\)</p></div>
+<h3><span class="pl">(d)</span><span>Find \(\text{Cov}(Z,\,X-Y)\).</span></h3>
+<p><strong>Expand the covariance like a product.</strong> Covariance is linear in each slot, so multiply out term by term:</p>
+$$\begin{aligned}&amp;\text{Cov}(X+Y,\,X-Y)\\&amp;\quad=\text{Cov}(X,X)-\text{Cov}(X,Y)+\text{Cov}(Y,X)-\text{Cov}(Y,Y)\\&amp;\quad=\text{Var}(X)-\text{Var}(Y)\end{aligned}$$
+<p>The two middle terms cancel (covariance is symmetric), and \(\text{Cov}(X,X)\) is just <span class="nb">\(\text{Var}(X)\).</span></p>
+$$=\frac1{12}-\frac1{18}=\frac3{36}-\frac2{36}$$
+<div class="ans"><span class="tag">Answer</span><p>\(\text{Cov}(Z,\,X-Y)=\dfrac1{36}\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>The pattern \(\text{Cov}(X+Y,X-Y)=\text{Var}(X)-\text{Var}(Y)\) is worth remembering. It is zero exactly when the two variances are equal.</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p9">
+<span class="pts">Problem 9 · 8 points</span>
+<h2>Counting with indicators when the indicators overlap</h2>
+<div class="stem"><span class="tag">The problem</span><p>A basketball player makes each free throw with probability 0.7, independently, and takes 10 of them. Let \(B\) be the number of times two consecutive shots both go in (three makes in a row count as two).</p>
+  <ol>
+    <li>Find \(E[B]\).</li>
+    <li>Let \(I_i=1\) if shots \(i\) and \(i+1\) both go in. Find \(\text{Cov}(I_1,I_2)\) and \(\text{Cov}(I_1,I_3)\).</li>
+    <li>Find \(\text{Var}(B)\).</li>
+    <li>Find \(E[B]\) given that the fifth shot was missed.</li>
+  </ol></div>
+<p><strong>What is going on.</strong> \(B\) counts how many times something happens, but the “somethings” overlap: pair (1,2) and pair (2,3) both use shot 2. So \(B\) is <strong>not</strong> binomial. The method that still works is to write the count as a sum of indicator variables:</p>
+$$B=I_1+I_2+\cdots+I_9,\qquad I_i=\begin{cases}1&amp;\text{shots }i\text{ and }i+1\text{ both go in}\\0&amp;\text{otherwise}\end{cases}$$
+<p>With 10 shots there are 9 adjacent pairs: (1,2), (2,3), ..., (9,10).</p>
+<div class="note sense"><span class="tag">Key fact</span><p>For an indicator, \(E[I]=P(I=1)=p\) and <span class="nb">\(\text{Var}(I)=p(1-p)\).</span> Also, the product of two indicators is 1 exactly when <strong>both</strong> events happen, so <span class="nb">\(E[I_iI_j]=P(\text{both})\).</span></p></div>
+<h3><span class="pl">(a)</span><span>Find \(E[B]\).</span></h3>
+<p><strong>Step 1. One indicator.</strong> The two shots are independent: <span class="nb">\(P(I_i=1)=0.7\times0.7=0.49\).</span></p>
+<p><strong>Step 2. Add all nine.</strong> Linearity of expectation holds <strong>even though the indicators are dependent</strong>:</p>
+$$E[B]=\sum_{i=1}^9E[I_i]=9(0.49)$$
+<div class="ans"><span class="tag">Answer</span><p>\(E[B]=4.41\)</p></div>
+<h3><span class="pl">(b)</span><span>Let \(I_i=1\) if shots \(i\) and \(i+1\) both go in. Find \(\text{Cov}(I_1,I_2)\) and \(\text{Cov}(I_1,I_3)\).</span></h3>
+<p><strong>\(I_1\) and <span class="nb">\(I_2\).</span></strong> \(I_1\) uses shots 1, 2 and \(I_2\) uses shots 2, 3. Both equal 1 only if shots 1, 2 <strong>and</strong> 3 all go in. That is three shots, not four, because shot 2 is shared:</p>
+$$E[I_1I_2]=0.7^3=0.343$$
+$$\begin{aligned}\text{Cov}(I_1,I_2)&amp;=E[I_1I_2]-E[I_1]E[I_2]\\&amp;=0.343-0.49^2=0.343-0.2401=0.1029\end{aligned}$$
+<p><strong>\(I_1\) and <span class="nb">\(I_3\).</span></strong> \(I_1\) uses shots 1, 2 and \(I_3\) uses shots 3, 4. No shot in common, and the shots are independent, so the indicators are independent and the covariance is 0.</p>
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(\text{Cov}(I_1,I_2)=0.1029\),</span> \(\;\text{Cov}(I_1,I_3)=0\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>The positive sign makes sense. If \(I_1=1\) then shot 2 went in, which is half of what \(I_2\) needs.</p></div>
+<h3><span class="pl">(c)</span><span>Find \(\text{Var}(B)\).</span></h3>
+<p><strong>The formula for the variance of a sum:</strong></p>
+$$\text{Var}(B)=\sum_{i=1}^9\text{Var}(I_i)+2\sum_{i\lt j}\text{Cov}(I_i,I_j)$$
+<p><strong>Step 1. Variance terms.</strong> Each is \(0.49(1-0.49)=0.49(0.51)=0.2499\). Nine of them: <span class="nb">\(9(0.2499)=2.2491\).</span></p>
+<p><strong>Step 2. Which covariances are not zero?</strong> Only neighbouring indicators share a shot: \((I_1,I_2),(I_2,I_3),\dots,(I_8,I_9)\). That is <strong>8</strong> pairs, each with covariance 0.1029. All other pairs contribute 0.</p>
+<p><strong>Step 3. Combine.</strong></p>
+$$\text{Var}(B)=2.2491+2(8)(0.1029)=2.2491+1.6464$$
+<div class="ans"><span class="tag">Answer</span><p>\(\text{Var}(B)=3.8955\)</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>Count carefully. 10 shots, 9 indicators, 8 neighbouring pairs of indicators. And do not lose the 2 in front: each pair \((i,j)\) appears twice when you expand the square.</p></div>
+<h3><span class="pl">(d)</span><span>Find \(E[B]\) given that the fifth shot was missed.</span></h3>
+<p><strong>Step 1. Which indicators does shot 5 touch?</strong> \(I_4\) (shots 4, 5) and \(I_5\) (shots 5, 6). If shot 5 missed, both must be 0.</p>
+<p><strong>Step 2. The others.</strong> The remaining \(9-2=7\) indicators do not involve shot 5. The shots are independent, so knowing about shot 5 tells us nothing about them, and each still has mean 0.49:</p>
+$$E[B\mid\text{shot 5 missed}]=0+0+7(0.49)$$
+<div class="ans"><span class="tag">Answer</span><p>\(E[B\mid\text{shot 5 missed}]=3.43\)</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p10">
+<span class="pts">Problem 10 · 9 points</span>
+<h2>Three densities: are they independent?</h2>
+<div class="stem"><span class="tag">The problem</span><p>For each joint density below, find the constant \(c\), decide whether \(X\) and \(Y\) are independent (justify), and compute the probability.</p>
+  <ol>
+    <li>\(f(x,y)=c(1+x)(1+y)\) for \(0\lt x\lt1,\;0\lt y\lt1\); \(P\left(X\lt\frac12\right)\).</li>
+    <li>\(f(x,y)=c\,e^{-(x+y)}\) for \(0\lt x\lt y\lt\infty\); \(P(X>1)\).</li>
+    <li>\(f(x,y)=c(x+y^2)\) for \(0\lt x\lt1,\;0\lt y\lt1\); \(P(X>Y)\).</li>
+  </ol></div>
+<p><strong>The test you need.</strong> \(X\) and \(Y\) are independent if and only if the joint density can be written as \(f(x,y)=h(x)\,g(y)\) for <strong>all</strong> \(x\) and <span class="nb">\(y\).</span> In practice that is two separate checks:</p>
+<ul><li><strong>The support</strong> must be a product set: the limits for \(x\) must not depend on <span class="nb">\(y\),</span> and the other way round (a rectangle, possibly infinite).</li><li><strong>The formula</strong> must factor into (something in \(x\) only) × (something in \(y\) only).</li></ul>
+<p>If either check fails, they are dependent. The three parts are chosen so that the two checks come out differently: both pass, the support fails, the formula fails.</p>
+<figure><svg viewBox="0 0 640 225" style="max-width:640px" role="img" aria-label="Three supports: square, wedge, square"><polygon class="rg" points="34.0,170.0 149.4,170.0 149.4,50.0 34.0,50.0"/><line class="ax" x1="34.0" y1="170.0" x2="184.0" y2="170.0"/><line class="ax" x1="34.0" y1="170.0" x2="34.0" y2="14.0"/><text class="it" x="188.0" y="174.0">x</text><text class="it" x="30.0" y="11.0" text-anchor="middle">y</text><line class="ax" x1="149.4" y1="167.0" x2="149.4" y2="173.0"/><text x="149.4" y="187.0" text-anchor="middle">1</text><line class="ax" x1="31.0" y1="50.0" x2="37.0" y2="50.0"/><text x="27.0" y="54.0" text-anchor="end">1</text><polyline class="cu" points="34.0,50.0 149.4,50.0 149.4,170.0"/><polygon class="rg" points="246.0,170.0 390.2,20.0 246.0,20.0"/><line class="ax" x1="246.0" y1="170.0" x2="396.0" y2="170.0"/><line class="ax" x1="246.0" y1="170.0" x2="246.0" y2="14.0"/><text class="it" x="400.0" y="174.0">x</text><text class="it" x="242.0" y="11.0" text-anchor="middle">y</text><polyline class="cu" points="246.0,170.0 390.2,20.0"/><text class="sm" x="332.5" y="110.0">y = x</text><polygon class="rg" points="458.0,170.0 573.4,170.0 573.4,50.0 458.0,50.0"/><polygon class="rg2" points="458.0,170.0 573.4,170.0 573.4,50.0"/><line class="ax" x1="458.0" y1="170.0" x2="608.0" y2="170.0"/><line class="ax" x1="458.0" y1="170.0" x2="458.0" y2="14.0"/><text class="it" x="612.0" y="174.0">x</text><text class="it" x="454.0" y="11.0" text-anchor="middle">y</text><line class="ax" x1="573.4" y1="167.0" x2="573.4" y2="173.0"/><text x="573.4" y="187.0" text-anchor="middle">1</text><line class="ax" x1="455.0" y1="50.0" x2="461.0" y2="50.0"/><text x="451.0" y="54.0" text-anchor="end">1</text><polyline class="cu" points="458.0,50.0 573.4,50.0 573.4,170.0"/><polyline class="cu2" points="458.0,170.0 573.4,50.0"/><text x="105" y="218" text-anchor="middle">(a)</text><text x="317" y="218" text-anchor="middle">(b)</text><text x="529" y="218" text-anchor="middle">(c)</text></svg><figcaption>The three supports. (a) and (c) are squares. (b) is a wedge, which already rules out independence. In (c) the darker triangle is X > Y.</figcaption></figure>
+<h3><span class="pl">(a)</span><span>\(f(x,y)=c(1+x)(1+y)\) for \(0\lt x\lt1,\;0\lt y\lt1\); \(P\left(X\lt\frac12\right)\).</span></h3>
+<p><strong>Step 1. Find <span class="nb">\(c\).</span></strong> The limits are constants and the function factors, so the double integral splits into a product of two single integrals:</p>
+$$\int_0^1\int_0^1(1+x)(1+y)\,dx\,dy=\left(\int_0^1(1+x)dx\right)\left(\int_0^1(1+y)dy\right)$$
+<p>Each one is \(\left[x+\frac{x^2}2\right]_0^1=\frac32\), so \(c\left(\frac32\right)^2=1\) and <span class="nb">\(c=\frac49\).</span></p>
+<p><strong>Step 2. Independence.</strong> The support is the unit square (a rectangle), and \(f=\frac49(1+x)(1+y)\) factors. Both checks pass: <strong>independent</strong>.</p>
+<p><strong>Step 3. Marginal of <span class="nb">\(X\).</span></strong> Split the constant as \(\frac49=\frac23\cdot\frac23\) so that each factor integrates to 1:</p>
+$$f_X(x)=\tfrac23(1+x),\qquad0\lt x\lt 1$$
+<p><strong>Step 4. The probability.</strong></p>
+$$P\left(X\lt \tfrac12\right)=\int_0^{1/2}\tfrac23(1+x)\,dx=\tfrac23\left[x+\frac{x^2}2\right]_0^{1/2}=\tfrac23\left(\frac12+\frac18\right)=\tfrac23\cdot\frac58$$
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(c=\dfrac49\);</span> independent; \(P\left(X\lt \frac12\right)=\dfrac5{12}\approx0.4167\)</p></div>
+<h3><span class="pl">(b)</span><span>\(f(x,y)=c\,e^{-(x+y)}\) for \(0\lt x\lt y\lt\infty\); \(P(X>1)\).</span></h3>
+<p><strong>Step 1. Read the support.</strong> \(0\lt x\lt y\lt \infty\) is the infinite wedge above the line <span class="nb">\(y=x\).</span> Freeze <span class="nb">\(x\);</span> then \(y\) goes from \(x\) to <span class="nb">\(\infty\).</span></p>
+<p><strong>Step 2. Marginal of <span class="nb">\(X\).</span></strong> Write \(e^{-(x+y)}=e^{-x}e^{-y}\) and pull out what does not involve <span class="nb">\(y\):</span></p>
+$$f_X(x)=ce^{-x}\int_x^\infty e^{-y}dy=ce^{-x}\cdot e^{-x}=ce^{-2x},\qquad x\gt 0$$
+<p><strong>Step 3. Find <span class="nb">\(c\).</span></strong> \(\int_0^\infty ce^{-2x}dx=\frac c2=1\), so \(c=2\) and <span class="nb">\(f_X(x)=2e^{-2x}\).</span></p>
+<p><strong>Step 4. Independence.</strong> The formula \(2e^{-x}e^{-y}\) factors nicely, <strong>but the support does not</strong>. \(y\) must exceed <span class="nb">\(x\),</span> so the limits for \(y\) depend on <span class="nb">\(x\).</span> For a concrete proof take the point <span class="nb">\(x=2\),</span> <span class="nb">\(y=1\).</span> It is outside the support, so <span class="nb">\(f(2,1)=0\),</span> yet \(f_X(2)\gt 0\) and <span class="nb">\(f_Y(1)\gt 0\).</span> So <span class="nb">\(f\ne f_Xf_Y\):</span> <strong>not independent</strong>.</p>
+<p><strong>Step 5. The probability.</strong> Use the marginal from Step 3:</p>
+$$P(X\gt 1)=\int_1^\infty2e^{-2x}dx=\left[-e^{-2x}\right]_1^\infty=0+e^{-2}$$
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(c=2\);</span> not independent (the support is not a product set); \(P(X\gt 1)=e^{-2}\approx0.1353\)</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>This is one of the most common exam traps. Always look at the support <strong>before</strong> you look at the formula.</p></div>
+<h3><span class="pl">(c)</span><span>\(f(x,y)=c(x+y^2)\) for \(0\lt x\lt1,\;0\lt y\lt1\); \(P(X>Y)\).</span></h3>
+<p><strong>Step 1. Find <span class="nb">\(c\).</span></strong> Integrate the sum term by term over the unit square. In each term the other variable just contributes a factor of 1:</p>
+$$\int_0^1\int_0^1(x+y^2)\,dx\,dy=\int_0^1x\,dx+\int_0^1y^2dy=\frac12+\frac13=\frac56\quad\Rightarrow\quad c=\frac65$$
+<p><strong>Step 2. Independence.</strong> The support is a square, so that check passes. But a <strong>sum</strong> \(x+y^2\) does not factor into <span class="nb">\(h(x)g(y)\).</span> To prove it, find the marginals and compare:</p>
+$$\begin{aligned}f_X(x)&amp;=\tfrac65\int_0^1(x+y^2)dy=\tfrac65\left(x+\tfrac13\right)\\f_Y(y)&amp;=\tfrac65\int_0^1(x+y^2)dx=\tfrac65\left(\tfrac12+y^2\right)\end{aligned}$$
+<p>Near \((0,0)\) the joint density is close to 0, but \(f_X(0)f_Y(0)=\frac65\cdot\frac13\cdot\frac65\cdot\frac12=0.24\). They are not equal: <strong>not independent</strong>.</p>
+<p><strong>Step 3. The probability.</strong> \(X\gt Y\) is the triangle below the line <span class="nb">\(y=x\).</span> Freeze \(x\) between 0 and 1; \(y\) goes from 0 up to <span class="nb">\(x\):</span></p>
+$$\begin{aligned}P(X\gt Y)&amp;=\tfrac65\int_0^1\int_0^x(x+y^2)\,dy\,dx\\&amp;=\tfrac65\int_0^1\left[xy+\frac{y^3}3\right]_{y=0}^{y=x}dx\\&amp;=\tfrac65\int_0^1\left(x^2+\frac{x^3}3\right)dx\\&amp;=\tfrac65\left(\frac13+\frac1{12}\right)=\tfrac65\cdot\frac5{12}\end{aligned}$$
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(c=\dfrac65\);</span> not independent (the formula does not factor); \(P(X\gt Y)=\dfrac12\)</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>The answer \(\frac12\) is a coincidence of the numbers here. You cannot say “\(\frac12\) by symmetry”, because \(x+y^2\) is not symmetric in \(x\) and <span class="nb">\(y\).</span></p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p11">
+<span class="pts">Problem 11 · 8 points</span>
+<h2>Two totals that share some days</h2>
+<div class="stem"><span class="tag">The problem</span><p>A coffee shop's daily sales are independent normal random variables with mean $100 and standard deviation $12. Let \(S\) be the total for days 1–7 and \(T\) the total for days 5–11.</p>
+  <ol>
+    <li>Find \(\text{Cov}(S,T)\) and \(\rho(S,T)\).</li>
+    <li>Find \(\text{Var}(T-S)\).</li>
+    <li>Compute \(P(T>S+50)\).</li>
+    <li>Find \(E[T\mid S_{5,6,7}=330]\), where \(S_{5,6,7}\) is the total for days 5, 6 and 7.</li>
+  </ol></div>
+<p><strong>What is going on.</strong> \(S\) covers days 1–7 and \(T\) covers days 5–11. Days 5, 6 and 7 are in both totals, so \(S\) and \(T\) are dependent. Write them as sums of daily sales <span class="nb">\(D_1,\dots,D_{11}\),</span> independent, each with mean 100 and variance <span class="nb">\(12^2=144\):</span></p>
+$$\begin{aligned}S&amp;=\underbrace{D_1+D_2+D_3+D_4}_{\text{only in }S}+\underbrace{D_5+D_6+D_7}_{\text{shared}}\\T&amp;=\underbrace{D_5+D_6+D_7}_{\text{shared}}+\underbrace{D_8+D_9+D_{10}+D_{11}}_{\text{only in }T}\end{aligned}$$
+<p>Once it is written like this, every part is bookkeeping about which days are shared.</p>
+<h3><span class="pl">(a)</span><span>Find \(\text{Cov}(S,T)\) and \(\rho(S,T)\).</span></h3>
+<p><strong>Step 1. Covariance.</strong> Expand \(\text{Cov}(S,T)=\sum_i\sum_j\text{Cov}(D_i,D_j)\) with \(i\) from days 1–7 and \(j\) from days 5–11. Different days are independent, so those terms are 0. The only survivors are the terms where \(i\) and \(j\) are the <strong>same</strong> day, where \(\text{Cov}(D_i,D_i)=\text{Var}(D_i)=144\). That happens for days 5, 6, 7:</p>
+$$\text{Cov}(S,T)=3(144)=432$$
+<p><strong>Step 2. Variances.</strong> Each total is a sum of 7 independent days: \(\text{Var}(S)=\text{Var}(T)=7(144)=1008\).</p>
+<p><strong>Step 3. Correlation.</strong> The two variances are equal, so \(\sqrt{\text{Var}(S)\text{Var}(T)}=7(144)\):</p>
+$$\rho=\frac{3(144)}{7(144)}=\frac37$$
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(\text{Cov}(S,T)=432\),</span> \(\;\rho=\dfrac37\approx0.4286\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>Here the correlation is simply the fraction of days that are shared, 3 out of 7.</p></div>
+<h3><span class="pl">(b)</span><span>Find \(\text{Var}(T-S)\).</span></h3>
+<p><strong>Way 1: cancel first.</strong> In \(T-S\) the shared days subtract away:</p>
+$$T-S=(D_8+D_9+D_{10}+D_{11})-(D_1+D_2+D_3+D_4)$$
+<p>That is 8 independent daily values. The minus signs do not matter for variance, because \(\text{Var}(-D)=(-1)^2\text{Var}(D)\):</p>
+$$\text{Var}(T-S)=8(144)=1152$$
+<p><strong>Way 2: the formula.</strong> \(\text{Var}(T)+\text{Var}(S)-2\,\text{Cov}(S,T)=1008+1008-2(432)=1152\). Same answer.</p>
+<div class="ans"><span class="tag">Answer</span><p>\(\text{Var}(T-S)=1152\)</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>You cannot just add \(\text{Var}(S)+\text{Var}(T)=2016\). That requires independence, and \(S\) and \(T\) share three days.</p></div>
+<h3><span class="pl">(c)</span><span>Compute \(P(T>S+50)\).</span></h3>
+<p><strong>Step 1. Put both variables on one side.</strong> <span class="nb">\(T\gt S+50\iff T-S\gt 50\).</span></p>
+<p><strong>Step 2. The distribution of <span class="nb">\(T-S\).</span></strong> It is a linear combination of independent normals, so it is normal. Its mean is \(4(100)-4(100)=0\) and its variance is 1152, so its standard deviation is <span class="nb">\(\sqrt{1152}=33.94\).</span></p>
+<p><strong>Step 3. Standardise.</strong> Subtract the mean and divide by the standard deviation:</p>
+$$\begin{aligned}P(T-S\gt 50)&amp;=P\left(Z\gt \frac{50-0}{33.94}\right)=P(Z\gt 1.47)\\&amp;=1-\Phi(1.47)=1-0.9292\end{aligned}$$
+<div class="ans"><span class="tag">Answer</span><p>\(P(T\gt S+50)\approx0.0708\)</p></div>
+<h3><span class="pl">(d)</span><span>Find \(E[T\mid S_{5,6,7}=330]\), where \(S_{5,6,7}\) is the total for days 5, 6 and 7.</span></h3>
+<p><strong>Step 1. Split \(T\) into the known part and the unknown part.</strong> \(T=(D_5+D_6+D_7)+(D_8+D_9+D_{10}+D_{11})\). We are told the first bracket equals 330.</p>
+<p><strong>Step 2. The rest.</strong> Days 8–11 are independent of days 5–7, so the information does not change their expected values: <span class="nb">\(4(100)=400\).</span></p>
+$$E[T\mid S_{5,6,7}=330]=330+400$$
+<div class="ans"><span class="tag">Answer</span><p>\(E[T\mid S_{5,6,7}=330]=730\) dollars</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>Without any information <span class="nb">\(E[T]=700\).</span> Days 5–7 came in 30 above their average of 300, and that surplus carries straight through.</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p12">
+<span class="pts">Problem 12 · 8 points</span>
+<h2>A mixture of two kinds of call</h2>
+<div class="stem"><span class="tag">The problem</span><p>At a call centre, 30% of calls are from businesses and 70% from individuals. Business calls have mean 8 minutes and standard deviation 3; individual calls have mean 3 and standard deviation 2. Let \(T\) be the length of a random call.</p>
+  <ol>
+    <li>Find \(E[T]\).</li>
+    <li>Find \(\text{Var}(T)\), and say how much of it comes from the difference between the two kinds of caller.</li>
+    <li>Let \(B=1\) for a business call and 0 otherwise. Find \(\text{Cov}(B,T)\) and \(\rho(B,T)\).</li>
+    <li>Find the mean and variance of the total length of 40 independent calls.</li>
+  </ol></div>
+<p><strong>What is going on.</strong> Choosing a random call happens in two stages. First the <strong>type</strong> is decided (business with probability 0.3, individual with probability 0.7), and then the length is drawn from that type's distribution. The natural approach is to condition on the type.</p>
+<p>Let \(B=1\) for a business call and \(B=0\) for an individual call. What we know is all conditional:</p>
+<div class="tablewrap"><table><tr><th></th><th>Probability</th><th>Mean</th><th>SD</th><th>Variance</th></tr><tr><th>Business (B = 1)</th><td>0.3</td><td>8</td><td>3</td><td>9</td></tr><tr><th>Individual (B = 0)</th><td>0.7</td><td>3</td><td>2</td><td>4</td></tr></table></div>
+<p>We are not told the shapes of the distributions, and we do not need them.</p>
+<h3><span class="pl">(a)</span><span>Find \(E[T]\).</span></h3>
+<p><strong>Law of total expectation:</strong> <span class="nb">\(E[T]=E\big[E[T\mid B]\big]\),</span> which is the average of the group means weighted by the group probabilities:</p>
+$$E[T]=0.3(8)+0.7(3)=2.4+2.1$$
+<div class="ans"><span class="tag">Answer</span><p>\(E[T]=4.5\) minutes</p></div>
+<h3><span class="pl">(b)</span><span>Find \(\text{Var}(T)\), and say how much of it comes from the difference between the two kinds of caller.</span></h3>
+<p><strong>Law of total variance:</strong></p>
+$$\text{Var}(T)=\underbrace{E\big[\text{Var}(T\mid B)\big]}_{\text{spread within each type}}+\underbrace{\text{Var}\big(E[T\mid B]\big)}_{\text{spread between the type means}}$$
+<p><strong>Step 1. Within.</strong> Average the two conditional variances (the <strong>squares</strong> of the SDs):</p>
+$$E[\text{Var}(T\mid B)]=0.3(9)+0.7(4)=2.7+2.8=5.5$$
+<p><strong>Step 2. Between.</strong> \(E[T\mid B]\) is itself a random variable: it equals 8 with probability 0.3 and 3 with probability 0.7. Its mean is 4.5 from part (a), so its variance is</p>
+$$\begin{aligned}\text{Var}(E[T\mid B])&amp;=0.3(8-4.5)^2+0.7(3-4.5)^2\\&amp;=0.3(12.25)+0.7(2.25)\\&amp;=3.675+1.575=5.25\end{aligned}$$
+<p><strong>Step 3. Add.</strong> <span class="nb">\(\text{Var}(T)=5.5+5.25=10.75\).</span> The share due to the kind of caller is <span class="nb">\(\frac{5.25}{10.75}=0.488\).</span></p>
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(\text{Var}(T)=10.75\),</span> of which \(5.25\) (about 49%) comes from the difference between business and individual callers</p></div>
+<div class="note chk"><span class="tag">Check</span><p>From second moments, \(E[T^2]=0.3(9+8^2)+0.7(4+3^2)=21.9+9.1=31\), and <span class="nb">\(31-4.5^2=31-20.25=10.75\).</span></p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>The common mistake is stopping at 5.5, the average of the variances. That ignores the fact that the two groups are centred at very different places.</p></div>
+<h3><span class="pl">(c)</span><span>Let \(B=1\) for a business call and 0 otherwise. Find \(\text{Cov}(B,T)\) and \(\rho(B,T)\).</span></h3>
+<p><strong>Step 1. <span class="nb">\(E[BT]\).</span></strong> The product \(BT\) is \(T\) for a business call and 0 for an individual call. Condition on <span class="nb">\(B\):</span></p>
+$$E[BT]=P(B=1)\cdot E[T\mid B=1]+P(B=0)\cdot0=0.3(8)=2.4$$
+<p><strong>Step 2. Covariance.</strong> \(B\) is Bernoulli, so <span class="nb">\(E[B]=0.3\):</span></p>
+$$\text{Cov}(B,T)=E[BT]-E[B]E[T]=2.4-0.3(4.5)=2.4-1.35=1.05$$
+<p><strong>Step 3. Correlation.</strong> <span class="nb">\(\text{Var}(B)=0.3(0.7)=0.21\):</span></p>
+$$\rho=\frac{1.05}{\sqrt{0.21}\sqrt{10.75}}=\frac{1.05}{\sqrt{2.2575}}=\frac{1.05}{1.5025}$$
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(\text{Cov}(B,T)=1.05\),</span> \(\;\rho(B,T)\approx0.6988\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p><span class="nb">\(\rho^2=0.488\),</span> which is exactly the share of variance from part (b). That is not a coincidence: when \(B\) has only two values, \(\rho^2\) is the fraction of \(\text{Var}(T)\) explained by <span class="nb">\(B\).</span></p></div>
+<h3><span class="pl">(d)</span><span>Find the mean and variance of the total length of 40 independent calls.</span></h3>
+<p>The total is <span class="nb">\(T_1+T_2+\cdots+T_{40}\),</span> with independent calls, each with mean 4.5 and variance 10.75. Means add always; variances add because of independence:</p>
+$$E=40(4.5)=180,\qquad\text{Var}=40(10.75)=430$$
+<div class="ans"><span class="tag">Answer</span><p>Mean \(180\) minutes, variance \(430\) (standard deviation about 20.7 minutes)</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>The variance is <span class="nb">\(40\cdot10.75\),</span> not <span class="nb">\(40^2\cdot10.75\).</span> The \(40^2\) would be right for <span class="nb">\(40\,T_1\),</span> one call length multiplied by 40. Forty separate calls partly average out; one call copied forty times does not.</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>

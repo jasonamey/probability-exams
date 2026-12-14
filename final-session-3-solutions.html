@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Practice Session 3: Detailed Solutions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+
+.problem { display: block; border-top: 2px solid var(--fg); padding-top: 18px; scroll-margin-top: 12px; }
+.problem > * + * { margin-top: 14px; }
+h2 { border: 0; margin: 0; padding: 0; }
+section.problem > h3 { font-size: 1.05rem; margin: 40px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 2.1rem minmax(0,1fr); font-weight: 600; line-height: 1.5; }
+h3 .pl { font-family: var(--mono); color: var(--accent); font-weight: 500; }
+.problem p { margin-bottom: 0; } .problem ul { margin-bottom: 0; padding-left: 1.3rem; } .problem li { margin-top: 4px; }
+.stem { background: var(--surface); border: 1px solid var(--rule); padding: 12px 18px; }
+.stem p { margin: 4px 0; } .stem p:empty { display: none; } .stem ol { margin: 6px 0 4px; padding-left: 1.4rem; list-style: lower-alpha; }
+.tag { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: block; }
+.ans { background: var(--answer); border: 1px solid var(--accent); padding: 8px 16px 10px; overflow-x: auto; overflow-y: hidden; }
+.ans .tag { color: var(--accent); } .ans p, .note p { margin: 2px 0 0; }
+.note { border-left: 3px solid var(--rule); padding: 2px 0 2px 14px; font-size: 16.5px; }
+.note.warn { border-left-color: var(--warn); } .note.warn .tag { color: var(--warn); }
+:root { --warn: #a2481d; } 
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --warn: #eaa27c; } }
+:root[data-theme="dark"] { --warn: #eaa27c; }
+figure { margin: 0; } figure svg { width: 100%; height: auto; display: block; }
+figcaption { color: var(--muted); font-size: 15.5px; margin-top: 4px; line-height: 1.45; }
+svg text { font-family: var(--mono); font-size: 12px; fill: var(--fg); } svg .it { font-style: italic; font-size: 14px; } svg .b2 { fill: var(--warn); }
+.ax { stroke: var(--muted); stroke-width: 1; } .rg { fill: var(--accent); opacity: .16; } .rg2 { fill: var(--accent); opacity: .28; }
+.cu { fill: none; stroke: var(--accent); stroke-width: 2; } .cu2 { fill: none; stroke: var(--warn); stroke-width: 2; stroke-dasharray: 6 4; }
+.ds { fill: none; stroke: var(--muted); stroke-dasharray: 3 4; } .sl { stroke: var(--fg); stroke-width: 2; } .dot { fill: var(--fg); }
+.toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 2px 20px; margin: 0; padding: 0; list-style: none; font-size: 16px; }
+.toc a, .links a, .up { color: var(--accent); } .toc .n { font-family: var(--mono); font-size: 13px; color: var(--muted); } .nb { white-space: nowrap; }
+.toc a { text-decoration: none; display: grid; grid-template-columns: 1.9rem minmax(0,1fr); align-items: baseline; } .toc a:hover { text-decoration: underline; }
+.up { font-family: var(--mono); font-size: 13px; }
+@media (max-width: 600px) { .katex-display { font-size: .88em; } }
+@media print { .up, .links { display: none; } .ans, .note, figure { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+
+<header id="top">
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Final Practice Session 3: Detailed Solutions</h1>
+  <p>All 12 problems, explained from the idea to the last line of algebra.</p>
+</header>
+<p class="links" style="margin:0"><a href="final-session-3.html">Open the exam without solutions</a> · <a href="index.html">All exams</a></p>
+<section class="sheet" aria-label="How to use this page">
+  <span class="label">How to use this page</span>
+  <p>Try each problem on paper first. Each solution starts with what the problem is about and which method fits. Then every part is worked step by step, with a boxed answer. “Check” notes confirm an answer a second way, and “Watch out” notes point to common mistakes.</p>
+  <span class="label">Standard normal CDF</span>
+  <div class="tablewrap">
+  <table>
+    <tr><th>z</th><td>0.25</td><td>0.35</td><td>0.59</td><td>0.83</td><td>1.00</td><td>1.50</td></tr>
+    <tr><th>Φ(z)</th><td>0.5987</td><td>0.6368</td><td>0.7224</td><td>0.7967</td><td>0.8413</td><td>0.9332</td></tr>
+  </table>
+  </div>
+</section>
+<nav aria-label="Problems"><ul class="toc"><li><a href="#p1"><span class="n">1</span><span>Pick a random toss from a random number of tosses</span></a></li><li><a href="#p2"><span class="n">2</span><span>A wedge-shaped region that includes negative x</span></a></li><li><a href="#p3"><span class="n">3</span><span>Building random variables from a uniform</span></a></li><li><a href="#p4"><span class="n">4</span><span>Counting trios of acquaintances</span></a></li><li><a href="#p5"><span class="n">5</span><span>Uniform plus a coin flip</span></a></li><li><a href="#p6"><span class="n">6</span><span>Working directly with the tail probability</span></a></li><li><a href="#p7"><span class="n">7</span><span>A linear change of variables on the unit square</span></a></li><li><a href="#p8"><span class="n">8</span><span>Seeds with a random germination probability</span></a></li><li><a href="#p9"><span class="n">9</span><span>Adding two small discrete variables</span></a></li><li><a href="#p10"><span class="n">10</span><span>A joint density on a triangle</span></a></li><li><a href="#p11"><span class="n">11</span><span>Linear combinations of normals with MGFs</span></a></li><li><a href="#p12"><span class="n">12</span><span>A random point on a circle</span></a></li></ul></nav>
+<section class="problem" id="p1">
+<span class="pts">Problem 1 · 8 points</span>
+<h2>Pick a random toss from a random number of tosses</h2>
+<div class="stem"><span class="tag">The problem</span><p>A fair coin is tossed until the first head appears, on toss \(N\). One of the \(N\) tosses is then picked at random, each equally likely. Let \(K\) be its number. Useful series: \(\sum_{n=1}^\infty\dfrac{x^n}n=-\ln(1-x)\) for \(|x|\lt1\).</p>
+  <ol>
+    <li>Find the joint PMF of \(N\) and \(K\).</li>
+    <li>Find \(P(K=1)\) and \(P(N=1\mid K=1)\).</li>
+    <li>Find \(E[K\mid N]\) and \(E[K]\).</li>
+    <li>Find \(\text{Cov}(N,K)\).</li>
+  </ol></div>
+<p><strong>What is going on.</strong> This is a two-stage experiment. Stage 1 produces <span class="nb">\(N\),</span> the number of tosses. Stage 2 picks <span class="nb">\(K\),</span> and what can happen there depends on the result of Stage 1: if <span class="nb">\(N=3\),</span> then \(K\) is 1, 2 or 3. Whenever one variable is generated <strong>given</strong> another, build the joint PMF with the multiplication rule:</p>
+$$P(N=n,\ K=k)=P(N=n)\,P(K=k\mid N=n)$$
+<p><strong>Stage 1.</strong> \(N\) is the toss on which the first head appears, so it is geometric with <span class="nb">\(p=\frac12\).</span> For \(N=n\) we need \(n-1\) tails and then a head: \(\left(\frac12\right)^{n-1}\cdot\frac12=\left(\frac12\right)^n\).</p>
+<p><strong>Stage 2.</strong> Given <span class="nb">\(N=n\),</span> \(K\) is equally likely to be any of <span class="nb">\(1,\dots,n\),</span> so each value has probability <span class="nb">\(\frac1n\).</span></p>
+<h3><span class="pl">(a)</span><span>Find the joint PMF of \(N\) and \(K\).</span></h3>
+<p>Multiply the two stages:</p>
+$$p(n,k)=\left(\frac12\right)^n\cdot\frac1n$$
+<p><strong>State where it is valid.</strong> The picked toss cannot have a number larger than <span class="nb">\(N\),</span> so <span class="nb">\(k\le n\):</span></p>
+<div class="ans"><span class="tag">Answer</span><p>\(p(n,k)=\dfrac{(1/2)^n}n\) for \(n=1,2,3,\dots\) and <span class="nb">\(k=1,\dots,n\);</span> otherwise 0</p></div>
+<div class="note chk"><span class="tag">Check</span><p>Sum over everything. For fixed \(n\) there are \(n\) values of <span class="nb">\(k\),</span> each with the same probability, so the sum over \(k\) is \(n\cdot\frac{(1/2)^n}n=\left(\frac12\right)^n\). Then \(\sum_{n\ge1}\left(\frac12\right)^n=1\).</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>\(k\) does not appear in the formula, but it does appear in the support. Leaving out “\(k\le n\)” makes the answer wrong.</p></div>
+<h3><span class="pl">(b)</span><span>Find \(P(K=1)\) and \(P(N=1\mid K=1)\).</span></h3>
+<p><strong>Step 1. Get \(P(K=1)\) by summing out <span class="nb">\(n\).</span></strong> To get a marginal PMF, sum the joint PMF over the other variable. Which \(n\) are allowed when <span class="nb">\(k=1\)?</span> We need <span class="nb">\(n\ge k=1\),</span> so every <span class="nb">\(n\):</span></p>
+$$P(K=1)=\sum_{n=1}^\infty\frac{(1/2)^n}n$$
+<p><strong>Step 2. Match the given series.</strong> The hint says \(\sum_{n\ge1}\frac{x^n}n=-\ln(1-x)\). Ours has <span class="nb">\(x=\frac12\):</span></p>
+$$P(K=1)=-\ln\left(1-\tfrac12\right)=-\ln\tfrac12=\ln2\approx0.6931$$
+<p><strong>Step 3. The conditional probability.</strong> Use the definition, joint over marginal:</p>
+$$P(N=1\mid K=1)=\frac{P(N=1,K=1)}{P(K=1)}=\frac{(1/2)^1/1}{\ln2}=\frac{1/2}{\ln2}$$
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(P(K=1)=\ln2\approx0.6931\),</span> \(\;P(N=1\mid K=1)=\dfrac1{2\ln2}\approx0.7213\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>Before any information <span class="nb">\(P(N=1)=0.5\).</span> Learning that the picked toss was number 1 raises it to 0.72, because \(K=1\) is certain when \(N=1\) but only has probability \(\frac1n\) for larger <span class="nb">\(n\).</span></p></div>
+<h3><span class="pl">(c)</span><span>Find \(E[K\mid N]\) and \(E[K]\).</span></h3>
+<p><strong>Step 1. Conditional mean.</strong> Given <span class="nb">\(N=n\),</span> \(K\) is uniform on the integers <span class="nb">\(1,\dots,n\).</span> The mean of those is the midpoint of the first and last values:</p>
+$$E[K\mid N=n]=\frac{1+2+\cdots+n}n=\frac{n(n+1)/2}n=\frac{n+1}2$$
+<p>Replace \(n\) by the random variable <span class="nb">\(N\):</span> <span class="nb">\(E[K\mid N]=\frac{N+1}2\).</span></p>
+<p><strong>Step 2. Tower rule.</strong> <span class="nb">\(E[K]=E\big[E[K\mid N]\big]\).</span> A geometric with \(p=\frac12\) has mean <span class="nb">\(\frac1p=2\):</span></p>
+$$E[K]=E\left[\frac{N+1}2\right]=\frac{E[N]+1}2=\frac{2+1}2$$
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(E[K\mid N]=\dfrac{N+1}2\),</span> \(\;E[K]=\dfrac32\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>Finding \(E[K]\) from the marginal PMF of \(K\) would mean summing a hard series for every <span class="nb">\(k\).</span> Conditioning avoids all of it.</p></div>
+<h3><span class="pl">(d)</span><span>Find \(\text{Cov}(N,K)\).</span></h3>
+<p><strong>Step 1. Plan.</strong> \(\text{Cov}(N,K)=E[NK]-E[N]E[K]\), and only \(E[NK]\) is missing.</p>
+<p><strong>Step 2. Condition on <span class="nb">\(N\).</span></strong> Once \(N\) is known it behaves like a constant, so it comes out of the inner expectation:</p>
+$$\begin{aligned}E[NK]&amp;=E\big[E[NK\mid N]\big]=E\big[N\,E[K\mid N]\big]\\&amp;=E\left[N\cdot\frac{N+1}2\right]=\frac{E[N^2]+E[N]}2\end{aligned}$$
+<p><strong>Step 3. Find <span class="nb">\(E[N^2]\).</span></strong> Rearrange the variance formula: \(E[N^2]=\text{Var}(N)+(E[N])^2\). For a geometric, \(\text{Var}(N)=\frac{1-p}{p^2}=\frac{1/2}{1/4}=2\). So <span class="nb">\(E[N^2]=2+4=6\).</span></p>
+<p><strong>Step 4. Put it together.</strong></p>
+$$E[NK]=\frac{6+2}2=4,\qquad\text{Cov}(N,K)=4-2\cdot\frac32=1$$
+<div class="ans"><span class="tag">Answer</span><p>\(\text{Cov}(N,K)=1\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>A shortcut that always works: \(\text{Cov}(N,K)=\text{Cov}(N,E[K\mid N])=\text{Cov}\left(N,\frac{N+1}2\right)=\frac12\text{Var}(N)=1\). Positive, since more tosses allow a larger <span class="nb">\(K\).</span></p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p2">
+<span class="pts">Problem 2 · 9 points</span>
+<h2>A wedge-shaped region that includes negative x</h2>
+<div class="stem"><span class="tag">The problem</span><p>The joint density of \(X\) and \(Y\) is \(f(x,y)=c\,e^{-2y}\) for \(y>0,\;-y\lt x\lt y\), and 0 otherwise. Hint: \(\int_0^\infty u^ne^{-u}du=n!\).</p>
+  <ol>
+    <li>Find \(c\) and \(f_Y(y)\).</li>
+    <li>Find \(f_X(x)\) for every real \(x\).</li>
+    <li>Find \(f_{X\mid Y}(x\mid y)\), and \(\text{Var}(X)\) by conditioning on \(Y\).</li>
+    <li>Show that \(X\) and \(Y\) are uncorrelated. Are they independent?</li>
+  </ol></div>
+<p><strong>What the problem gives you.</strong> The density \(ce^{-2y}\) lives on the region <span class="nb">\(y\gt 0\),</span> <span class="nb">\(-y\lt x\lt y\).</span> The condition \(-y\lt x\lt y\) is the same as <span class="nb">\(|x|\lt y\):</span> the V-shaped wedge above the lines \(y=x\) and <span class="nb">\(y=-x\).</span></p>
+<figure><svg viewBox="0 0 420 250" style="max-width:420px" role="img" aria-label="V-shaped wedge above absolute value of x"><polygon class="rg" points="214.0,220.0 394.0,23.8 34.0,23.8"/><line class="ax" x1="34.0" y1="220.0" x2="394.0" y2="220.0"/><line class="ax" x1="214.0" y1="220.0" x2="214.0" y2="14.0"/><text class="it" x="398.0" y="224.0">x</text><text class="it" x="210.0" y="11.0" text-anchor="middle">y</text><line class="ax" x1="124.0" y1="217.0" x2="124.0" y2="223.0"/><text x="124.0" y="237.0" text-anchor="middle">−1</text><line class="ax" x1="304.0" y1="217.0" x2="304.0" y2="223.0"/><text x="304.0" y="237.0" text-anchor="middle">1</text><polyline class="cu" points="214.0,220.0 394.0,23.8"/><polyline class="cu" points="214.0,220.0 34.0,23.8"/><line class="sl" x1="88.0" y1="82.7" x2="340.0" y2="82.7"/><circle class="dot" cx="88.0" cy="82.7" r="3.5"/><circle class="dot" cx="340.0" cy="82.7" r="3.5"/><polyline class="cu2" points="277.0,151.3 277.0,23.8"/><text class="sm" x="106.0" y="72.9">fixed y</text><text class="sm b2" x="283.3" y="38.5">fixed x</text><text class="sm" x="344.5" y="102.3"></text></svg><figcaption>The support |x| &lt; y, which continues upward forever. Fixed y (solid): x runs from −y to y. Fixed x (dashed): y runs from |x| to ∞.</figcaption></figure>
+<p><strong>Reading the limits.</strong></p>
+<ul><li><strong>Freeze <span class="nb">\(y\),</span> move horizontally:</strong> \(x\) goes from \(-y\) to <span class="nb">\(y\),</span> an interval of length <span class="nb">\(2y\).</span></li><li><strong>Freeze <span class="nb">\(x\),</span> move vertically:</strong> you enter the wedge at height \(|x|\) and never leave, so \(y\) goes from \(|x|\) to <span class="nb">\(\infty\).</span></li></ul>
+<div class="note sense"><span class="tag">Key fact</span><p>The hint, with the substitution \(u=ay\) (<span class="nb">\(dy=du/a\)),</span> gives a formula that saves a lot of integration by parts: \(\displaystyle\int_0^\infty y^n e^{-ay}dy=\frac{n!}{a^{n+1}}\).</p></div>
+<h3><span class="pl">(a)</span><span>Find \(c\) and \(f_Y(y)\).</span></h3>
+<p><strong>Step 1. Integrate out <span class="nb">\(x\).</span></strong> The integrand has no \(x\) in it, so the integral is (constant) × (interval length <span class="nb">\(2y\)):</span></p>
+$$f_Y(y)=\int_{-y}^yce^{-2y}dx=ce^{-2y}\cdot2y=2c\,y\,e^{-2y},\qquad y\gt 0$$
+<p><strong>Step 2. Total probability is 1.</strong> Use the formula above with <span class="nb">\(n=1\),</span> <span class="nb">\(a=2\):</span></p>
+$$1=2c\int_0^\infty ye^{-2y}dy=2c\cdot\frac{1!}{2^2}=\frac{2c}4=\frac c2\quad\Rightarrow\quad c=2$$
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(c=2\),</span> \(\;f_Y(y)=4y\,e^{-2y}\) for \(y\gt 0\)</p></div>
+<h3><span class="pl">(b)</span><span>Find \(f_X(x)\) for every real \(x\).</span></h3>
+<p><strong>Step 1. Integrate out <span class="nb">\(y\).</span></strong> Freeze <span class="nb">\(x\).</span> We need both \(y\gt x\) and <span class="nb">\(y\gt -x\),</span> so \(y\) must exceed the larger of the two, which is <span class="nb">\(|x|\):</span></p>
+$$f_X(x)=\int_{|x|}^\infty2e^{-2y}dy=\left[-e^{-2y}\right]_{|x|}^\infty=0-\left(-e^{-2|x|}\right)=e^{-2|x|}$$
+<p><strong>Step 2. “For every real \(x\)”.</strong> This holds for positive and negative <span class="nb">\(x\),</span> because the wedge opens on both sides. Without absolute values:</p>
+$$f_X(x)=\begin{cases}e^{-2x}&amp;x\ge0\\e^{2x}&amp;x\lt 0\end{cases}$$
+<div class="ans"><span class="tag">Answer</span><p>\(f_X(x)=e^{-2|x|}\) for \(-\infty\lt x\lt \infty\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>\(\int_{-\infty}^\infty e^{-2|x|}dx=2\int_0^\infty e^{-2x}dx=2\cdot\frac12=1\).</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>Writing the lower limit as \(x\) instead of \(|x|\) gives <span class="nb">\(e^{-2x}\),</span> which blows up for negative <span class="nb">\(x\).</span> The picture prevents this mistake: for \(x=-3\) you enter the wedge at height <span class="nb">\(+3\).</span></p></div>
+<h3><span class="pl">(c)</span><span>Find \(f_{X\mid Y}(x\mid y)\), and \(\text{Var}(X)\) by conditioning on \(Y\).</span></h3>
+<p><strong>Step 1. Conditional density.</strong> Joint over the marginal of the variable we condition on:</p>
+$$f_{X\mid Y}(x\mid y)=\frac{2e^{-2y}}{4ye^{-2y}}=\frac1{2y},\qquad-y\lt x\lt y$$
+<p>There is no \(x\) in the formula, so given <span class="nb">\(Y=y\),</span> \(X\) is <strong>uniform on \((-y,y)\)</strong>.</p>
+<p><strong>Step 2. Conditional mean and variance.</strong> For a uniform on \((a,b)\) the mean is \(\frac{a+b}2\) and the variance is <span class="nb">\(\frac{(b-a)^2}{12}\).</span> Here \(a=-y\) and <span class="nb">\(b=y\):</span></p>
+$$E[X\mid Y]=0,\qquad\text{Var}(X\mid Y)=\frac{(2Y)^2}{12}=\frac{Y^2}3$$
+<p><strong>Step 3. Law of total variance.</strong></p>
+$$\text{Var}(X)=E\big[\text{Var}(X\mid Y)\big]+\text{Var}\big(E[X\mid Y]\big)=\frac{E[Y^2]}3+\text{Var}(0)=\frac{E[Y^2]}3$$
+<p>The second term is 0 because \(E[X\mid Y]\) is always 0, and a constant has no variance.</p>
+<p><strong>Step 4. <span class="nb">\(E[Y^2]\).</span></strong> Multiply \(f_Y\) by \(y^2\) and use the formula with <span class="nb">\(n=3\),</span> <span class="nb">\(a=2\):</span></p>
+$$E[Y^2]=\int_0^\infty y^2\cdot4ye^{-2y}dy=4\int_0^\infty y^3e^{-2y}dy=4\cdot\frac{3!}{2^4}=\frac{24}{16}=\frac32$$
+<div class="ans"><span class="tag">Answer</span><p>\(X\mid Y=y\sim\text{Unif}(-y,y)\), \(\;\text{Var}(X)=\frac13\cdot\frac32=\dfrac12\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>Directly from part (b): \(E[X^2]=2\int_0^\infty x^2e^{-2x}dx=2\cdot\frac{2!}{2^3}=\frac12\) and <span class="nb">\(E[X]=0\),</span> so <span class="nb">\(\text{Var}(X)=\frac12\).</span></p></div>
+<h3><span class="pl">(d)</span><span>Show that \(X\) and \(Y\) are uncorrelated. Are they independent?</span></h3>
+<p><strong>Step 1. <span class="nb">\(E[X]\).</span></strong> By the tower rule, \(E[X]=E\big[E[X\mid Y]\big]=E[0]=0\).</p>
+<p><strong>Step 2. <span class="nb">\(E[XY]\).</span></strong> Condition on \(Y\) and pull it out, since it is known inside:</p>
+$$E[XY]=E\big[Y\,E[X\mid Y]\big]=E[Y\cdot0]=0$$
+<p><strong>Step 3. Covariance.</strong> \(\text{Cov}(X,Y)=E[XY]-E[X]E[Y]=0-0\cdot E[Y]=0\), so they are uncorrelated.</p>
+<p><strong>Step 4. Independence.</strong> Look at the support: <span class="nb">\(|x|\lt y\).</span> The allowed values of \(x\) depend on <span class="nb">\(y\),</span> so it is not a product set. A concrete contradiction: at <span class="nb">\(x=2\),</span> \(y=1\) the joint density is 0, but \(f_X(2)=e^{-4}\gt 0\) and <span class="nb">\(f_Y(1)=4e^{-2}\gt 0\),</span> so the product is not 0.</p>
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(\text{Cov}(X,Y)=0\),</span> so they are uncorrelated, but they are <strong>not</strong> independent</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>Covariance only detects a <strong>linear</strong> trend. Here, as \(Y\) grows, \(X\) spreads out equally to both sides. There is no upward or downward trend (covariance 0), but \(Y\) clearly tells you how large \(|X|\) can be. Independent implies uncorrelated, never the reverse.</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p3">
+<span class="pts">Problem 3 · 8 points</span>
+<h2>Building random variables from a uniform</h2>
+<div class="stem"><span class="tag">The problem</span><p>A computer can only generate \(U\), uniform on \((0,1)\). You want to use it to produce other random variables.</p>
+  <ol>
+    <li>Find the density of \(Y=4\sqrt U\).</li>
+    <li>Show that \(Y'=4\sqrt{1-U}\) has the same distribution as \(Y\).</li>
+    <li>Find a function \(g\) so that \(g(U)\) is exponential with mean 3, and verify it.</li>
+    <li>Find \(\text{Cov}(U,Y')\) and explain its sign.</li>
+  </ol></div>
+<p><strong>What is going on.</strong> Every part is about functions of <span class="nb">\(U\sim\text{Unif}(0,1)\).</span> The single fact you need is the CDF of <span class="nb">\(U\):</span></p>
+$$P(U\le u)=u\qquad\text{for }0\lt u\lt 1$$
+<p>and therefore <span class="nb">\(P(U\ge u)=1-u\).</span></p>
+<p><strong>The method (CDF method).</strong> Write <span class="nb">\(P(Y\le y)\),</span> replace \(Y\) by its formula, solve the inequality for <span class="nb">\(U\),</span> use the fact above, differentiate. The point to watch is <strong>when an inequality flips</strong>:</p>
+<ul><li>Multiplying or dividing by a negative number flips it.</li><li>Applying a <strong>decreasing</strong> function to both sides flips it (for example \(1/x\) for positive numbers).</li><li>Applying an <strong>increasing</strong> function keeps it (squaring positive numbers, <span class="nb">\(\sqrt{\ }\),</span> <span class="nb">\(\ln\),</span> <span class="nb">\(e^x\)).</span></li></ul>
+<h3><span class="pl">(a)</span><span>Find the density of \(Y=4\sqrt U\).</span></h3>
+<p><strong>Step 1. The range of <span class="nb">\(Y\).</span></strong> As \(U\) goes from 0 to 1, \(4\sqrt U\) goes from 0 to 4. So <span class="nb">\(0\lt y\lt 4\).</span></p>
+<p><strong>Step 2. Solve for <span class="nb">\(U\).</span></strong> For such <span class="nb">\(y\):</span></p>
+$$\begin{aligned}P(Y\le y)&amp;=P(4\sqrt U\le y)\\&amp;=P\left(\sqrt U\le\frac y4\right)&amp;&amp;\text{(divide by }4\gt 0\text{: no flip)}\\&amp;=P\left(U\le\frac{y^2}{16}\right)&amp;&amp;\text{(square, both sides positive: no flip)}\\&amp;=\frac{y^2}{16}&amp;&amp;\text{(CDF of }U)\end{aligned}$$
+<p><strong>Step 3. Differentiate.</strong> \(\frac d{dy}\frac{y^2}{16}=\frac{2y}{16}=\frac y8\).</p>
+<div class="ans"><span class="tag">Answer</span><p>\(f_Y(y)=\dfrac y8\) for <span class="nb">\(0\lt y\lt 4\),</span> and 0 otherwise</p></div>
+<div class="note chk"><span class="tag">Check</span><p>\(\int_0^4\frac y8dy=\left[\frac{y^2}{16}\right]_0^4=1\).</p></div>
+<h3><span class="pl">(b)</span><span>Show that \(Y'=4\sqrt{1-U}\) has the same distribution as \(Y\).</span></h3>
+<p>Two random variables have the same distribution when they have the same CDF, so compute the CDF of <span class="nb">\(Y'\).</span> The first steps are as before:</p>
+$$\begin{aligned}P(Y'\le y)&amp;=P\left(4\sqrt{1-U}\le y\right)\\&amp;=P\left(1-U\le\frac{y^2}{16}\right)\\&amp;=P\left(-U\le\frac{y^2}{16}-1\right)&amp;&amp;\text{(subtract 1: no flip)}\\&amp;=P\left(U\ge1-\frac{y^2}{16}\right)&amp;&amp;\text{(multiply by }-1\text{: FLIP)}\\&amp;=1-\left(1-\frac{y^2}{16}\right)=\frac{y^2}{16}&amp;&amp;\text{(}P(U\ge u)=1-u)\end{aligned}$$
+<div class="ans"><span class="tag">Answer</span><p>\(P(Y'\le y)=\dfrac{y^2}{16}\) for <span class="nb">\(0\lt y\lt 4\),</span> the same CDF as <span class="nb">\(Y\),</span> so \(Y'\) and \(Y\) have the same distribution</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>The short reason: if \(U\) is uniform on <span class="nb">\((0,1)\),</span> so is <span class="nb">\(1-U\),</span> and applying the same function to two identically distributed variables gives identically distributed results.</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>“Same distribution” does not mean “equal”. When <span class="nb">\(U=0.01\),</span> \(Y=0.4\) but <span class="nb">\(Y'\approx3.98\).</span></p></div>
+<h3><span class="pl">(c)</span><span>Find a function \(g\) so that \(g(U)\) is exponential with mean 3, and verify it.</span></h3>
+<p><strong>Step 1. Work backwards from the target.</strong> An exponential with mean 3 has CDF \(F(t)=1-e^{-t/3}\) for <span class="nb">\(t\gt 0\).</span> Set the CDF equal to \(u\) and solve for <span class="nb">\(t\):</span></p>
+$$\begin{aligned}u&amp;=1-e^{-t/3}\\e^{-t/3}&amp;=1-u\\-\frac t3&amp;=\ln(1-u)\\t&amp;=-3\ln(1-u)\end{aligned}$$
+<p>So try <span class="nb">\(g(u)=-3\ln(1-u)\).</span> (This inverts the CDF, and it works for any target distribution.) For <span class="nb">\(0\lt u\lt 1\),</span> \(\ln(1-u)\) is negative, so \(g(u)\) is positive, as it should be.</p>
+<p><strong>Step 2. Verify.</strong> For <span class="nb">\(t\gt 0\):</span></p>
+$$\begin{aligned}P(-3\ln(1-U)\le t)&amp;=P\left(\ln(1-U)\ge-\frac t3\right)&amp;&amp;\text{(divide by }-3\text{: FLIP)}\\&amp;=P\left(1-U\ge e^{-t/3}\right)&amp;&amp;\text{(}e^x\text{ increasing: no flip)}\\&amp;=P\left(U\le1-e^{-t/3}\right)&amp;&amp;\text{(solve for }U\text{: FLIP)}\\&amp;=1-e^{-t/3}&amp;&amp;\text{(CDF of }U)\end{aligned}$$
+<p>That is exactly the CDF of an exponential with mean 3.</p>
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(g(u)=-3\ln(1-u)\).</span> Since \(1-U\) is also uniform, \(g(u)=-3\ln u\) works too</p></div>
+<h3><span class="pl">(d)</span><span>Find \(\text{Cov}(U,Y')\) and explain its sign.</span></h3>
+<p><strong>Step 1. Plan.</strong> \(\text{Cov}(U,Y')=E[UY']-E[U]E[Y']\), with <span class="nb">\(E[U]=\frac12\).</span></p>
+<p><strong>Step 2. <span class="nb">\(E[Y']\).</span></strong> By part (b), \(Y'\) has the same density as <span class="nb">\(Y\):</span></p>
+$$E[Y']=\int_0^4y\cdot\frac y8dy=\left[\frac{y^3}{24}\right]_0^4=\frac{64}{24}=\frac83$$
+<p><strong>Step 3. <span class="nb">\(E[UY']\).</span></strong> \(Y'\) is a function of <span class="nb">\(U\),</span> so this is the expectation of a function of one variable. There is no joint density to find:</p>
+$$E[UY']=E\left[U\cdot4\sqrt{1-U}\right]=\int_0^14u\sqrt{1-u}\,du$$
+<p>Substitute <span class="nb">\(w=1-u\),</span> so \(u=1-w\) and <span class="nb">\(du=-dw\).</span> The limits \(u=0,1\) become <span class="nb">\(w=1,0\),</span> and the minus sign swaps them back:</p>
+$$\begin{aligned}\int_0^14(1-w)\sqrt w\,dw&amp;=4\int_0^1\left(w^{1/2}-w^{3/2}\right)dw\\&amp;=4\left[\frac23w^{3/2}-\frac25w^{5/2}\right]_0^1\\&amp;=4\left(\frac23-\frac25\right)=4\cdot\frac4{15}=\frac{16}{15}\end{aligned}$$
+<p><strong>Step 4. Covariance.</strong></p>
+$$\text{Cov}(U,Y')=\frac{16}{15}-\frac12\cdot\frac83=\frac{16}{15}-\frac{20}{15}$$
+<div class="ans"><span class="tag">Answer</span><p>\(\text{Cov}(U,Y')=-\dfrac4{15}\approx-0.2667\). It is negative because \(Y'=4\sqrt{1-U}\) decreases as \(U\) increases</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p4">
+<span class="pts">Problem 4 · 9 points</span>
+<h2>Counting trios of acquaintances</h2>
+<div class="stem"><span class="tag">The problem</span><p>Five people are at a party. Each of the 10 pairs knows each other with probability \(\frac12\), independently. A <em>trio</em> is a set of three people who all know each other.</p>
+  <ol>
+    <li>Find the expected number of trios.</li>
+    <li>Two different sets of three people share either one person or two. In each case find the covariance of their trio indicators.</li>
+    <li>Find the variance of the number of trios.</li>
+    <li>Let \(D_1\) and \(D_2\) be the numbers of people that persons 1 and 2 know. Find \(\rho(D_1,D_2)\).</li>
+  </ol></div>
+<p><strong>What is going on.</strong> We are counting sets of three people with a property. As with any count, write it as a sum of indicators, one for each possible set of three:</p>
+$$T=\sum_{\text{sets }A}I_A,\qquad I_A=\begin{cases}1&amp;\text{all three people in }A\text{ know each other}\\0&amp;\text{otherwise}\end{cases}$$
+<p><strong>A picture that helps.</strong> Draw five dots for the people and a line between two dots when they know each other. Each of the \(\binom52=10\) possible lines is there with probability <span class="nb">\(\frac12\),</span> independently. A trio is a triangle. The independent objects are the <strong>lines</strong> (pairs of people), not the people, so every question becomes “how many different lines are involved?”</p>
+<h3><span class="pl">(a)</span><span>Find the expected number of trios.</span></h3>
+<p><strong>Step 1. How many sets of three?</strong> <span class="nb">\(\binom53=10\).</span></p>
+<p><strong>Step 2. Probability for one set.</strong> Three people form 3 pairs, and all three pairs must know each other: \(\left(\frac12\right)^3=\frac18\).</p>
+<p><strong>Step 3. Linearity.</strong> It holds even though the indicators are not all independent:</p>
+$$E[T]=10\cdot\frac18$$
+<div class="ans"><span class="tag">Answer</span><p>\(E[T]=\dfrac{10}8=\dfrac54\)</p></div>
+<h3><span class="pl">(b)</span><span>Two different sets of three people share either one person or two. In each case find the covariance of their trio indicators.</span></h3>
+<p>Each indicator has mean <span class="nb">\(\frac18\),</span> and \(E[I_AI_B]=P(\text{both sets are trios})\). So count the <strong>distinct</strong> pairs that must know each other.</p>
+<p><strong>Case 1: the sets share one person.</strong> Say \(A=\{1,2,3\}\) and <span class="nb">\(B=\{1,4,5\}\).</span></p>
+<ul><li>\(A\) needs the pairs 12, 13, 23.</li><li>\(B\) needs the pairs 14, 15, 45.</li></ul>
+<p>There is no pair in common, even though person 1 is in both. The indicators depend on completely separate independent events, so they are independent: covariance 0.</p>
+<p><strong>Case 2: the sets share two people.</strong> Say \(A=\{1,2,3\}\) and <span class="nb">\(B=\{1,2,4\}\).</span></p>
+<ul><li>\(A\) needs 12, 13, 23.</li><li>\(B\) needs 12, 14, 24.</li></ul>
+<p>Pair 12 is in both lists. Together they need \(3+3-1=5\) distinct pairs, so</p>
+$$E[I_AI_B]=\left(\frac12\right)^5=\frac1{32}$$
+$$\text{Cov}(I_A,I_B)=\frac1{32}-\frac18\cdot\frac18=\frac2{64}-\frac1{64}=\frac1{64}$$
+<div class="ans"><span class="tag">Answer</span><p>Sharing one person: covariance <span class="nb">\(0\).</span> Sharing two people: covariance \(\dfrac1{64}\)</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>“They share a person, so they must be dependent” is the trap. What matters is whether they share a <strong>pair</strong>.</p></div>
+<h3><span class="pl">(c)</span><span>Find the variance of the number of trios.</span></h3>
+<p><strong>The formula:</strong> \(\text{Var}(T)=\sum_A\text{Var}(I_A)+2\sum_{\{A,B\}}\text{Cov}(I_A,I_B)\), where the second sum counts each unordered pair of sets once.</p>
+<p><strong>Step 1. Variances.</strong> \(\text{Var}(I_A)=\frac18\cdot\frac78=\frac7{64}\), and there are 10 of them: <span class="nb">\(\frac{70}{64}\).</span></p>
+<p><strong>Step 2. How many pairs of sets share exactly two people?</strong> Build one: choose the two shared people, \(\binom52=10\) ways. Then, from the other three people, choose the two who complete the sets (one each): \(\binom32=3\) ways. Total <span class="nb">\(10\cdot3=30\).</span></p>
+<p><strong>Step 3. Covariances.</strong> Each of those 30 contributes <span class="nb">\(\frac1{64}\),</span> and the rest contribute 0: \(2\cdot30\cdot\frac1{64}=\frac{60}{64}\).</p>
+<p><strong>Step 4. Add.</strong></p>
+$$\text{Var}(T)=\frac{70}{64}+\frac{60}{64}=\frac{130}{64}$$
+<div class="ans"><span class="tag">Answer</span><p>\(\text{Var}(T)=\dfrac{65}{32}\approx2.0313\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>The number of pairs of sets is <span class="nb">\(\binom{10}2=45\).</span> Those sharing exactly one person: choose that person (5 ways), then split the other four into two pairs (3 ways), which gives 15. And <span class="nb">\(30+15=45\).</span> Nothing is missing, since two sets of three chosen from five people must overlap.</p></div>
+<h3><span class="pl">(d)</span><span>Let \(D_1\) and \(D_2\) be the numbers of people that persons 1 and 2 know. Find \(\rho(D_1,D_2)\).</span></h3>
+<p><strong>Step 1. Write \(D_1\) and \(D_2\) with pair indicators.</strong> Let \(J_{ab}=1\) if \(a\) and \(b\) know each other:</p>
+$$D_1=J_{12}+J_{13}+J_{14}+J_{15},\qquad D_2=J_{12}+J_{23}+J_{24}+J_{25}$$
+<p><strong>Step 2. Covariance.</strong> Expand. All the \(J\)'s are independent of each other, so only the one that appears in both sums, <span class="nb">\(J_{12}\),</span> survives:</p>
+$$\text{Cov}(D_1,D_2)=\text{Var}(J_{12})=\frac12\cdot\frac12=\frac14$$
+<p><strong>Step 3. Variances.</strong> Each \(D_i\) is a sum of 4 independent indicators: \(\text{Var}(D_i)=4\cdot\frac14=1\).</p>
+<p><strong>Step 4. Correlation.</strong></p>
+$$\rho=\frac{1/4}{\sqrt1\cdot\sqrt1}$$
+<div class="ans"><span class="tag">Answer</span><p>\(\rho(D_1,D_2)=\dfrac14\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>One of the four relationships is shared, so the correlation is <span class="nb">\(\frac14\).</span> This is the same “fraction shared” pattern as the overlapping sales totals in Session 2.</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p5">
+<span class="pts">Problem 5 · 8 points</span>
+<h2>Uniform plus a coin flip</h2>
+<div class="stem"><span class="tag">The problem</span><p>Let \(U\) be uniform on \((0,1)\), and let \(B\) be independent of \(U\) with \(P(B=0)=P(B=1)=\frac12\). Define \(X=U+B\).</p>
+  <ol>
+    <li>Derive the MGF of \(U\) for \(t\ne0\).</li>
+    <li>Find the MGF of \(X\), and identify the distribution of \(X\).</li>
+    <li>Find \(\text{Var}(X)\) in two ways.</li>
+    <li>Find \(\rho(B,X)\).</li>
+  </ol></div>
+<p><strong>What is going on.</strong> \(X=U+B\) takes a uniform point in \((0,1)\) and, depending on a coin flip, either leaves it there or moves it up into <span class="nb">\((1,2)\).</span> You can probably guess that the result is uniform on <span class="nb">\((0,2)\).</span> The problem asks you to <strong>prove</strong> it with MGFs.</p>
+<p><strong>The MGF facts used here:</strong></p>
+<ul><li><span class="nb">\(M_X(t)=E[e^{tX}]\).</span></li><li>If \(U\) and \(B\) are independent, <span class="nb">\(M_{U+B}(t)=M_U(t)\,M_B(t)\).</span></li><li>Uniqueness: if two random variables have the same MGF (finite near 0), they have the same distribution.</li></ul>
+<h3><span class="pl">(a)</span><span>Derive the MGF of \(U\) for \(t\ne0\).</span></h3>
+<p>The density of \(U\) is 1 on <span class="nb">\((0,1)\):</span></p>
+$$M_U(t)=E[e^{tU}]=\int_0^1e^{tu}\cdot1\,du=\left[\frac{e^{tu}}t\right]_{u=0}^{u=1}=\frac{e^t-e^0}t$$
+<div class="ans"><span class="tag">Answer</span><p>\(M_U(t)=\dfrac{e^t-1}t\) for \(t\ne0\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>We integrate over <span class="nb">\(u\),</span> so \(t\) is a constant, and dividing by it is why we need <span class="nb">\(t\ne0\).</span> At \(t=0\) every MGF equals <span class="nb">\(E[1]=1\).</span></p></div>
+<h3><span class="pl">(b)</span><span>Find the MGF of \(X\), and identify the distribution of \(X\).</span></h3>
+<p><strong>Step 1. MGF of <span class="nb">\(B\).</span></strong> \(B\) is discrete, so sum over its values:</p>
+$$M_B(t)=\tfrac12e^{t\cdot0}+\tfrac12e^{t\cdot1}=\frac{1+e^t}2$$
+<p><strong>Step 2. Multiply,</strong> using independence:</p>
+$$M_X(t)=M_U(t)M_B(t)=\frac{e^t-1}t\cdot\frac{1+e^t}2=\frac{(e^t-1)(e^t+1)}{2t}$$
+<p><strong>Step 3. Simplify.</strong> The top is a difference of squares, \((a-1)(a+1)=a^2-1\) with <span class="nb">\(a=e^t\),</span> and <span class="nb">\((e^t)^2=e^{2t}\):</span></p>
+$$M_X(t)=\frac{e^{2t}-1}{2t}$$
+<p><strong>Step 4. Recognise it.</strong> Compute the MGF of a uniform on <span class="nb">\((0,2)\),</span> whose density is <span class="nb">\(\frac12\):</span></p>
+$$\int_0^2e^{tx}\cdot\frac12\,dx=\frac12\left[\frac{e^{tx}}t\right]_0^2=\frac{e^{2t}-1}{2t}$$
+<p>It is the same function. By the uniqueness of MGFs, \(X\) is uniform on <span class="nb">\((0,2)\).</span></p>
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(M_X(t)=\dfrac{e^{2t}-1}{2t}\),</span> so \(X\sim\text{Unif}(0,2)\)</p></div>
+<h3><span class="pl">(c)</span><span>Find \(\text{Var}(X)\) in two ways.</span></h3>
+<p><strong>Way 1: as a sum.</strong> \(U\) and \(B\) are independent, so variances add. <span class="nb">\(\text{Var}(U)=\frac1{12}\),</span> and \(B\) is Bernoulli\(\left(\frac12\right)\) with variance <span class="nb">\(\frac12\cdot\frac12=\frac14\):</span></p>
+$$\text{Var}(X)=\frac1{12}+\frac14=\frac1{12}+\frac3{12}=\frac4{12}=\frac13$$
+<p><strong>Way 2: from the distribution.</strong> A uniform on \((a,b)\) has variance <span class="nb">\(\frac{(b-a)^2}{12}\):</span></p>
+$$\text{Var}(X)=\frac{(2-0)^2}{12}=\frac4{12}=\frac13$$
+<div class="ans"><span class="tag">Answer</span><p>\(\text{Var}(X)=\dfrac13\) both ways</p></div>
+<h3><span class="pl">(d)</span><span>Find \(\rho(B,X)\).</span></h3>
+<p><strong>Step 1. Covariance.</strong> Split \(X\) into its two parts:</p>
+$$\text{Cov}(B,X)=\text{Cov}(B,U+B)=\underbrace{\text{Cov}(B,U)}_{0\text{ (independent)}}+\underbrace{\text{Cov}(B,B)}_{\text{Var}(B)}=\frac14$$
+<p><strong>Step 2. Standard deviations.</strong> \(\text{SD}(B)=\sqrt{1/4}=\frac12\) and \(\text{SD}(X)=\sqrt{1/3}=\frac1{\sqrt3}\).</p>
+<p><strong>Step 3. Divide.</strong></p>
+$$\rho(B,X)=\frac{1/4}{\frac12\cdot\frac1{\sqrt3}}=\frac14\cdot2\sqrt3=\frac{\sqrt3}2$$
+<div class="ans"><span class="tag">Answer</span><p>\(\rho(B,X)=\dfrac{\sqrt3}2\approx0.8660\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>The correlation is high because \(B\) decides which half of \((0,2)\) you are in, and \(U\) only decides where you are within that half. The share of variance from \(B\) is \(\frac{1/4}{1/3}=\frac34=\rho^2\).</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p6">
+<span class="pts">Problem 6 · 8 points</span>
+<h2>Working directly with the tail probability</h2>
+<div class="stem"><span class="tag">The problem</span><p>A laptop battery lasts \(X\) hours, where \(P(X>t)=\left(1-\dfrac t{10}\right)^2\) for \(0\le t\le10\).</p>
+  <ol>
+    <li>Find the density of \(X\), and find \(E[X]\) without using it.</li>
+    <li>Find \(\text{Var}(X)\).</li>
+    <li>The battery has already lasted 4 hours. Find the probability that it lasts at least 3 more, and the expected remaining time.</li>
+    <li>Let \(N\) be the number of <em>complete</em> hours the battery lasts. Find \(E[N]\).</li>
+  </ol></div>
+<p><strong>What is going on.</strong> You are given the <strong>tail</strong> (survival) function \(P(X\gt t)\) rather than the density or the CDF. Many questions are faster with the tail, so do not rush to convert it. Two facts to have ready:</p>
+<ul><li><span class="nb">\(F(t)=1-P(X\gt t)\),</span> so the density is \(f(t)=F'(t)=-\frac d{dt}P(X\gt t)\).</li><li>For a nonnegative random variable, \(\displaystyle E[X]=\int_0^\infty P(X\gt t)\,dt\).</li></ul>
+<p>Also note that <span class="nb">\(P(X\gt 10)=0\):</span> the battery never lasts more than 10 hours.</p>
+<h3><span class="pl">(a)</span><span>Find the density of \(X\), and find \(E[X]\) without using it.</span></h3>
+<p><strong>Step 1. Density.</strong> Differentiate the tail and change the sign. By the chain rule, the inside \(1-\frac x{10}\) has derivative <span class="nb">\(-\frac1{10}\):</span></p>
+$$f(x)=-\frac d{dx}\left(1-\frac x{10}\right)^2=-2\left(1-\frac x{10}\right)\left(-\frac1{10}\right)=\frac15\left(1-\frac x{10}\right)$$
+<p><strong>Step 2. Mean without the density.</strong> “Without using it” is the signal to integrate the tail. Past \(t=10\) the tail is 0, so stop there:</p>
+$$E[X]=\int_0^{10}\left(1-\frac t{10}\right)^2dt$$
+<p>Substitute <span class="nb">\(w=1-\frac t{10}\),</span> so <span class="nb">\(dt=-10\,dw\).</span> The limits \(t=0,10\) become <span class="nb">\(w=1,0\),</span> and the minus sign swaps them:</p>
+$$E[X]=10\int_0^1w^2dw=\frac{10}3$$
+<div class="ans"><span class="tag">Answer</span><p>\(f(x)=\dfrac15\left(1-\dfrac x{10}\right)\) for <span class="nb">\(0\lt x\lt 10\),</span> \(\;E[X]=\dfrac{10}3\approx3.33\) hours</p></div>
+<h3><span class="pl">(b)</span><span>Find \(\text{Var}(X)\).</span></h3>
+<p><strong>Step 1. \(E[X^2]\) with the density.</strong></p>
+$$\begin{aligned}E[X^2]&amp;=\int_0^{10}x^2\cdot\frac15\left(1-\frac x{10}\right)dx=\frac15\int_0^{10}\left(x^2-\frac{x^3}{10}\right)dx\\&amp;=\frac15\left[\frac{x^3}3-\frac{x^4}{40}\right]_0^{10}=\frac15\left(\frac{1000}3-250\right)\\&amp;=\frac15\cdot\frac{250}3=\frac{50}3\end{aligned}$$
+<p><strong>Step 2. Variance.</strong></p>
+$$\text{Var}(X)=\frac{50}3-\left(\frac{10}3\right)^2=\frac{150}9-\frac{100}9$$
+<div class="ans"><span class="tag">Answer</span><p>\(\text{Var}(X)=\dfrac{50}9\approx5.556\)</p></div>
+<h3><span class="pl">(c)</span><span>The battery has already lasted 4 hours. Find the probability that it lasts at least 3 more, and the expected remaining time.</span></h3>
+<p><strong>Step 1. Set up the conditional tail.</strong> Let \(s\) be the additional time. “Lasts at least \(s\) more, given 4 already” is</p>
+$$P(X\gt 4+s\mid X\gt 4)=\frac{P(X\gt 4+s\text{ and }X\gt 4)}{P(X\gt 4)}=\frac{P(X\gt 4+s)}{P(X\gt 4)}$$
+<p>The “and” collapses because \(X\gt 4+s\) already forces <span class="nb">\(X\gt 4\).</span></p>
+<p><strong>Step 2. Plug in the tail.</strong></p>
+$$\frac{\left(1-\frac{4+s}{10}\right)^2}{\left(1-\frac4{10}\right)^2}=\frac{\left(\frac{6-s}{10}\right)^2}{\left(\frac6{10}\right)^2}=\left(\frac{6-s}6\right)^2=\left(1-\frac s6\right)^2,\qquad0\le s\le6$$
+<p><strong>Step 3. At <span class="nb">\(s=3\):</span></strong> \(\left(1-\frac12\right)^2=\frac14\).</p>
+<p><strong>Step 4. Expected remaining time.</strong> The remaining time \(R=X-4\) (given <span class="nb">\(X\gt 4\))</span> is nonnegative, and we have just found its tail. Integrate it. At most 6 hours remain:</p>
+$$E[R]=\int_0^6\left(1-\frac s6\right)^2ds=6\int_0^1w^2dw=\frac63$$
+<p>(the same substitution as in part (a), with 6 in place of 10).</p>
+<div class="ans"><span class="tag">Answer</span><p>\(P(X\gt 7\mid X\gt 4)=\dfrac14\), and the expected remaining time is \(2\) hours</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>This battery is <strong>not</strong> memoryless. New, it expects 3.33 more hours; after 4 hours it expects only 2. With an exponential lifetime the two numbers would be equal.</p></div>
+<h3><span class="pl">(d)</span><span>Let \(N\) be the number of <em>complete</em> hours the battery lasts. Find \(E[N]\).</span></h3>
+<p><strong>Step 1. Understand <span class="nb">\(N\).</span></strong> If \(X=3.7\) then <span class="nb">\(N=3\):</span> round down. \(N\) can be <span class="nb">\(0,1,\dots,9\).</span></p>
+<p><strong>Step 2. Use the tail sum for counts.</strong> For a random variable with values <span class="nb">\(0,1,2,\dots\),</span></p>
+$$E[N]=\sum_{i\ge1}P(N\ge i)$$
+<p>This is the discrete version of the integral in part (a).</p>
+<p><strong>Step 3. Convert \(N\) to <span class="nb">\(X\).</span></strong> At least \(i\) complete hours means the battery reached time <span class="nb">\(i\):</span> <span class="nb">\(N\ge i\iff X\ge i\).</span> So \(P(N\ge i)=\left(1-\frac i{10}\right)^2\).</p>
+<p><strong>Step 4. Sum.</strong> For \(i=1,\dots,9\) the values are <span class="nb">\(0.9^2,0.8^2,\dots,0.1^2\):</span></p>
+$$E[N]=\frac{81+64+49+36+25+16+9+4+1}{100}=\frac{285}{100}$$
+<div class="ans"><span class="tag">Answer</span><p>\(E[N]=2.85\) complete hours</p></div>
+<div class="note chk"><span class="tag">Check</span><p>Rounding down loses something between 0 and 1 hour, so \(E[N]\) must lie between \(3.33-1\) and <span class="nb">\(3.33\).</span> It does.</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>\(E[N]\) is <strong>not</strong> \(E[X]\) rounded down. The expectation is taken after rounding each outcome.</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p7">
+<span class="pts">Problem 7 · 9 points</span>
+<h2>A linear change of variables on the unit square</h2>
+<div class="stem"><span class="tag">The problem</span><p>The random variables \(X\) and \(Y\) are independent, each uniform on \((0,1)\). Define \(U=2X+Y\) and \(V=X+Y\).</p>
+  <ol>
+    <li>Find the joint density of \(U\) and \(V\), and describe the region with inequalities.</li>
+    <li>Find the density of \(U\).</li>
+    <li>Compute \(P(2X+Y>2.5)\).</li>
+    <li>Find \(\rho(U,V)\).</li>
+  </ol></div>
+<p><strong>What is going on.</strong> \((X,Y)\) is a uniform random point in the unit square, with joint density 1 there. We define two new variables and need their joint density. The recipe for the <strong>Jacobian method</strong>:</p>
+<ul><li>Solve for the old variables in terms of the new ones.</li><li>Compute <span class="nb">\(J\),</span> the determinant of the partial derivatives of \((u,v)\) with respect to <span class="nb">\((x,y)\).</span></li><li>\(f_{U,V}(u,v)=f_{X,Y}(x,y)\,|J|^{-1}\) with \(x,y\) replaced.</li><li>Translate the support into conditions on \(u\) and <span class="nb">\(v\).</span></li></ul>
+<p>With a uniform starting point, the last step is where the work is.</p>
+<h3><span class="pl">(a)</span><span>Find the joint density of \(U\) and \(V\), and describe the region with inequalities.</span></h3>
+<p><strong>Step 1. Solve for \(x\) and <span class="nb">\(y\).</span></strong> We have \(u=2x+y\) and <span class="nb">\(v=x+y\).</span> Subtract: <span class="nb">\(u-v=x\).</span> Then <span class="nb">\(y=v-x=v-(u-v)=2v-u\).</span></p>
+$$x=u-v,\qquad y=2v-u$$
+<p><strong>Step 2. Jacobian.</strong></p>
+$$J=\begin{vmatrix}\partial u/\partial x&amp;\partial u/\partial y\\\partial v/\partial x&amp;\partial v/\partial y\end{vmatrix}=\begin{vmatrix}2&amp;1\\1&amp;1\end{vmatrix}=2\cdot1-1\cdot1=1$$
+<p><strong>Step 3. Density.</strong> \(f_{X,Y}=1\) on the square and <span class="nb">\(|J|^{-1}=1\),</span> so <span class="nb">\(f_{U,V}=1\cdot1=1\).</span></p>
+<p><strong>Step 4. Support.</strong> Put the expressions for \(x\) and \(y\) into \(0\lt x\lt 1\) and <span class="nb">\(0\lt y\lt 1\):</span></p>
+<div class="ans"><span class="tag">Answer</span><p>\(f_{U,V}(u,v)=1\) on the region \(0\lt u-v\lt 1,\;0\lt 2v-u\lt 1\), and 0 elsewhere</p></div>
+<figure><svg viewBox="0 0 480 290" style="max-width:480px" role="img" aria-label="Parallelogram with corners (0,0), (2,1), (3,2), (1,1)"><polygon class="rg" points="34.0,260.0 296.5,145.6 427.8,31.2 165.2,145.6"/><line class="ax" x1="34.0" y1="260.0" x2="454.0" y2="260.0"/><line class="ax" x1="34.0" y1="260.0" x2="34.0" y2="14.0"/><text class="it" x="458.0" y="264.0">u</text><text class="it" x="30.0" y="11.0" text-anchor="middle">v</text><line class="ax" x1="165.2" y1="257.0" x2="165.2" y2="263.0"/><text x="165.2" y="277.0" text-anchor="middle">1</text><line class="ax" x1="296.5" y1="257.0" x2="296.5" y2="263.0"/><text x="296.5" y="277.0" text-anchor="middle">2</text><line class="ax" x1="427.8" y1="257.0" x2="427.8" y2="263.0"/><text x="427.8" y="277.0" text-anchor="middle">3</text><line class="ax" x1="31.0" y1="145.6" x2="37.0" y2="145.6"/><text x="27.0" y="149.6" text-anchor="end">1</text><line class="ax" x1="31.0" y1="31.2" x2="37.0" y2="31.2"/><text x="27.0" y="35.2" text-anchor="end">2</text><polyline class="cu" points="34.0,260.0 296.5,145.6 427.8,31.2 165.2,145.6 34.0,260.0"/><line class="sl" x1="112.7" y1="225.7" x2="112.7" y2="191.3"/><circle class="dot" cx="112.7" cy="225.7" r="3.5"/><circle class="dot" cx="112.7" cy="191.3" r="3.5"/><line class="sl" x1="230.9" y1="174.2" x2="230.9" y2="117.0"/><circle class="dot" cx="230.9" cy="174.2" r="3.5"/><circle class="dot" cx="230.9" cy="117.0" r="3.5"/><line class="sl" x1="362.1" y1="88.4" x2="362.1" y2="59.8"/><circle class="dot" cx="362.1" cy="88.4" r="3.5"/><circle class="dot" cx="362.1" cy="59.8" r="3.5"/><text class="sm" x="73.4" y="177.6">v = u</text><text class="sm" x="198.1" y="88.4">v = (u+1)/2</text><text class="sm" x="171.8" y="211.9">v = u/2</text><text class="sm" x="362.1" y="109.0">v = u − 1</text></svg><figcaption>The support of (U, V). In part (b), the height of the vertical slice at u is the density of U. The slice touches different edges for u &lt; 1, 1 &lt; u &lt; 2 and u > 2.</figcaption></figure>
+<div class="note sense"><span class="tag">Good to know</span><p>To draw the region, transform the corners of the square with <span class="nb">\((u,v)=(2x+y,\,x+y)\):</span> <span class="nb">\((0,0)\to(0,0)\),</span> <span class="nb">\((1,0)\to(2,1)\),</span> <span class="nb">\((1,1)\to(3,2)\),</span> <span class="nb">\((0,1)\to(1,1)\).</span> A linear map sends straight edges to straight edges, so the region is the parallelogram with those corners.</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>Never leave out the support. “\(f_{U,V}=1\)” without the region is not a density: it would have infinite total probability.</p></div>
+<h3><span class="pl">(b)</span><span>Find the density of \(U\).</span></h3>
+<p><strong>Step 1. Plan.</strong> To get the density of \(U\) alone, integrate \(v\) out of the joint density. Freeze \(u\) and find the allowed <span class="nb">\(v\).</span></p>
+<p><strong>Step 2. Solve both conditions for <span class="nb">\(v\).</span></strong></p>
+<p>First condition, <span class="nb">\(0\lt u-v\lt 1\).</span> Subtract <span class="nb">\(u\):</span> <span class="nb">\(-u\lt -v\lt 1-u\).</span> Multiply by \(-1\) and <strong>flip</strong>: <span class="nb">\(u-1\lt v\lt u\).</span></p>
+<p>Second condition, <span class="nb">\(0\lt 2v-u\lt 1\).</span> Add <span class="nb">\(u\):</span> <span class="nb">\(u\lt 2v\lt u+1\).</span> Divide by 2: <span class="nb">\(\frac u2\lt v\lt \frac{u+1}2\).</span></p>
+<p><strong>Step 3. Combine.</strong> \(v\) must be above both lower limits and below both upper limits:</p>
+$$\max\left(u-1,\ \frac u2\right)\lt v\lt \min\left(u,\ \frac{u+1}2\right)$$
+<p><strong>Step 4. Find where each one switches.</strong></p>
+<ul><li>Lower limits: \(u-1=\frac u2\) when <span class="nb">\(u=2\).</span> Before 2, \(\frac u2\) is larger; after 2, \(u-1\) is larger.</li><li>Upper limits: \(u=\frac{u+1}2\) when <span class="nb">\(u=1\).</span> Before 1, \(u\) is smaller; after 1, \(\frac{u+1}2\) is smaller.</li></ul>
+<p>So the range \(0\lt u\lt 3\) breaks at 1 and 2. In the picture, these are the corners where a vertical line starts to meet a different edge.</p>
+<p><strong>Step 5. Integrate.</strong> The density is 1, so \(f_U(u)\) is just the length of the interval of <span class="nb">\(v\):</span></p>
+$$\begin{aligned}0\lt u\le1:&amp;\quad\text{from }\tfrac u2\text{ to }u&amp;&amp;f_U(u)=u-\tfrac u2=\tfrac u2\\1\lt u\le2:&amp;\quad\text{from }\tfrac u2\text{ to }\tfrac{u+1}2&amp;&amp;f_U(u)=\tfrac{u+1}2-\tfrac u2=\tfrac12\\2\lt u\lt 3:&amp;\quad\text{from }u-1\text{ to }\tfrac{u+1}2&amp;&amp;f_U(u)=\tfrac{u+1}2-(u-1)=\tfrac{3-u}2\end{aligned}$$
+<div class="ans"><span class="tag">Answer</span><p>\(f_U(u)=\begin{cases}u/2&amp;0\lt u\le1\\1/2&amp;1\lt u\le2\\ (3-u)/2&amp;2\lt u\lt 3\\0&amp;\text{otherwise}\end{cases}\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>Total area: triangle \(\frac14\) + rectangle \(\frac12\) + triangle \(\frac14\) = 1. The pieces also meet: both give \(\frac12\) at \(u=1\) and at <span class="nb">\(u=2\).</span></p></div>
+<h3><span class="pl">(c)</span><span>Compute \(P(2X+Y>2.5)\).</span></h3>
+<p>\(2X+Y\) is <span class="nb">\(U\),</span> and \(U\gt 2.5\) uses the third piece. Substitute <span class="nb">\(w=3-u\),</span> so \(u=2.5,3\) becomes <span class="nb">\(w=0.5,0\):</span></p>
+$$P(U\gt 2.5)=\int_{2.5}^3\frac{3-u}2du=\int_0^{0.5}\frac w2dw=\left[\frac{w^2}4\right]_0^{0.5}=\frac{0.25}4$$
+<div class="ans"><span class="tag">Answer</span><p>\(P(2X+Y\gt 2.5)=\dfrac1{16}=0.0625\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>With areas in the original square: the line \(2x+y=2.5\) cuts off the corner at <span class="nb">\((1,1)\).</span> It meets the top edge at \(x=0.75\) and the right edge at <span class="nb">\(y=0.5\),</span> making a triangle with legs 0.25 and 0.5 and area \(\frac12(0.25)(0.5)=\frac1{16}\).</p></div>
+<h3><span class="pl">(d)</span><span>Find \(\rho(U,V)\).</span></h3>
+<p><strong>Step 1. Covariance.</strong> Expand, using \(\text{Cov}(X,Y)=0\) to drop the cross terms:</p>
+$$\text{Cov}(2X+Y,\,X+Y)=2\,\text{Var}(X)+\text{Var}(Y)=\frac2{12}+\frac1{12}=\frac3{12}=\frac14$$
+<p><strong>Step 2. Variances.</strong> Constants come out <strong>squared</strong>:</p>
+$$\begin{aligned}\text{Var}(U)&amp;=2^2\,\text{Var}(X)+\text{Var}(Y)=\frac{4+1}{12}=\frac5{12}\\\text{Var}(V)&amp;=\frac1{12}+\frac1{12}=\frac2{12}\end{aligned}$$
+<p><strong>Step 3. Correlation.</strong></p>
+$$\rho=\frac{3/12}{\sqrt{\frac5{12}\cdot\frac2{12}}}=\frac{3/12}{\sqrt{10}/12}=\frac3{\sqrt{10}}$$
+<div class="ans"><span class="tag">Answer</span><p>\(\rho(U,V)=\dfrac3{\sqrt{10}}\approx0.9487\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>You did not need the density of \(U\) or \(V\) for this. Covariances of linear combinations only need the variances and covariances of the original variables.</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p8">
+<span class="pts">Problem 8 · 8 points</span>
+<h2>Seeds with a random germination probability</h2>
+<div class="stem"><span class="tag">The problem</span><p>A packet holds 10 seeds. The germination probability \(P\) varies from packet to packet and is uniform on \((0.4,1)\). Given \(P=p\), the seeds germinate independently with probability \(p\). Let \(Y\) be the number that germinate.</p>
+  <ol>
+    <li>Find \(E[Y]\).</li>
+    <li>Find \(\text{Var}(Y)\), and compare it with the variance if every packet had \(p=0.7\).</li>
+    <li>Let \(I_1\) and \(I_2\) be the indicators that seeds 1 and 2 germinate. Find \(\text{Cov}(I_1,I_2)\) and \(\rho(I_1,I_2)\).</li>
+    <li>Find \(\text{Cov}(P,Y)\).</li>
+  </ol></div>
+<p><strong>What is going on.</strong> This is a two-level model. First nature picks a quality \(P\) for the packet. Then, given that quality, the 10 seeds act independently. So <strong>given \(P=p\)</strong>, \(Y\) is binomial<span class="nb">\((10,p)\),</span> with</p>
+$$E[Y\mid P]=10P,\qquad\text{Var}(Y\mid P)=10P(1-P)$$
+<p>But <strong>unconditionally</strong> \(Y\) is not binomial, because \(P\) itself is random. The tools are the laws of total expectation and total variance.</p>
+<p><strong>Moments of \(P\) first,</strong> since every part needs them. For a uniform on <span class="nb">\((0.4,\,1)\):</span></p>
+$$E[P]=\frac{0.4+1}2=0.7,\qquad\text{Var}(P)=\frac{(1-0.4)^2}{12}=\frac{0.36}{12}=0.03$$
+$$E[P^2]=\text{Var}(P)+(E[P])^2=0.03+0.49=0.52$$
+<h3><span class="pl">(a)</span><span>Find \(E[Y]\).</span></h3>
+$$E[Y]=E\big[E[Y\mid P]\big]=E[10P]=10(0.7)$$
+<div class="ans"><span class="tag">Answer</span><p>\(E[Y]=7\) seeds</p></div>
+<h3><span class="pl">(b)</span><span>Find \(\text{Var}(Y)\), and compare it with the variance if every packet had \(p=0.7\).</span></h3>
+<p><strong>Step 1. Write the law of total variance.</strong></p>
+$$\text{Var}(Y)=E\big[\text{Var}(Y\mid P)\big]+\text{Var}\big(E[Y\mid P]\big)$$
+<p><strong>Step 2. First term: the average binomial variance.</strong></p>
+$$E[10P(1-P)]=10\left(E[P]-E[P^2]\right)=10(0.7-0.52)=1.8$$
+<p><strong>Step 3. Second term: the variation in quality between packets.</strong> The constant comes out squared:</p>
+$$\text{Var}(10P)=10^2\,\text{Var}(P)=100(0.03)=3$$
+<p><strong>Step 4. Add.</strong> <span class="nb">\(1.8+3=4.8\).</span></p>
+<p><strong>Step 5. Compare.</strong> If every packet had \(p=0.7\) exactly, \(Y\) would be binomial\((10,0.7)\) with variance <span class="nb">\(10(0.7)(0.3)=2.1\).</span></p>
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(\text{Var}(Y)=4.8\),</span> more than twice the \(2.1\) we would have with a fixed \(p=0.7\)</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>\(E[P(1-P)]\) is not <span class="nb">\(0.7(0.3)=0.21\).</span> It is <span class="nb">\(0.7-0.52=0.18\).</span> You cannot put the mean into a nonlinear function.</p></div>
+<h3><span class="pl">(c)</span><span>Let \(I_1\) and \(I_2\) be the indicators that seeds 1 and 2 germinate. Find \(\text{Cov}(I_1,I_2)\) and \(\rho(I_1,I_2)\).</span></h3>
+<p><strong>Step 1. Means.</strong> \(E[I_1]=E\big[E[I_1\mid P]\big]=E[P]=0.7\), and the same for <span class="nb">\(I_2\).</span></p>
+<p><strong>Step 2. <span class="nb">\(E[I_1I_2]\).</span></strong> <strong>Given</strong> <span class="nb">\(P\),</span> the seeds are independent, so both germinate with probability <span class="nb">\(P\cdot P=P^2\).</span> Then average over <span class="nb">\(P\):</span></p>
+$$E[I_1I_2]=E\big[E[I_1I_2\mid P]\big]=E[P^2]=0.52$$
+<p><strong>Step 3. Covariance.</strong></p>
+$$\text{Cov}(I_1,I_2)=0.52-(0.7)(0.7)=0.03$$
+<p>(It equals <span class="nb">\(\text{Var}(P)\):</span> the shared quality is the only link between the seeds.)</p>
+<p><strong>Step 4. Correlation.</strong> Each indicator is 0 or 1 with mean 0.7, so its variance is <span class="nb">\(0.7(0.3)=0.21\),</span> and the two SDs multiply to 0.21:</p>
+$$\rho=\frac{0.03}{0.21}$$
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(\text{Cov}(I_1,I_2)=0.03\),</span> \(\;\rho(I_1,I_2)=\dfrac17\approx0.1429\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>The seeds are independent <strong>given</strong> <span class="nb">\(P\),</span> but not unconditionally. If seed 1 germinates, that is evidence that this is a good packet, which makes seed 2 more likely to germinate.</p></div>
+<div class="note chk"><span class="tag">Check</span><p>This gives another route to part (b): \(\text{Var}(Y)=10(0.21)+2\binom{10}2(0.03)=2.1+2.7=4.8\).</p></div>
+<h3><span class="pl">(d)</span><span>Find \(\text{Cov}(P,Y)\).</span></h3>
+<p><strong>Step 1. <span class="nb">\(E[PY]\).</span></strong> Condition on <span class="nb">\(P\),</span> so \(P\) comes out like a constant:</p>
+$$E[PY]=E\big[P\,E[Y\mid P]\big]=E[P\cdot10P]=10\,E[P^2]=5.2$$
+<p><strong>Step 2. Covariance.</strong></p>
+$$\text{Cov}(P,Y)=5.2-(0.7)(7)=5.2-4.9$$
+<div class="ans"><span class="tag">Answer</span><p>\(\text{Cov}(P,Y)=0.3\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>\(\text{Cov}(P,Y)=\text{Cov}(P,10P)=10\,\text{Var}(P)=0.3\).</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p9">
+<span class="pts">Problem 9 · 8 points</span>
+<h2>Adding two small discrete variables</h2>
+<div class="stem"><span class="tag">The problem</span><p>The number \(X\) is equally likely to be 0, 1, 2 or 3. Independently, \(Y\) is the number of heads in two tosses of a fair coin. Let \(Z=X+Y\).</p>
+  <ol>
+    <li>Find the PMF of \(Z\).</li>
+    <li>Find \(E[X\mid Z=4]\).</li>
+    <li>Compute \(P(X>Y)\).</li>
+    <li>Find \(\text{Var}(Z)\) and \(\text{Cov}(Z,Y)\).</li>
+  </ol></div>
+<p><strong>What is going on.</strong> Both variables take only a few values, so a complete table is the safest tool. Count the probabilities first.</p>
+<ul><li>\(X\) is 0, 1, 2 or 3, each with probability <span class="nb">\(\frac14\).</span></li><li>\(Y\) is the number of heads in two fair tosses: <span class="nb">\(P(Y=0)=\frac14\),</span> \(P(Y=1)=\frac24\) (HT or TH), <span class="nb">\(P(Y=2)=\frac14\).</span></li></ul>
+<p>They are independent, so each cell is a product. Written in sixteenths:</p>
+<div class="tablewrap"><table><tr><th>in 1/16</th><th>X = 0</th><th>X = 1</th><th>X = 2</th><th>X = 3</th></tr><tr><th>Y = 0</th><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th>Y = 1</th><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><th>Y = 2</th><td>1</td><td>1</td><td>1</td><td>1</td></tr></table></div>
+<p>The weights add to 16. Every part below is a matter of picking the right cells.</p>
+<h3><span class="pl">(a)</span><span>Find the PMF of \(Z\).</span></h3>
+<p><strong>The discrete convolution:</strong> \(P(Z=k)=\sum_jP(Y=j)\,P(X=k-j)\). In the table, this means adding the cells on the diagonal where <span class="nb">\(x+y=k\):</span></p>
+<div class="tablewrap"><table><tr><th>k</th><th>Cells (x, y)</th><th>Weights</th><th>P(Z = k)</th></tr><tr><td>0</td><td>(0,0)</td><td>1</td><td>1/16</td></tr><tr><td>1</td><td>(1,0), (0,1)</td><td>1 + 2</td><td>3/16</td></tr><tr><td>2</td><td>(2,0), (1,1), (0,2)</td><td>1 + 2 + 1</td><td>4/16</td></tr><tr><td>3</td><td>(3,0), (2,1), (1,2)</td><td>1 + 2 + 1</td><td>4/16</td></tr><tr><td>4</td><td>(3,1), (2,2)</td><td>2 + 1</td><td>3/16</td></tr><tr><td>5</td><td>(3,2)</td><td>1</td><td>1/16</td></tr></table></div>
+<div class="ans"><span class="tag">Answer</span><p>\(P(Z=k)=\frac1{16},\frac3{16},\frac4{16},\frac4{16},\frac3{16},\frac1{16}\) for \(k=0,1,2,3,4,5\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p><span class="nb">\(1+3+4+4+3+1=16\).</span></p></div>
+<h3><span class="pl">(b)</span><span>Find \(E[X\mid Z=4]\).</span></h3>
+<p><strong>Step 1. Restrict to <span class="nb">\(Z=4\).</span></strong> Only two cells remain: \((3,1)\) with weight 2 and \((2,2)\) with weight 1, for a total of 3.</p>
+<p><strong>Step 2. Rescale so that they add to 1.</strong></p>
+$$P(X=3\mid Z=4)=\frac23,\qquad P(X=2\mid Z=4)=\frac13$$
+<p><strong>Step 3. Take the mean of that PMF.</strong></p>
+$$E[X\mid Z=4]=3\cdot\frac23+2\cdot\frac13=\frac{6+2}3$$
+<div class="ans"><span class="tag">Answer</span><p>\(E[X\mid Z=4]=\dfrac83\approx2.667\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>Unconditionally <span class="nb">\(E[X]=1.5\).</span> A large total suggests that \(X\) was large.</p></div>
+<h3><span class="pl">(c)</span><span>Compute \(P(X>Y)\).</span></h3>
+<p><strong>Condition on \(Y\)</strong> and ask how often \(X\) is strictly larger:</p>
+<ul><li><span class="nb">\(Y=0\):</span> \(X\) must be 1, 2 or 3, probability <span class="nb">\(\frac34\).</span></li><li><span class="nb">\(Y=1\):</span> \(X\) must be 2 or 3, probability <span class="nb">\(\frac24\).</span></li><li><span class="nb">\(Y=2\):</span> \(X\) must be 3, probability <span class="nb">\(\frac14\).</span></li></ul>
+$$P(X\gt Y)=\frac14\cdot\frac34+\frac24\cdot\frac24+\frac14\cdot\frac14=\frac{3+4+1}{16}=\frac8{16}$$
+<div class="ans"><span class="tag">Answer</span><p>\(P(X\gt Y)=\dfrac12\)</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>\(X\gt Y\) is strict, so the ties <span class="nb">\((0,0)\),</span> \((1,1)\) and \((2,2)\) do not count.</p></div>
+<h3><span class="pl">(d)</span><span>Find \(\text{Var}(Z)\) and \(\text{Cov}(Z,Y)\).</span></h3>
+<p><strong>Step 1. <span class="nb">\(\text{Var}(X)\).</span></strong> \(E[X]=\frac{0+1+2+3}4=\frac32\) and \(E[X^2]=\frac{0+1+4+9}4=\frac{14}4=\frac72\):</p>
+$$\text{Var}(X)=\frac72-\frac94=\frac54$$
+<p><strong>Step 2. <span class="nb">\(\text{Var}(Y)\).</span></strong> \(Y\) is binomial<span class="nb">\((2,\frac12)\),</span> so \(\text{Var}(Y)=2\cdot\frac12\cdot\frac12=\frac12\).</p>
+<p><strong>Step 3. <span class="nb">\(\text{Var}(Z)\).</span></strong> Independent, so add: <span class="nb">\(\frac54+\frac12=\frac74\).</span></p>
+<p><strong>Step 4. Covariance.</strong></p>
+$$\text{Cov}(Z,Y)=\text{Cov}(X+Y,\,Y)=\underbrace{\text{Cov}(X,Y)}_0+\text{Var}(Y)=\frac12$$
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(\text{Var}(Z)=\dfrac74\),</span> \(\;\text{Cov}(Z,Y)=\dfrac12\)</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p10">
+<span class="pts">Problem 10 · 9 points</span>
+<h2>A joint density on a triangle</h2>
+<div class="stem"><span class="tag">The problem</span><p>The joint density of \(X\) and \(Y\) is \(f(x,y)=c\,xy\) for \(0\lt x\lt1,\;0\lt y\lt2x\), and 0 otherwise.</p>
+  <ol>
+    <li>Find \(c\) and both marginal densities.</li>
+    <li>Compute \(P(Y\lt X)\).</li>
+    <li>Find \(f_{X\mid Y}(x\mid y)\) and compute \(P\left(X>\frac34\mid Y=1\right)\).</li>
+    <li>Find \(E[Y\mid X]\), and use it to find \(\text{Cov}(X,Y)\).</li>
+  </ol></div>
+<p><strong>What the problem gives you.</strong> The density is \(cxy\) on <span class="nb">\(0\lt x\lt 1\),</span> <span class="nb">\(0\lt y\lt 2x\):</span> the triangle below the line <span class="nb">\(y=2x\),</span> with corners <span class="nb">\((0,0)\),</span> \((1,0)\) and <span class="nb">\((1,2)\).</span></p>
+<figure><svg viewBox="0 0 380 320" style="max-width:380px" role="img" aria-label="Triangle below y equals 2x"><polygon class="rg" points="34.0,290.0 280.2,290.0 280.2,39.1"/><polygon class="rg2" points="34.0,290.0 280.2,290.0 280.2,164.5"/><line class="ax" x1="34.0" y1="290.0" x2="354.0" y2="290.0"/><line class="ax" x1="34.0" y1="290.0" x2="34.0" y2="14.0"/><text class="it" x="358.0" y="294.0">x</text><text class="it" x="30.0" y="11.0" text-anchor="middle">y</text><line class="ax" x1="280.2" y1="287.0" x2="280.2" y2="293.0"/><text x="280.2" y="307.0" text-anchor="middle">1</text><line class="ax" x1="31.0" y1="164.5" x2="37.0" y2="164.5"/><text x="27.0" y="168.5" text-anchor="end">1</text><line class="ax" x1="31.0" y1="39.1" x2="37.0" y2="39.1"/><text x="27.0" y="43.1" text-anchor="end">2</text><polyline class="cu" points="34.0,290.0 280.2,39.1 280.2,290.0"/><polyline class="cu2" points="34.0,290.0 280.2,164.5"/><line class="sl" x1="206.3" y1="114.4" x2="280.2" y2="114.4"/><circle class="dot" cx="206.3" cy="114.4" r="3.5"/><circle class="dot" cx="280.2" cy="114.4" r="3.5"/><line class="sl" x1="120.2" y1="290.0" x2="120.2" y2="202.2"/><circle class="dot" cx="120.2" cy="290.0" r="3.5"/><circle class="dot" cx="120.2" cy="202.2" r="3.5"/><text class="sm" x="115.2" y="152.0">y = 2x</text><text class="sm b2" x="287.5" y="164.5">y = x</text><text class="sm" x="216.2" y="130.7">fixed y</text><text class="sm" x="125.1" y="274.9">fixed x</text></svg><figcaption>The support is the whole triangle. Fixed y: x runs from y/2 to 1. Fixed x: y runs from 0 to 2x. The darker part is Y &lt; X, for part (b).</figcaption></figure>
+<p><strong>Reading the limits.</strong></p>
+<ul><li><strong>Freeze <span class="nb">\(x\),</span> move vertically:</strong> \(y\) goes from 0 up to the line, <span class="nb">\(2x\).</span></li><li><strong>Freeze <span class="nb">\(y\),</span> move horizontally:</strong> you enter at the slanted line and leave at the right wall <span class="nb">\(x=1\).</span> Solve the line for <span class="nb">\(x\):</span> <span class="nb">\(y\lt 2x\iff x\gt \frac y2\).</span> So \(x\) goes from \(\frac y2\) to 1.</li></ul>
+<p>Note that \(y\) can be as large as 2, although \(x\) stops at 1.</p>
+<h3><span class="pl">(a)</span><span>Find \(c\) and both marginal densities.</span></h3>
+<p><strong>Step 1. Marginal of <span class="nb">\(X\).</span></strong> Integrate out <span class="nb">\(y\),</span> holding \(x\) constant:</p>
+$$f_X(x)=\int_0^{2x}cxy\,dy=cx\left[\frac{y^2}2\right]_0^{2x}=cx\cdot\frac{4x^2}2=2cx^3$$
+<p><strong>Step 2. Find <span class="nb">\(c\).</span></strong> \(\int_0^12cx^3dx=\frac{2c}4=\frac c2=1\), so <span class="nb">\(c=2\),</span> and \(f_X(x)=4x^3\) for <span class="nb">\(0\lt x\lt 1\).</span></p>
+<p><strong>Step 3. Marginal of <span class="nb">\(Y\).</span></strong> Integrate out <span class="nb">\(x\),</span> from \(\frac y2\) to 1:</p>
+$$f_Y(y)=\int_{y/2}^12xy\,dx=y\left[x^2\right]_{y/2}^1=y\left(1-\frac{y^2}4\right),\qquad0\lt y\lt 2$$
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(c=2\);</span> \(\;f_X(x)=4x^3\) for <span class="nb">\(0\lt x\lt 1\);</span> \(\;f_Y(y)=y\left(1-\dfrac{y^2}4\right)\) for \(0\lt y\lt 2\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>\(\int_0^2\left(y-\frac{y^3}4\right)dy=\left[\frac{y^2}2-\frac{y^4}{16}\right]_0^2=2-1=1\).</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>In \(f_Y\) the <strong>lower</strong> limit is <span class="nb">\(\frac y2\),</span> not 0. Points with \(x\lt \frac y2\) are above the line and outside the triangle.</p></div>
+<h3><span class="pl">(b)</span><span>Compute \(P(Y\lt X)\).</span></h3>
+<p>We want the part of the triangle where <span class="nb">\(y\lt x\).</span> For a frozen <span class="nb">\(x\),</span> the conditions are \(y\lt 2x\) and <span class="nb">\(y\lt x\).</span> The second is stricter, so the ceiling is <span class="nb">\(x\):</span></p>
+$$P(Y\lt X)=\int_0^1\int_0^x2xy\,dy\,dx=\int_0^12x\cdot\frac{x^2}2dx=\int_0^1x^3dx$$
+<div class="ans"><span class="tag">Answer</span><p>\(P(Y\lt X)=\dfrac14\)</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>The line \(y=x\) cuts the triangle into two halves of equal <strong>area</strong>, but the answer is not <span class="nb">\(\frac12\),</span> because the density \(2xy\) is larger where \(y\) is larger.</p></div>
+<h3><span class="pl">(c)</span><span>Find \(f_{X\mid Y}(x\mid y)\) and compute \(P\left(X>\frac34\mid Y=1\right)\).</span></h3>
+<p><strong>Step 1. The conditional density.</strong></p>
+$$f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_Y(y)}=\frac{2xy}{y\left(1-\frac{y^2}4\right)}=\frac{2x}{1-\frac{y^2}4},\qquad\frac y2\lt x\lt 1$$
+<p><strong>Step 2. Put in <span class="nb">\(y=1\).</span></strong> The denominator is \(1-\frac14=\frac34\) and the support becomes <span class="nb">\(\frac12\lt x\lt 1\):</span></p>
+$$f_{X\mid Y}(x\mid1)=\frac{2x}{3/4}=\frac83x,\qquad\frac12\lt x\lt 1$$
+<p><strong>Step 3. Integrate over the event.</strong></p>
+$$P\left(X\gt \tfrac34\,\Big|\,Y=1\right)=\int_{3/4}^1\frac83x\,dx=\frac43\left[x^2\right]_{3/4}^1=\frac43\left(1-\frac9{16}\right)=\frac43\cdot\frac7{16}$$
+<div class="ans"><span class="tag">Answer</span><p>\(f_{X\mid Y}(x\mid y)=\dfrac{2x}{1-y^2/4}\) for <span class="nb">\(\dfrac y2\lt x\lt 1\);</span> \(\;P\left(X\gt \frac34\mid Y=1\right)=\dfrac7{12}\approx0.5833\)</p></div>
+<h3><span class="pl">(d)</span><span>Find \(E[Y\mid X]\), and use it to find \(\text{Cov}(X,Y)\).</span></h3>
+<p><strong>Step 1. The other conditional density.</strong></p>
+$$f_{Y\mid X}(y\mid x)=\frac{2xy}{4x^3}=\frac y{2x^2},\qquad0\lt y\lt 2x$$
+<p><strong>Step 2. Its mean.</strong> Multiply by \(y\) and integrate over <span class="nb">\(0\lt y\lt 2x\),</span> with \(x\) constant:</p>
+$$E[Y\mid X=x]=\int_0^{2x}y\cdot\frac y{2x^2}dy=\frac1{2x^2}\left[\frac{y^3}3\right]_0^{2x}=\frac1{2x^2}\cdot\frac{8x^3}3=\frac{4x}3$$
+<p>So <span class="nb">\(E[Y\mid X]=\frac{4X}3\).</span></p>
+<p><strong>Step 3. Use it for the covariance.</strong> By the tower rule, \(E[XY]=E\big[X\,E[Y\mid X]\big]=\frac43E[X^2]\), and <span class="nb">\(E[Y]=\frac43E[X]\).</span> So</p>
+$$\text{Cov}(X,Y)=\frac43E[X^2]-E[X]\cdot\frac43E[X]=\frac43\,\text{Var}(X)$$
+<p><strong>Step 4. \(\text{Var}(X)\) from <span class="nb">\(f_X(x)=4x^3\).</span></strong></p>
+$$E[X]=\int_0^14x^4dx=\frac45,\qquad E[X^2]=\int_0^14x^5dx=\frac46=\frac23$$
+$$\text{Var}(X)=\frac23-\frac{16}{25}=\frac{50-48}{75}=\frac2{75}$$
+<p><strong>Step 5. Finish.</strong> \(\frac43\cdot\frac2{75}=\frac8{225}\).</p>
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(E[Y\mid X]=\dfrac{4X}3\),</span> \(\;\text{Cov}(X,Y)=\dfrac8{225}\approx0.0356\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>Directly: \(E[XY]=\int_0^1\int_0^{2x}2x^2y^2dy\,dx=\int_0^1\frac{16x^5}3dx=\frac89\), and \(\frac89-\frac45\cdot\frac{16}{15}=\frac{200-192}{225}=\frac8{225}\).</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p11">
+<span class="pts">Problem 11 · 8 points</span>
+<h2>Linear combinations of normals with MGFs</h2>
+<div class="stem"><span class="tag">The problem</span><p>The random variables \(X\) and \(Y\) are independent with MGFs \(M_X(t)=e^{10t+2t^2}\) and \(M_Y(t)=e^{5t+4.5t^2}\). A profit is \(T=3X-2Y+5\).</p>
+  <ol>
+    <li>Find the MGF of \(T\) and name its distribution.</li>
+    <li>Compute \(P(T>30)\).</li>
+    <li>Find the constant \(a\) for which \(T\) and \(X+aY\) are uncorrelated.</li>
+    <li>For that \(a\), find the joint MGF of \(T\) and \(X+aY\), and decide whether they are independent.</li>
+  </ol></div>
+<p><strong>What is going on.</strong> First decode the MGFs. A normal with mean \(\mu\) and variance \(\sigma^2\) has</p>
+$$M(t)=e^{\mu t+\frac12\sigma^2t^2}$$
+<p>The number in front of \(t\) is the mean. The number in front of \(t^2\) is <strong>half</strong> the variance.</p>
+<ul><li><span class="nb">\(M_X(t)=e^{10t+2t^2}\):</span> mean 10, <span class="nb">\(\frac12\sigma^2=2\),</span> so variance 4. <span class="nb">\(X\sim N(10,4)\).</span></li><li><span class="nb">\(M_Y(t)=e^{5t+4.5t^2}\):</span> mean 5, <span class="nb">\(\frac12\sigma^2=4.5\),</span> so variance 9. <span class="nb">\(Y\sim N(5,9)\).</span></li></ul>
+<div class="note warn"><span class="tag">Watch out</span><p>Forgetting the \(\frac12\) and reading the variances as 2 and 4.5 ruins every later part.</p></div>
+<h3><span class="pl">(a)</span><span>Find the MGF of \(T\) and name its distribution.</span></h3>
+<p><strong>Step 1. Write out the definition</strong> and split the exponential of a sum into a product:</p>
+$$M_T(t)=E\left[e^{t(3X-2Y+5)}\right]=E\left[e^{5t}\,e^{(3t)X}\,e^{(-2t)Y}\right]$$
+<p><strong>Step 2. Use independence.</strong> The constant \(e^{5t}\) comes out, and the expectation of the product is the product of the expectations. Each factor is an MGF evaluated at a new point:</p>
+$$M_T(t)=e^{5t}\,M_X(3t)\,M_Y(-2t)$$
+<p><strong>Step 3. Evaluate.</strong> Replace \(t\) <strong>everywhere</strong>, including inside the square:</p>
+$$\begin{aligned}M_X(3t)&amp;=e^{10(3t)+2(3t)^2}=e^{30t+18t^2}\\M_Y(-2t)&amp;=e^{5(-2t)+4.5(-2t)^2}=e^{-10t+18t^2}\end{aligned}$$
+<p><strong>Step 4. Add exponents.</strong></p>
+$$M_T(t)=e^{(5+30-10)t+(18+18)t^2}=e^{25t+36t^2}$$
+<p><strong>Step 5. Recognise it.</strong> Mean 25 and <span class="nb">\(\frac12\sigma^2=36\),</span> so the variance is 72.</p>
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(M_T(t)=e^{25t+36t^2}\),</span> so \(T\sim N(25,\,72)\)</p></div>
+<div class="note chk"><span class="tag">Check</span><p>\(E[T]=3(10)-2(5)+5=25\) and \(\text{Var}(T)=3^2(4)+(-2)^2(9)=36+36=72\). Note the plus sign: a minus in front of \(Y\) still adds variance.</p></div>
+<h3><span class="pl">(b)</span><span>Compute \(P(T>30)\).</span></h3>
+<p>Standardise with mean 25 and SD <span class="nb">\(\sqrt{72}=8.485\):</span></p>
+$$\begin{aligned}P(T\gt 30)&amp;=P\left(Z\gt \frac{30-25}{8.485}\right)=P(Z\gt 0.59)\\&amp;=1-\Phi(0.59)=1-0.7224\end{aligned}$$
+<div class="ans"><span class="tag">Answer</span><p>\(P(T\gt 30)\approx0.2776\)</p></div>
+<h3><span class="pl">(c)</span><span>Find the constant \(a\) for which \(T\) and \(X+aY\) are uncorrelated.</span></h3>
+<p><strong>Step 1. “Uncorrelated” means covariance 0.</strong> Compute the covariance in terms of <span class="nb">\(a\).</span> The constant 5 has no effect, and <span class="nb">\(\text{Cov}(X,Y)=0\),</span> so only the \(X\)-with-\(X\) and \(Y\)-with-\(Y\) terms survive:</p>
+$$\begin{aligned}\text{Cov}(3X-2Y+5,\ X+aY)&amp;=3\cdot1\cdot\text{Var}(X)+(-2)\cdot a\cdot\text{Var}(Y)\\&amp;=3(4)-2a(9)=12-18a\end{aligned}$$
+<p><strong>Step 2. Set it to zero.</strong> \(12-18a=0\) gives <span class="nb">\(a=\frac{12}{18}\).</span></p>
+<div class="ans"><span class="tag">Answer</span><p>\(a=\dfrac23\)</p></div>
+<h3><span class="pl">(d)</span><span>For that \(a\), find the joint MGF of \(T\) and \(X+aY\), and decide whether they are independent.</span></h3>
+<p><strong>Step 1. Set up the joint MGF.</strong> Let <span class="nb">\(W=X+\frac23Y\).</span> By definition <span class="nb">\(M_{T,W}(s,t)=E[e^{sT+tW}]\).</span> Collect the \(X\) terms and the \(Y\) terms in the exponent:</p>
+$$s(3X-2Y+5)+t\left(X+\tfrac23Y\right)=5s+(3s+t)X+\left(-2s+\tfrac23t\right)Y$$
+<p><strong>Step 2. Independence of \(X\) and <span class="nb">\(Y\):</span></strong></p>
+$$M_{T,W}(s,t)=e^{5s}\,M_X(3s+t)\,M_Y\left(-2s+\tfrac23t\right)$$
+<p><strong>Step 3. The linear terms of the exponent.</strong></p>
+$$5s+10(3s+t)+5\left(-2s+\tfrac23t\right)=25s+\tfrac{40}3t$$
+<p><strong>Step 4. The quadratic terms.</strong> Expand each square:</p>
+$$2(3s+t)^2=18s^2+12st+2t^2$$
+$$4.5\left(-2s+\tfrac23t\right)^2=4.5\left(4s^2-\tfrac83st+\tfrac49t^2\right)=18s^2-12st+2t^2$$
+<p>Add them: <span class="nb">\(36s^2+0\cdot st+4t^2\).</span> The cross terms cancel exactly, and that is what the choice \(a=\frac23\) achieves.</p>
+<p><strong>Step 5. Factor.</strong></p>
+$$M_{T,W}(s,t)=\underbrace{e^{25s+36s^2}}_{M_T(s)}\cdot\underbrace{e^{\frac{40}3t+4t^2}}_{M_W(t)}$$
+<p>The joint MGF is the product of the marginal MGFs.</p>
+<div class="ans"><span class="tag">Answer</span><p>\(M_{T,W}(s,t)=e^{25s+36s^2}\,e^{\frac{40}3t+4t^2}\). It factors, so \(T\) and \(X+\frac23Y\) are independent</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>In general, uncorrelated does <strong>not</strong> imply independent (see Problem 2(d)). It works here because both variables are linear combinations of the same independent normals: the only term that can link \(s\) and \(t\) is the \(st\) term, and its coefficient is the covariance.</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+<section class="problem" id="p12">
+<span class="pts">Problem 12 · 8 points</span>
+<h2>A random point on a circle</h2>
+<div class="stem"><span class="tag">The problem</span><p>A gondola on a Ferris wheel of radius 15 m is stopped at a random moment. Its angle \(\Theta\) is uniform on \((0,2\pi)\). Its horizontal distance from the centre line is \(W=15\cos\Theta\) (negative to the left), and its height is \(H=20+15\sin\Theta\).</p>
+  <ol>
+    <li>Find the density of \(W\).</li>
+    <li>Find \(E[W]\) and \(\text{Var}(W)\).</li>
+    <li>Compute \(P(H>27.5)\).</li>
+    <li>Find \(\text{Cov}(W,H)\). Are \(W\) and \(H\) independent?</li>
+  </ol></div>
+<p><strong>What is going on.</strong> There is only one source of randomness, the angle <span class="nb">\(\Theta\),</span> with density \(\frac1{2\pi}\) on <span class="nb">\((0,2\pi)\).</span> Both \(W\) and \(H\) are functions of it. So:</p>
+<ul><li>For probabilities, find which <strong>angles</strong> make the event happen and divide their total length by <span class="nb">\(2\pi\).</span></li><li>For expectations, integrate the function of \(\theta\) against <span class="nb">\(\frac1{2\pi}\).</span> You never need the density of \(W\) or a joint density.</li></ul>
+<h3><span class="pl">(a)</span><span>Find the density of \(W\).</span></h3>
+<p><strong>Step 1. Range.</strong> Cosine is between \(-1\) and 1, so <span class="nb">\(-15\lt w\lt 15\).</span></p>
+<p><strong>Step 2. Which angles give <span class="nb">\(15\cos\theta\le w\)?</span></strong> Follow \(\cos\theta\) around one full turn. It starts at 1 when <span class="nb">\(\theta=0\),</span> falls to \(-1\) at <span class="nb">\(\theta=\pi\),</span> and climbs back to 1 at <span class="nb">\(\theta=2\pi\).</span> So it is below a given level during a block in the <strong>middle</strong>.</p>
+<p>Let <span class="nb">\(\alpha=\arccos\frac w{15}\),</span> the angle in \((0,\pi)\) where the cosine first drops to <span class="nb">\(\frac w{15}\).</span> By symmetry around \(\pi\) it comes back up to that level at <span class="nb">\(2\pi-\alpha\).</span> So</p>
+$$15\cos\theta\le w\iff\alpha\le\theta\le2\pi-\alpha$$
+<p><strong>Step 3. CDF.</strong> Length of that block divided by <span class="nb">\(2\pi\):</span></p>
+$$F_W(w)=\frac{(2\pi-\alpha)-\alpha}{2\pi}=1-\frac\alpha\pi=1-\frac1\pi\arccos\frac w{15}$$
+<p><strong>Step 4. Differentiate.</strong> Use \(\frac d{dx}\arccos x=-\frac1{\sqrt{1-x^2}}\) and the chain rule factor <span class="nb">\(\frac1{15}\).</span> The two minus signs cancel:</p>
+$$f_W(w)=\frac1\pi\cdot\frac1{\sqrt{1-w^2/225}}\cdot\frac1{15}$$
+<p>Move the 15 inside the root, \(15\sqrt{1-\frac{w^2}{225}}=\sqrt{225-w^2}\):</p>
+<div class="ans"><span class="tag">Answer</span><p>\(f_W(w)=\dfrac1{\pi\sqrt{225-w^2}}\) for <span class="nb">\(-15\lt w\lt 15\),</span> and 0 otherwise</p></div>
+<div class="note chk"><span class="tag">Check</span><p>\(F_W(-15)=1-\frac1\pi\cdot\pi=0\) and <span class="nb">\(F_W(15)=1-0=1\).</span></p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>The tempting shortcut \(15\cos\Theta\le w\Rightarrow\Theta\ge\arccos\frac w{15}\) flips correctly (cosine is decreasing on <span class="nb">\((0,\pi)\)),</span> but it forgets that the cosine comes back up on <span class="nb">\((\pi,2\pi)\).</span> The function is not one-to-one, so there are two ends to find.</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>The density is largest near <span class="nb">\(w=\pm15\).</span> At the sides of the wheel the gondola moves almost straight up or down, so its horizontal position hardly changes and it spends more of the turn there.</p></div>
+<h3><span class="pl">(b)</span><span>Find \(E[W]\) and \(\text{Var}(W)\).</span></h3>
+<p><strong>Step 1. Mean.</strong> Integrate over the angle:</p>
+$$E[W]=\int_0^{2\pi}15\cos\theta\cdot\frac1{2\pi}d\theta=\frac{15}{2\pi}\left[\sin\theta\right]_0^{2\pi}=\frac{15}{2\pi}(0-0)=0$$
+<p><strong>Step 2. Second moment.</strong> Use the identity \(\cos^2\theta=\frac{1+\cos2\theta}2\):</p>
+$$\int_0^{2\pi}\cos^2\theta\,d\theta=\int_0^{2\pi}\frac{1+\cos2\theta}2d\theta=\left[\frac\theta2+\frac{\sin2\theta}4\right]_0^{2\pi}=\pi$$
+$$E[W^2]=\frac{15^2}{2\pi}\cdot\pi=\frac{225}2$$
+<p><strong>Step 3. Variance.</strong> <span class="nb">\(E[W]=0\),</span> so <span class="nb">\(\text{Var}(W)=E[W^2]\).</span></p>
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(E[W]=0\),</span> \(\;\text{Var}(W)=\dfrac{225}2=112.5\)</p></div>
+<h3><span class="pl">(c)</span><span>Compute \(P(H>27.5)\).</span></h3>
+<p><strong>Step 1. Simplify the event.</strong></p>
+$$20+15\sin\Theta\gt 27.5\iff15\sin\Theta\gt 7.5\iff\sin\Theta\gt \tfrac12$$
+<p><strong>Step 2. Which angles?</strong> Sine equals \(\frac12\) at \(\frac\pi6\) (30°) and again at \(\pi-\frac\pi6=\frac{5\pi}6\) (150°). Between them it is larger:</p>
+$$\frac\pi6\lt \Theta\lt \frac{5\pi}6$$
+<p><strong>Step 3. Length over total length.</strong></p>
+$$P=\frac{\frac{5\pi}6-\frac\pi6}{2\pi}=\frac{2\pi/3}{2\pi}$$
+<div class="ans"><span class="tag">Answer</span><p>\(P(H\gt 27.5)=\dfrac13\)</p></div>
+<div class="note warn"><span class="tag">Watch out</span><p>Solving \(\sin\Theta\gt \frac12\) as just \(\Theta\gt \frac\pi6\) is wrong. Sine comes back down, so there is an upper end as well.</p></div>
+<h3><span class="pl">(d)</span><span>Find \(\text{Cov}(W,H)\). Are \(W\) and \(H\) independent?</span></h3>
+<p><strong>Step 1. Simplify.</strong> Adding the constant 20 does not change a covariance:</p>
+$$\text{Cov}(W,H)=\text{Cov}(15\cos\Theta,\,15\sin\Theta)=225\,\text{Cov}(\cos\Theta,\sin\Theta)$$
+<p><strong>Step 2. The means are both 0,</strong> so the covariance is just <span class="nb">\(225\,E[\cos\Theta\sin\Theta]\).</span></p>
+<p><strong>Step 3. Integrate</strong> with the identity \(\cos\theta\sin\theta=\frac12\sin2\theta\):</p>
+$$\begin{aligned}E[\cos\Theta\sin\Theta]&amp;=\frac1{2\pi}\int_0^{2\pi}\tfrac12\sin2\theta\,d\theta\\&amp;=\frac1{2\pi}\left[-\tfrac14\cos2\theta\right]_0^{2\pi}=\frac1{2\pi}\left(-\tfrac14+\tfrac14\right)=0\end{aligned}$$
+<p>So the covariance is 0.</p>
+<p><strong>Step 4. Independence.</strong> The point always lies on the circle:</p>
+$$W^2+(H-20)^2=225\left(\cos^2\Theta+\sin^2\Theta\right)=225$$
+<p>If you know <span class="nb">\(W\),</span> then \(H\) has at most two possible values. For example, \(W=15\) would force <span class="nb">\(H=20\).</span> Knowing one variable tells you a great deal about the other.</p>
+<div class="ans"><span class="tag">Answer</span><p><span class="nb">\(\text{Cov}(W,H)=0\),</span> but \(W\) and \(H\) are <strong>not</strong> independent</p></div>
+<div class="note sense"><span class="tag">Good to know</span><p>A second example (with Problem 2) of “uncorrelated but dependent”. The points form a circle, which has no linear trend even though the relationship is nearly deterministic.</p></div>
+<a class="up" href="#top">Back to the list</a>
+</section>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>
