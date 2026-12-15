@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STA 9715 · Final practice H</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Final Practice Exam H</h1>
+  <p>4 problems, 100 points, at the level of the professor's sample final. These are the in-scope topics the sample does not test: a joint PMF, a two-variable Jacobian, a joint MGF, and conditioning.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Closed book and closed notes. A calculator is allowed (no phones or tablets), plus two formula sheets (letter size, front and back), as on the real final.</li>
+    <li>Time limit: 2 hours. The total is 100 points.</li>
+    <li>Show all necessary work and justify your answers. State where each density is positive. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+  </ul>
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">25 points</span>
+  <p>A fair coin is tossed three times. Let \(X\) be the number of heads in the first two tosses and \(Y\) the number of heads in all three tosses.</p>
+  <ol>
+    <li>Find the joint PMF of \(X\) and \(Y\) (as a table) and both marginal PMFs.</li>
+    <li>Find \(\text{Cov}(X,Y)\) and the correlation \(\rho(X,Y)\).</li>
+    <li>Find the conditional PMF of \(X\) given \(Y=2\), and \(E[X\mid Y=2]\).</li>
+    <li>Find \(E[X\mid Y=y]\) for \(y=0,1,2,3\), and show that \(E\big[E[X\mid Y]\big]=E[X]\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(Y=X+B\), where \(B\) is the third toss. Each of the 8 sequences has probability \(\frac18\):</p><div class='tablewrap'><table><tr><th></th><th>\(Y=0\)</th><th>\(Y=1\)</th><th>\(Y=2\)</th><th>\(Y=3\)</th><th>\(p_X\)</th></tr><tr><th>\(X=0\)</th><td>1/8</td><td>1/8</td><td>0</td><td>0</td><td>1/4</td></tr><tr><th>\(X=1\)</th><td>0</td><td>2/8</td><td>2/8</td><td>0</td><td>1/2</td></tr><tr><th>\(X=2\)</th><td>0</td><td>0</td><td>1/8</td><td>1/8</td><td>1/4</td></tr><tr><th>\(p_Y\)</th><td>1/8</td><td>3/8</td><td>3/8</td><td>1/8</td><td></td></tr></table></div><p></p>
+    <p>(b) \(\text{Cov}(X,Y)=\text{Cov}(X,X+B)=\text{Var}(X)+\text{Cov}(X,B)=\frac12+0=\frac12\) (\(X\sim\text{Bin}(2,\frac12)\), \(B\) independent of \(X\)). \(\text{Var}(Y)=\frac34\). \(\rho=\dfrac{1/2}{\sqrt{\frac12\cdot\frac34}}=\dfrac{\sqrt6}3\approx0.8165\). (From the table: \(E[XY]=\frac{1\cdot1\cdot2+1\cdot2\cdot2+2\cdot2+2\cdot3}{8}=2\), and \(2-1\cdot\frac32=\frac12\).)</p>
+    <p>(c) Divide the \(Y=2\) column by \(p_Y(2)=\frac38\): \(P(X=1\mid Y=2)=\frac{2/8}{3/8}=\frac23\), \(P(X=2\mid Y=2)=\frac13\). \(E[X\mid Y=2]=\frac23+\frac23=\frac43\).</p>
+    <p>(d) The same way: \(E[X\mid Y=0]=0\), \(E[X\mid Y=1]=\frac23\), \(E[X\mid Y=3]=2\). In every case \(E[X\mid Y=y]=\frac{2y}3\) (by symmetry, each of the \(y\) heads is in the first two tosses with probability \(\frac23\)). \(E\left[\frac{2Y}3\right]=\frac23\cdot\frac32=1=E[X]\). ✓</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">25 points</span>
+  <p>\(X\) and \(Y\) are independent, each uniform on \((0,1)\). Let \(U=Y/X\) and \(V=X\).</p>
+  <ol>
+    <li>Express \(x\) and \(y\) in terms of \(u\) and \(v\), and compute the Jacobian.</li>
+    <li>Find the joint density of \(U\) and \(V\), and describe (sketch) the region where it is positive.</li>
+    <li>Find the density of \(U\).</li>
+    <li>Compute \(P(U\le2)\) from your density, and check it by computing \(P(Y\le2X)\) directly as an area.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(x=v\), \(y=uv\). \(J=\det\begin{pmatrix}\partial x/\partial u&\partial x/\partial v\\\partial y/\partial u&\partial y/\partial v\end{pmatrix}=\det\begin{pmatrix}0&1\\v&u\end{pmatrix}=-v\), so \(|J|=v\).</p>
+    <p>(b) \(f_{U,V}(u,v)=f_{X,Y}(v,uv)\cdot v=v\). Region: \(0\lt x\lt1\) gives \(0\lt v\lt1\); \(0\lt y\lt1\) gives \(0\lt uv\lt1\), i.e. \(u>0\) and \(v\lt\frac1u\). So \(u>0,\ 0\lt v\lt\min\left(1,\frac1u\right)\): under the line \(v=1\) when \(u\le1\), under the curve \(v=\frac1u\) when \(u>1\).</p>
+    <p>(c) For \(0\lt u\le1\): \(f_U(u)=\int_0^1v\,dv=\frac12\). For \(u>1\): \(f_U(u)=\int_0^{1/u}v\,dv=\dfrac1{2u^2}\). Zero for \(u\le0\). (Check: \(\frac12+\int_1^\infty\frac{du}{2u^2}=\frac12+\frac12=1\).)</p>
+    <p>(d) \(P(U\le2)=\frac12+\int_1^2\frac{du}{2u^2}=\frac12+\frac12\left(1-\frac12\right)=\frac34\). Directly: in the unit square, \(y>2x\) is the triangle with vertices \((0,0),(\frac12,1),(0,1)\), area \(\frac14\). So \(P(Y\le2X)=1-\frac14=\frac34\). ✓</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">25 points</span>
+  <p>The random variables \(X\) and \(Y\) have joint MGF $$M(s,t)=E\left[e^{sX+tY}\right]=\frac1{(1-s)(1-s-t)}\quad\text{for } s\lt1,\ s+t\lt1.$$</p>
+  <ol>
+    <li>Find the MGFs of \(X\) and of \(Y\). What is the distribution of \(Y\)?</li>
+    <li>Use partial derivatives of \(M\) to find \(E[X]\), \(E[Y]\) and \(E[XY]\), and hence \(\text{Cov}(X,Y)\).</li>
+    <li>Find \(\text{Var}(X)\) and \(\rho(X,Y)\). Are \(X\) and \(Y\) independent? Justify using MGFs.</li>
+    <li>Find the MGF of \(X-Y\) and identify its distribution.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(M_X(s)=M(s,0)=\dfrac1{(1-s)^2}\); \(M_Y(t)=M(0,t)=\dfrac1{1-t}\), so \(Y\sim\text{Exp}(1)\).</p>
+    <p>(b) Write \(M=(1-s)^{-1}(1-s-t)^{-1}\). \(\partial_tM=(1-s)^{-1}(1-s-t)^{-2}\to E[Y]=1\). \(\partial_sM=(1-s)^{-2}(1-s-t)^{-1}+(1-s)^{-1}(1-s-t)^{-2}\to E[X]=2\). \(\partial_s\partial_tM=(1-s)^{-2}(1-s-t)^{-2}+2(1-s)^{-1}(1-s-t)^{-3}\to E[XY]=1+2=3\). \(\text{Cov}=3-2\cdot1=1\).</p>
+    <p>(c) \(\partial_s^2M\) at 0: differentiate \(\partial_sM\) again: \(2+1+1+2=6\), so \(\text{Var}(X)=6-4=2\). \(\text{Var}(Y)=1\), so \(\rho=\frac1{\sqrt2}\approx0.7071\). Not independent: \(M(s,t)\ne M_X(s)M_Y(t)=\frac1{(1-s)^2(1-t)}\) (also \(\text{Cov}\ne0\)).</p>
+    <p>(d) \(M_{X-Y}(r)=E[e^{rX+(-r)Y}]=M(r,-r)=\dfrac1{(1-r)(1-r+r)}=\dfrac1{1-r}\): \(X-Y\sim\text{Exp}(1)\). [Interpretation: \(M\) is the joint MGF of \(X=A+B,\ Y=B\) with \(A,B\) iid Exp(1), since \(E[e^{s(A+B)+tB}]=M_A(s)M_B(s+t)\). Then \(X-Y=A\), \(\text{Cov}=\text{Var}(B)=1\).]</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">4</div><div class="body">
+  <span class="pts">25 points</span>
+  <p>\(X\) and \(Y\) are independent, each with density \(e^{-t}\) for \(t>0\). Let \(S=X+Y\).</p>
+  <ol>
+    <li>Find the joint density of \(X\) and \(S\), including its region, and the density of \(S\).</li>
+    <li>Find the conditional density of \(X\) given \(S=s\). Name it.</li>
+    <li>Find \(E[X\mid S]\), \(\text{Var}(X\mid S)\) and \(P(X\lt1\mid S=4)\).</li>
+    <li>Verify \(\text{Var}(X)=E\big[\text{Var}(X\mid S)\big]+\text{Var}\big(E[X\mid S]\big)\) numerically.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Transform \((x,y)\mapsto(x,s)\) with \(s=x+y\): inverse \(x=x,\ y=s-x\), \(|J|=1\). \(f_{X,S}(x,s)=e^{-x}e^{-(s-x)}=e^{-s}\) on \(0\lt x\lt s\). Then \(f_S(s)=\int_0^se^{-s}dx=se^{-s}\), \(s>0\).</p>
+    <p>(b) \(f_{X\mid S}(x\mid s)=\dfrac{e^{-s}}{se^{-s}}=\dfrac1s\) for \(0\lt x\lt s\): uniform on \((0,s)\). Knowing the total, the split point is equally likely anywhere.</p>
+    <p>(c) \(E[X\mid S]=\frac S2\), \(\text{Var}(X\mid S)=\frac{S^2}{12}\). \(P(X\lt1\mid S=4)=\frac14\).</p>
+    <p>(d) \(E[S]=2\), \(\text{Var}(S)=2\), \(E[S^2]=6\). \(E\left[\frac{S^2}{12}\right]+\text{Var}\left(\frac S2\right)=\frac6{12}+\frac24=1=\text{Var}(X)\). ✓</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>
