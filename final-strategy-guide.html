@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Exam Playbook</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+.move { border: 1px solid var(--rule); background: var(--surface); padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; }
+.move h3 { margin: 0; font-size: 1.1rem; color: var(--accent); }
+.move p, .move ul, .move ol { margin: 0; }
+.move ul { padding-left: 1.2rem; }
+.tag { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.ex { font-style: italic; }
+.steps { padding-left: 1.4rem; margin: 0; }
+.steps li { margin-top: 4px; }
+.decoder td { white-space: normal; vertical-align: top; }
+.decoder td:first-child { width: 55%; }
+a { color: var(--accent); }
+.links { font-family: var(--mono); font-size: 13px; line-height: 1.9; }
+.lede { margin: 0; }
+.small { font-size: 15px; color: var(--muted); }
+.move .tablewrap { margin: 4px 0; }
+.facts td { white-space: nowrap; padding-right: 16px; }
+.decoder td { white-space: normal; }
+.tree { font-size: 16px; line-height: 1.45; }
+.tree ul { list-style: none; margin: 0; padding-left: 1.1rem; }
+.tree > ul { padding-left: .9rem; }
+.tree li { position: relative; padding: 7px 0 0 1.3rem; }
+.tree li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--rule); }
+.tree li:last-child::before { bottom: auto; height: 1.35rem; }
+.tree li::after { content: ""; position: absolute; left: 0; top: 1.35rem; width: 1.1rem; border-top: 2px solid var(--rule); }
+.node { display: inline-block; border: 1px solid var(--rule); background: var(--surface); padding: 5px 12px; border-radius: 4px; max-width: 100%; }
+.node.root { border: 2px solid var(--fg); font-weight: 600; }
+.node.q { border-color: var(--muted); }
+a.node.go { border-left: 4px solid var(--accent); background: var(--answer); color: var(--fg); text-decoration: none; }
+a.node.go:hover { border-color: var(--accent); }
+.move, h2 { scroll-margin-top: 12px; }
+@media (max-width: 480px) { .tree ul { padding-left: .5rem; } .tree li { padding-left: 1rem; } .tree li::after { width: .8rem; } }
+@media print { .links { display: none; } .move, .sheet, .node { break-inside: avoid; } }
+.katex-mathml { left: 0; } main { overflow-x: clip; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Final Exam Playbook: If You See This, Do This</h1>
+  <p>Chapters 5–7 as a decision tree and a set of moves. For each move: the cue in the problem, the first line to write down, what to do next, the usual trap, and practice problems with worked solutions.</p>
+</header>
+
+<nav class="links">
+  <a href="#flow">Flowchart</a> · <a href="#decoder">Cue words</a> · <a href="#A">A. Function of one RV</a> · <a href="#B">B. Joint density</a> · <a href="#C">C. Joint PMF</a> · <a href="#D">D. Jacobian</a> · <a href="#E">E. Sums</a> · <a href="#F">F. Indicators</a> · <a href="#G">G. Var/Cov algebra</a> · <a href="#H">H. Conditioning</a> · <a href="#I">I. MGFs</a> · <a href="#limits">Integration limits</a> · <a href="#facts">Facts to know</a> · <a href="#traps">Traps</a>
+</nav>
+
+<h2 id="sixty">The first 60 seconds of any problem <span>do this every time</span></h2>
+<section class="sheet">
+  <ol class="steps">
+    <li><b>Circle what you are GIVEN</b> (a density? a joint density? an MGF? a two-stage story?) and <b>underline what you are ASKED</b> (a distribution? a number like \(E\), Var, \(P\)? “are they independent”?). The pair (given, asked) picks the move: use the flowchart below.</li>
+    <li><b>Write the support first.</b> Where is the density positive? For a new variable \(Y=g(X)\), what values can \(Y\) take? For a joint density, <b>sketch the region</b>. Most lost points come from wrong ranges, not wrong algebra.</li>
+    <li><b>Write the formula in symbols</b> before any numbers, e.g. “\(f_X(x)=\int f(x,y)\,dy\)” or “\(\operatorname{Cov}=E[XY]-E[X]E[Y]\)”. That line earns partial credit on its own.</li>
+    <li><b>Reuse earlier parts.</b> On the final, part (b) usually needs part (a): the constant \(c\), the marginal, or the conditional density.</li>
+    <li><b>Check:</b> a density integrates to 1, a CDF runs from 0 to 1, \(P\in[0,1]\), \(\operatorname{Var}\ge0\), \(|\rho|\le1\), and an MGF equals 1 at \(t=0\).</li>
+  </ol>
+</section>
+
+<h2 id="flow">Flowchart <span>start with what you’re asked for</span></h2>
+<p class="lede">Go down the tree from the top and stop at the first branch that matches the question. Click a box to jump to its move.</p>
+
+<div class="tree">
+<div class="node root">Read the stem: what are you asked to find?</div>
+<ul>
+  <li><div class="node q">The <b>distribution</b> (density, CDF, PMF) of a <b>new</b> variable built from old ones?</div>
+    <ul>
+      <li><div class="node q">Built from <b>one</b> variable: \(Y=g(X)\)</div>
+        <ul>
+          <li><a class="node go" href="#A1">\(g\) increasing or decreasing → CDF method, flip if decreasing (A1, A2)</a></li>
+          <li><a class="node go" href="#A3">\(g\) not one-to-one (\(X^2\), \(|X-1|\), \(\cos\Theta\)) → CDF method with both pieces (A3)</a></li>
+          <li><a class="node go" href="#A4">“Generate \(X\) from \(U\sim\)Unif(0,1)” → \(X=F^{-1}(U)\) (A4)</a></li>
+          <li><a class="node go" href="#A5">\(X\) discrete → add up \(P(X=x)\) over all \(x\) with \(g(x)=y\) (A5)</a></li>
+        </ul></li>
+      <li><div class="node q">A <b>sum</b> \(X+Y\)</div>
+        <ul>
+          <li><a class="node go" href="#E1">Independent, same family (normal, Poisson, binomial with the same \(p\)) → multiply MGFs, name the result (E1)</a></li>
+          <li><a class="node go" href="#E2">Independent, anything else, continuous → convolution, with cases in \(s\) (E2)</a></li>
+          <li><a class="node go" href="#E3">Discrete → \(\sum_i P(X=i)P(Y=k-i)\) (E3)</a></li>
+          <li><a class="node go" href="#E4">Dependent, joint density given → \(\int f(x,s-x)\,dx\) (E4)</a></li>
+        </ul></li>
+      <li><div class="node q">A <b>ratio, product</b>, or a <b>pair</b> \((U,V)\)</div>
+        <ul>
+          <li><a class="node go" href="#D">Jacobian: invert, find \(|J|\), map the region, integrate out \(V\) (D)</a></li>
+        </ul></li>
+      <li><div class="node q">“Identify the distribution” from an MGF</div>
+        <ul><li><a class="node go" href="#I2">Match against the MGF list (I2)</a></li></ul></li>
+    </ul></li>
+  <li><div class="node q">You’re handed a <b>joint density, PMF or CDF</b> and asked for \(c\), a marginal, a conditional, “independent?”, or a probability</div>
+    <ul>
+      <li><a class="node go" href="#B">Continuous → sketch the region, then the joint density toolkit (B)</a></li>
+      <li><a class="node go" href="#C">Table or formula of a joint PMF → row/column sums (C)</a></li>
+      <li><a class="node go" href="#B7">Joint CDF \(F(x,y)\) → \(\partial^2F/\partial x\,\partial y\) and the rectangle formula (B7)</a></li>
+    </ul></li>
+  <li><div class="node q">A <b>number</b>: \(E\), Var, Cov, \(\rho\)</div>
+    <ul>
+      <li><a class="node go" href="#F">“Expected number of …”, pairs, trios, matches, empty boxes → indicators (F)</a></li>
+      <li><a class="node go" href="#G">Linear combination \(aX+bY\) with known variances and covariances → Var/Cov algebra (G)</a></li>
+      <li><a class="node go" href="#B5">Joint density given → \(E[g(X,Y)]=\iint g\,f\) (B5)</a></li>
+      <li><a class="node go" href="#H">Two-stage story, random parameter, “given”, restarting game → condition (H)</a></li>
+      <li><a class="node go" href="#I1">MGF given → differentiate at 0 (I1)</a></li>
+      <li><a class="node go" href="#J">Only \(P(X>t)\) given → tail integral (J)</a></li>
+    </ul></li>
+  <li><div class="node q">An <b>MGF</b> (given, or “find the MGF of …”)</div>
+    <ul>
+      <li><a class="node go" href="#I">One variable, linear transform, sum, or joint MGF (I)</a></li>
+    </ul></li>
+</ul>
+</div>
+
+<h2 id="decoder">Cue words → move <span>scan in 5 seconds</span></h2>
+<div class="tablewrap">
+<table class="decoder">
+  <tr><th>If you see…</th><th>Do immediately</th></tr>
+  <tr><td>“find the density of \(Y=g(X)\)”</td><td>Support of \(Y\); \(F_Y(y)=P(g(X)\le y)\); solve for \(X\); differentiate</td></tr>
+  <tr><td>“joint density \(c\cdot\ldots\) on \(0\lt x\lt y\lt 1\)”</td><td>Sketch the triangle; \(\iint f=1\) for \(c\)</td></tr>
+  <tr><td>“marginal density of \(X\)”</td><td>\(\int f(x,y)\,dy\) over the \(y\)’s allowed <em>for that</em> \(x\); state the \(x\)-range</td></tr>
+  <tr><td>“conditional density of \(Y\) given \(X=x\)”</td><td>\(f(x,y)/f_X(x)\), as a function of \(y\), with the \(y\)-range for that \(x\)</td></tr>
+  <tr><td>“are \(X\) and \(Y\) independent?”</td><td>Is the region a rectangle <b>and</b> does \(f\) factor? Non-rectangular region → no</td></tr>
+  <tr><td>“\(E[Y\mid X]\)”, “best predictor of \(Y\) from \(X\)”</td><td>\(\int y\,f_{Y|X}(y|x)\,dy\), then write \(x\to X\)</td></tr>
+  <tr><td>“\(X\sim\ldots\); given \(X=x\), \(Y\sim\ldots\)”</td><td>\(f(x,y)=f_X(x)f_{Y|X}(y|x)\); tower rule for \(E[Y]\); variance formula for \(\operatorname{Var}Y\)</td></tr>
+  <tr><td>“probability \(p\) is itself random / unknown, uniform”</td><td>\(P(\text{event})=\int P(\text{event}\mid p)f(p)\,dp\)</td></tr>
+  <tr><td>“if … happens, start over” / “roll again”</td><td>Condition on the first step; the restart gives back \(E[T]\); solve for \(E[T]\)</td></tr>
+  <tr><td>“\(U=X/Y\)”, “\(XY\)”, “\(U=aX+bY,\ V=\ldots\)”</td><td>Jacobian (or a CDF with a region for a ratio)</td></tr>
+  <tr><td>“total”, “combined”, “\(X+Y\)” with independent pieces</td><td>MGF product if same family; otherwise convolution</td></tr>
+  <tr><td>“expected number of pairs / matches / empty …”</td><td>\(X=\sum I_i\), \(E[X]=\sum P(A_i)\)</td></tr>
+  <tr><td>“variance of the number of …”</td><td>\(\sum \operatorname{Var}I_i+2\sum_{i\lt j}\operatorname{Cov}(I_i,I_j)\); sort pairs into types</td></tr>
+  <tr><td>“\(\operatorname{Var}(X+Y)\) and \(\operatorname{Var}(X-Y)\) given”</td><td>Subtract: \(\operatorname{Cov}=\tfrac14[\operatorname{Var}(X+Y)-\operatorname{Var}(X-Y)]\)</td></tr>
+  <tr><td>“two totals share some days / items”</td><td>Cov = variance of the shared part only</td></tr>
+  <tr><td>“MGF \(e^{\ldots t^2+\ldots t}\)”</td><td>Normal: read off the mean and variance</td></tr>
+  <tr><td>“\(M(t)=0.4+0.6\cdot\frac{\lambda}{\lambda-t}\)”</td><td>Mixture: an atom at 0 plus an exponential part</td></tr>
+  <tr><td>“joint MGF \(M(s,t)\)”</td><td>Marginals: \(M(s,0)\), \(M(0,t)\); independent iff they multiply to \(M(s,t)\); \(E[XY]=\partial_s\partial_tM\) at \(0\)</td></tr>
+  <tr><td>“\(P(T>t)=\ldots\)” given</td><td>\(E[T]=\int_0^\infty P(T>t)\,dt\); density \(=-\frac{d}{dt}P(T>t)\)</td></tr>
+  <tr><td>Hint “\(\int_0^\infty u^ne^{-u}\,du=n!\)”</td><td>An integral \(\int x^ne^{-ax}\,dx\) is coming: it equals \(n!/a^{n+1}\)</td></tr>
+</table>
+</div>
+
+<!-- ============ A ============ -->
+<h2 id="A">A. Function of one random variable <span>\(Y=g(X)\)</span></h2>
+
+<div class="move" id="A1">
+  <h3>A1. The CDF method (works every time)</h3>
+  <p><span class="tag">Cue</span>“Find the CDF/density of \(Y\)”, where \(Y\) is a formula in \(X\).</p>
+  <p><span class="tag">Write first</span>Support: plug the ends of \(X\)’s range into \(g\). Then
+  $$\begin{aligned}F_Y(y)&=P(Y\le y)=P\big(g(X)\le y\big)\\&=P(X\ \text{in some set}),\ \text{found with }F_X.\end{aligned}$$</p>
+  <p><span class="tag">Then</span>\(f_Y(y)=F_Y'(y)\). Write the full answer: \(F_Y=0\) below the support, the formula on it, \(1\) above.</p>
+  <p><span class="tag">Practice</span><a href="final-session-1-solutions.html#p1">S1 #1</a> (decibels) · <a href="final-practice-3.html">Final C #1</a> · <a href="final-practice-4.html">Final D #1</a></p>
+</div>
+
+<div class="move" id="A2">
+  <h3>A2. Solving the inequality: when does it flip?</h3>
+  <p><span class="tag">Rule</span>The sign flips <b>only</b> when you multiply or divide by a negative number, or apply a <b>decreasing</b> function to both sides.</p>
+  <div class="tablewrap"><table class="decoder">
+    <tr><th>Event</th><th>Solved for \(X\)</th><th>Why</th></tr>
+    <tr><td>\(3-2X\le y\)</td><td>\(X\ge \frac{3-y}{2}\)</td><td>divide by \(-2\): flips</td></tr>
+    <tr><td>\(1/X\le y\) (\(X>0\))</td><td>\(X\ge 1/y\)</td><td>\(1/x\) is decreasing: flips</td></tr>
+    <tr><td>\(e^{-X}\le y\)</td><td>\(X\ge -\ln y\)</td><td>take \(\ln\) (keeps), then multiply by \(-1\) (flips)</td></tr>
+    <tr><td>\(-\ln(1-U)\le y\)</td><td>\(U\le 1-e^{-y}\)</td><td>multiply by \(-1\) (flips), take \(e\) (keeps), then subtract from 1 (flips back)</td></tr>
+    <tr><td>\(10\log_{10}X\le y\)</td><td>\(X\le 10^{y/10}\)</td><td>increasing: no flip</td></tr>
+    <tr><td>\(X^2\le y\)</td><td>\(-\sqrt y\le X\le\sqrt y\)</td><td>two-sided: see A3</td></tr>
+  </table></div>
+  <p><span class="tag">Then</span>\(P(X\ge a)=1-F_X(a)\), \(P(X\le a)=F_X(a)\). Shortcut for monotone \(g\): \(f_Y(y)=f_X\big(g^{-1}(y)\big)\left|\frac{d}{dy}g^{-1}(y)\right|\). The absolute value takes care of the flip.</p>
+  <p><span class="tag">Practice</span><a href="skills-inequalities-integrals-exam-1.html">Skills drill</a> · <a href="final-session-3-solutions.html#p3">S3 #3</a></p>
+</div>
+
+<div class="move" id="A3">
+  <h3>A3. \(g\) not one-to-one: \(X^2\), \(|X-1|\), \(\cos\Theta\)</h3>
+  <p><span class="tag">Write first</span>\(P(X^2\le y)=P(-\sqrt y\le X\le\sqrt y)=F_X(\sqrt y)-F_X(-\sqrt y)\). For \(|X-c|\le y\): \(P(c-y\le X\le c+y)\).</p>
+  <p><span class="tag">Then</span>Cut off any part of that interval that falls outside \(X\)’s support. If the cut-off happens for some \(y\) and not others, <b>split into \(y\)-cases</b>. Example: \(X\sim\text{Exp}(1)\), \(Y=|X-1|\). For \(0\lt y\lt1\) the interval \([1-y,1+y]\) fits inside \((0,\infty)\). For \(y>1\) its left end is below 0, so it becomes \([0,1+y]\).</p>
+  <p><span class="tag">Trap</span>Forgetting a case: count how many \(x\)’s map to each \(y\), and wherever that count changes, the formula changes.</p>
+  <p><span class="tag">Practice</span><a href="final-session-2-solutions.html#p5">S2 #5</a> · <a href="final-session-3-solutions.html#p12">S3 #12</a> · <a href="final-practice-5.html">Final E #4</a></p>
+</div>
+
+<div class="move" id="A4">
+  <h3>A4. “Make \(X\) from a uniform \(U\)”</h3>
+  <p><span class="tag">Do</span>Set \(u=F_X(x)\) and solve for \(x\): \(X=F_X^{-1}(U)\). For an exponential with rate \(\lambda\): \(X=-\frac1\lambda\ln(1-U)\). Going the other way, \(F_X(X)\) is uniform.</p>
+  <p><span class="tag">Practice</span><a href="final-session-3-solutions.html#p3">S3 #3</a></p>
+</div>
+
+<div class="move" id="A5">
+  <h3>A5. Discrete \(X\)</h3>
+  <p><span class="tag">Do</span>\(P(Y=y)=\sum_{x:\,g(x)=y}P(X=x)\). Make a two-row table of \(x\) and \(g(x)\), then group equal values.</p>
+</div>
+
+<!-- ============ B ============ -->
+<h2 id="B">B. Joint density toolkit <span>the 44-point problem</span></h2>
+<p class="lede"><b>Step 0, always:</b> sketch the region. Write it in both orders, e.g. \(0\lt x\lt y\lt1\) is “\(0\lt x\lt1,\ x\lt y\lt1\)” and also “\(0\lt y\lt1,\ 0\lt x\lt y\)”. Every part below uses one of these two descriptions. See the <a href="#limits">limits recipe</a>.</p>
+
+<div class="move" id="B1">
+  <h3>B1. Find \(c\)</h3>
+  <p><span class="tag">Do</span>\(\iint_{\text{region}} f\,dA=1\). Pick the order that leaves the easiest inner integral, which is often the variable the density is simplest in.</p>
+</div>
+
+<div class="move" id="B2">
+  <h3>B2. Marginal density</h3>
+  <p><span class="tag">Write first</span>\(f_X(x)=\int f(x,y)\,dy\), with \(y\) running across the region <b>at this fixed \(x\)</b>, so the limits can involve \(x\). Then state “for \(a\lt x\lt b\)” using numbers only.</p>
+  <p><span class="tag">Trap</span>A \(y\) left in \(f_X\), or no range given. Check: \(\int f_X=1\).</p>
+</div>
+
+<div class="move" id="B3">
+  <h3>B3. Conditional density</h3>
+  <p><span class="tag">Write first</span>\(f_{Y|X}(y\mid x)=\dfrac{f(x,y)}{f_X(x)}\) for \(y\) in the slice at \(x\). Treat \(x\) as a constant.</p>
+  <p><span class="tag">Then</span>\(P(Y\le a\mid X=x)=\int f_{Y|X}\,dy\). \(E[Y\mid X=x]=\int y\,f_{Y|X}(y\mid x)\,dy\). Then replace \(x\) with \(X\) to get the random variable \(E[Y\mid X]\), which is also the best (MSE) predictor of \(Y\) from \(X\).</p>
+  <p><span class="tag">Quick win</span>If \(f(x,y)\) does not depend on \(y\) on the slice, then \(Y\) given \(X=x\) is uniform on the slice.</p>
+  <p><span class="tag">Practice</span><a href="final-session-1-solutions.html#p2">S1 #2</a> · <a href="final-session-3-solutions.html#p10">S3 #10</a> · <a href="final-practice-5.html">Final E #2</a></p>
+</div>
+
+<div class="move" id="B4">
+  <h3>B4. Independent?</h3>
+  <p><span class="tag">Two checks</span>(1) The support is a rectangle (product set), possibly infinite. (2) \(f(x,y)=g(x)h(y)\) on it. Both must hold.</p>
+  <p><span class="tag">Fast no</span>A region like \(x\lt y\), \(|x|\lt y\) or \(y\lt 1-x^2\) means not independent, even if the formula factors (for example \(2e^{-x-y}\) on \(0\lt x\lt y\)). To prove it, find a point where \(f_X(x)f_Y(y)>0\) but \(f(x,y)=0\).</p>
+  <p><span class="tag">Practice</span><a href="final-session-2-solutions.html#p10">S2 #10</a></p>
+</div>
+
+<div class="move" id="B5">
+  <h3>B5. Probabilities and expectations</h3>
+  <p><span class="tag">Probability</span>\(P\big((X,Y)\in A\big)=\iint_{A\,\cap\,\text{support}}f\). Sketch both the event line (e.g. \(y=2x\) or \(x+y=1\)) and the support, and shade where both hold. If the shaded piece’s boundary changes partway, split the integral. Often the complement is the smaller piece.</p>
+  <p><span class="tag">Expectation</span>\(E[g(X,Y)]=\iint g(x,y)f(x,y)\,dA\). For \(\operatorname{Cov}\): \(E[XY]-E[X]E[Y]\), with \(E[X]\) taken from the marginal (or directly as \(\iint xf\)).</p>
+  <p><span class="tag">Practice</span><a href="final-session-2-solutions.html#p1">S2 #1</a> · <a href="final-session-2-solutions.html#p2">S2 #2</a> · <a href="final-session-3-solutions.html#p2">S3 #2</a> · <a href="final-practice-1.html">Final A #2</a> · <a href="final-practice-4.html">Final D #3</a></p>
+</div>
+
+<div class="move" id="B6">
+  <h3>B6. Exponentials on infinite regions</h3>
+  <p><span class="tag">Do</span>Use \(\int_0^\infty x^ne^{-ax}\,dx=\dfrac{n!}{a^{n+1}}\) and \(\int_c^\infty e^{-ax}dx=\dfrac{e^{-ac}}a\). In \(e^{-x(1+y)}\)-type densities, integrate over \(x\) first, treating \(a=1+y\) as the rate.</p>
+  <p><span class="tag">Practice</span><a href="final-practice-3.html">Final C #2</a> · sample final #2</p>
+</div>
+
+<div class="move" id="B7">
+  <h3>B7. Joint CDF given</h3>
+  <p><span class="tag">Do</span>Density: \(f=\dfrac{\partial^2F}{\partial x\,\partial y}\). Marginal CDF: \(F_X(x)=F(x,\text{top of }y\text{'s range})\). Rectangle: \(P(a\lt X\le b,\ c\lt Y\le d)=F(b,d)-F(a,d)-F(b,c)+F(a,c)\).</p>
+  <p><span class="tag">Practice</span><a href="final-session-1-solutions.html#p11">S1 #11</a></p>
+</div>
+
+<!-- ============ C ============ -->
+<h2 id="C">C. Joint PMF (table or formula)</h2>
+<div class="move">
+  <h3>C1. The table moves</h3>
+  <p><span class="tag">Do</span>Add a total column and a total row: these are the marginals. Unknown cells: use “everything sums to 1” plus whatever the stem tells you (a marginal, a conditional, \(E[X]\)).</p>
+  <p><span class="tag">Conditional</span>\(P(Y=y\mid X=x)=\) cell ÷ row total. <span class="tag">Independent?</span>Every cell must equal row total × column total. A single cell that fails (a 0 cell is the quickest to find) means no.</p>
+  <p><span class="tag">Formula PMF</span>E.g. \(p(x,y)=\frac{x+y}{21}\): write it out as a table; for small grids that’s faster than algebra.</p>
+  <p><span class="tag">Practice</span><a href="final-session-1-solutions.html#p6">S1 #6</a> · <a href="final-session-2-solutions.html#p6">S2 #6</a> · <a href="final-practice-3.html">Final C #3</a></p>
+</div>
+
+<!-- ============ D ============ -->
+<h2 id="D">D. Two-variable Jacobian <span>\(U,V\) from \(X,Y\)</span></h2>
+<div class="move">
+  <h3>D1. The six-line recipe</h3>
+  <ol class="steps">
+    <li>Write \(U=\ldots\), \(V=\ldots\). If only \(U\) is asked for, <b>choose</b> \(V\) (usually \(V=X\) or \(V=Y\)), whichever makes step 2 easy.</li>
+    <li><b>Invert:</b> \(x=x(u,v)\), \(y=y(u,v)\).</li>
+    <li>\(J=\det\begin{pmatrix}\partial x/\partial u&\partial x/\partial v\\ \partial y/\partial u&\partial y/\partial v\end{pmatrix}\), or \(J=1/\det\dfrac{\partial(u,v)}{\partial(x,y)}\).</li>
+    <li>\(f_{U,V}(u,v)=f_{X,Y}\big(x(u,v),y(u,v)\big)\,|J|\).</li>
+    <li><b>Map the region:</b> substitute \(x(u,v)\), \(y(u,v)\) into every inequality of the old support, rewrite them as limits on \(v\) for a fixed \(u\), and sketch.</li>
+    <li>Marginal: \(f_U(u)=\int f_{U,V}\,dv\) over those limits. Cases appear where a limit changes.</li>
+  </ol>
+  <div class="tablewrap"><table class="decoder">
+    <tr><th>Want</th><th>Choose</th><th>Inverse and \(|J|\)</th></tr>
+    <tr><td>\(U=X/Y\)</td><td>\(V=Y\)</td><td>\(x=uv,\ y=v,\ |J|=|v|\)</td></tr>
+    <tr><td>\(U=XY\)</td><td>\(V=X\)</td><td>\(x=v,\ y=u/v,\ |J|=1/|v|\)</td></tr>
+    <tr><td>\(U=X+Y\)</td><td>\(V=X\)</td><td>\(x=v,\ y=u-v,\ |J|=1\) (this is convolution)</td></tr>
+    <tr><td>\(U=aX+bY,\ V=cX+dY\)</td><td>given</td><td>\(|J|=1/|ad-bc|\)</td></tr>
+    <tr><td>\(U=X+Y,\ V=X/(X+Y)\)</td><td>given</td><td>\(x=uv,\ y=u(1-v),\ |J|=u\)</td></tr>
+  </table></div>
+  <p><span class="tag">Trap</span>Skipping step 5. The new support is part of the answer; for \(U=2X+Y\), \(V=X+Y\) on the unit square it is a parallelogram, not a square.</p>
+  <p><span class="tag">Practice</span><a href="final-session-1-solutions.html#p9">S1 #9</a> · <a href="final-session-3-solutions.html#p7">S3 #7</a> · <a href="final-practice-4.html">Final D #4</a> · <a href="final-practice-5.html">Final E #1</a></p>
+</div>
+
+<!-- ============ E ============ -->
+<h2 id="E">E. Sums \(S=X+Y\)</h2>
+<div class="move" id="E1">
+  <h3>E1. Independent, same family: multiply MGFs</h3>
+  <p><span class="tag">Do</span>\(M_S(t)=M_X(t)M_Y(t)\), then recognise the result. Normal + normal: means add, variances add. Poisson\((\lambda)\)+Poisson\((\mu)\) = Poisson\((\lambda+\mu)\). Bin\((n,p)\)+Bin\((m,p)\) = Bin\((n+m,p)\). For \(aX+bY\) with independent normals: \(N(a\mu_X+b\mu_Y,\ a^2\sigma_X^2+b^2\sigma_Y^2)\).</p>
+  <p><span class="tag">Practice</span><a href="final-session-1-solutions.html#p4">S1 #4</a> · <a href="final-session-3-solutions.html#p5">S3 #5</a></p>
+</div>
+<div class="move" id="E2">
+  <h3>E2. Continuous, independent, different shapes: convolution</h3>
+  <p><span class="tag">Write first</span>\(f_S(s)=\int f_X(x)\,f_Y(s-x)\,dx\), where \(x\) must satisfy <b>both</b> “\(x\) in \(X\)’s support” and “\(s-x\) in \(Y\)’s support”.</p>
+  <p><span class="tag">Then</span>Turn the second condition into bounds on \(x\) (e.g. \(0\lt s-x\lt1\iff s-1\lt x\lt s\)), so the limits are \(\max(\text{lower bounds})\) to \(\min(\text{upper bounds})\). Each time the max or min switches, start a new case in \(s\). For two uniforms on intervals, expect 2–3 cases.</p>
+  <p><span class="tag">Practice</span><a href="final-session-2-solutions.html#p8">S2 #8</a> · <a href="final-practice-5.html">Final E #1</a></p>
+</div>
+<div class="move" id="E3">
+  <h3>E3. Discrete sum</h3>
+  <p><span class="tag">Do</span>\(P(S=k)=\sum_i P(X=i)P(Y=k-i)\), where \(i\) runs over values with both \(i\) and \(k-i\) possible. For tiny supports, make a grid and add along the anti-diagonals.</p>
+  <p><span class="tag">Practice</span><a href="final-session-1-solutions.html#p10">S1 #10</a> · <a href="final-session-3-solutions.html#p9">S3 #9</a></p>
+</div>
+<div class="move" id="E4">
+  <h3>E4. Dependent, joint density given</h3>
+  <p><span class="tag">Do</span>\(f_S(s)=\int f(x,s-x)\,dx\), with limits from the region. You can also use the CDF: \(P(X+Y\le s)\) = the region below the line \(x+y=s\).</p>
+</div>
+
+<!-- ============ F ============ -->
+<h2 id="F">F. Counting with indicators <span>“expected number of…”</span></h2>
+<div class="move">
+  <h3>F1. Mean and variance of a count</h3>
+  <p><span class="tag">Write first</span>“Let \(I_i=1\) if [thing \(i\) happens]. Then \(X=\sum_i I_i\) and \(E[X]=\sum_i P(A_i)\).” Things that look symmetric usually are, so \(E[X]=n\cdot P(A_1)\).</p>
+  <p><span class="tag">Variance</span>$$\begin{aligned}\operatorname{Var}X&=\sum_i p_i(1-p_i)\\&\quad+2\sum_{i\lt j}\big[P(A_iA_j)-p_ip_j\big]\end{aligned}$$ Sort the pairs \((i,j)\) into types (e.g. share a person / share nothing), count each type, and compute \(P(A_iA_j)\) once per type. Pairs that share nothing are often independent, with covariance 0.</p>
+  <p><span class="tag">Trap</span>Ordered vs unordered pairs: \(2\sum_{i\lt j}=\sum_{i\ne j}\).</p>
+  <p><span class="tag">Practice</span><a href="final-session-1-solutions.html#p3">S1 #3</a> · <a href="final-session-2-solutions.html#p9">S2 #9</a> · <a href="final-session-3-solutions.html#p4">S3 #4</a> · <a href="final-practice-1.html">Final A #4</a></p>
+</div>
+
+<!-- ============ G ============ -->
+<h2 id="G">G. Variance and covariance algebra</h2>
+<div class="move">
+  <h3>G1. Expand like a product</h3>
+  <p><span class="tag">Formulas</span>
+  $$\begin{aligned}&\operatorname{Var}(aX+bY+c)\\&\quad=a^2\operatorname{Var}X+b^2\operatorname{Var}Y+2ab\operatorname{Cov}(X,Y)\\[4pt] &\operatorname{Cov}(aX+bY,\ cX+dY)\\&\quad=ac\operatorname{Var}X+bd\operatorname{Var}Y+(ad+bc)\operatorname{Cov}(X,Y)\\[4pt] &\rho=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}\end{aligned}$$</p>
+  <p><span class="tag">Given \(\operatorname{Var}(X\pm Y)\)</span>Subtract: \(\operatorname{Cov}=\frac14[\operatorname{Var}(X+Y)-\operatorname{Var}(X-Y)]\). Add: \(\operatorname{Var}X+\operatorname{Var}Y=\frac12[\operatorname{Var}(X+Y)+\operatorname{Var}(X-Y)]\).</p>
+  <p><span class="tag">Overlapping totals</span>If \(A=\) days 1–5 and \(B=\) days 3–7 of iid sales, then \(\operatorname{Cov}(A,B)=\operatorname{Var}(\text{days }3\text{–}5)=3\sigma^2\). Only the shared terms count.</p>
+  <p><span class="tag">Sample mean</span>\(\operatorname{Var}\bar X=\sigma^2/n\). A difference of two independent means: the variances add.</p>
+  <p><span class="tag">Normal pairs</span>Linear combinations of independent normals are jointly normal, and then \(\operatorname{Cov}=0\iff\) independent (e.g. \(\frac{3X+4Y}5\) and \(\frac{4X-3Y}5\)).</p>
+  <p><span class="tag">Practice</span><a href="final-session-1-solutions.html#p8">S1 #8</a> · <a href="final-session-1-solutions.html#p12">S1 #12</a> · <a href="final-session-2-solutions.html#p7">S2 #7</a> · <a href="final-session-2-solutions.html#p11">S2 #11</a></p>
+</div>
+
+<!-- ============ H ============ -->
+<h2 id="H">H. Conditioning <span>two stages, random parameters, restarts</span></h2>
+<div class="move" id="H1">
+  <h3>H1. “\(X\) is …; given \(X=x\), \(Y\) is …”</h3>
+  <p><span class="tag">Write first</span>\(f(x,y)=f_X(x)\,f_{Y|X}(y\mid x)\), and sketch the region it lives on (e.g. \(x/2\lt y\lt x\)).</p>
+  <p><span class="tag">Mean, variance</span>$$\begin{aligned}E[Y]&=E\big[E[Y\mid X]\big]\\ \operatorname{Var}Y&=E\big[\operatorname{Var}(Y\mid X)\big]+\operatorname{Var}\big(E[Y\mid X]\big)\end{aligned}$$ For “\(Y\mid X\sim\) Unif\((a(X),b(X))\)”: \(E[Y\mid X]=\frac{a+b}2\), \(\operatorname{Var}(Y\mid X)=\frac{(b-a)^2}{12}\).</p>
+  <p><span class="tag">Covariance</span>\(E[XY]=E\big[X\,E[Y\mid X]\big]\), so no double integral is needed.</p>
+  <p><span class="tag">Marginal of \(Y\)</span>\(f_Y(y)=\int f(x,y)\,dx\) over the \(x\)’s allowed for that \(y\) (read them off the sketch).</p>
+  <p><span class="tag">Practice</span><a href="final-session-1-solutions.html#p5">S1 #5</a> · <a href="final-practice-5.html">Final E #3</a></p>
+</div>
+<div class="move" id="H2">
+  <h3>H2. A random parameter</h3>
+  <p><span class="tag">Do</span>\(P(\text{event})=\int P(\text{event}\mid p)\,f(p)\,dp\) (law of total probability with a density). Mean and variance: same tower and variance formulas, with \(p\) in the role of \(X\).</p>
+  <p><span class="tag">Posterior</span>\(f(p\mid\text{data})\propto P(\text{data}\mid p)\,f(p)\); then normalise.</p>
+  <p><span class="tag">Practice</span><a href="final-session-3-solutions.html#p8">S3 #8</a> · <a href="final-practice-1.html">Final A #6</a></p>
+</div>
+<div class="move" id="H3">
+  <h3>H3. A game that restarts</h3>
+  <p><span class="tag">Do</span>Condition on the first step: \(E[T]=\sum_k P(\text{first}=k)\big(\text{cost of step}+E[\text{rest}\mid k]\big)\). A restart brings back the same \(E[T]\), so you get an equation like \(E[T]=a+b\,E[T]\); solve it.</p>
+  <p><span class="tag">Practice</span><a href="final-session-2-solutions.html#p3">S2 #3</a></p>
+</div>
+<div class="move" id="H4">
+  <h3>H4. A random number of things</h3>
+  <p><span class="tag">Do</span>For \(S=\sum_{i=1}^N X_i\) (with \(N\) independent of the iid \(X_i\)): \(E[S]=E[N]\,E[X]\), \(\operatorname{Var}S=E[N]\operatorname{Var}X+(E[X])^2\operatorname{Var}N\), \(M_S(t)=E\big[M_X(t)^N\big]\). In general, condition on \(N\) first and use the tower rule.</p>
+  <p><span class="tag">Practice</span><a href="final-session-3-solutions.html#p1">S3 #1</a> · <a href="final-practice-1.html">Final A #5</a></p>
+</div>
+<div class="move" id="H5">
+  <h3>H5. Two types mixed together</h3>
+  <p><span class="tag">Do</span>Density or PMF \(=p\cdot(\text{type 1})+(1-p)\cdot(\text{type 2})\). For “which type, given what we saw”, use Bayes with densities in place of probabilities. An atom (e.g. \(P(W=0)=0.4\)) is a mixture of a point mass and a continuous part.</p>
+  <p><span class="tag">Practice</span><a href="final-session-2-solutions.html#p12">S2 #12</a> · <a href="final-session-1-solutions.html#p7">S1 #7</a></p>
+</div>
+
+<!-- ============ I ============ -->
+<h2 id="I">I. MGFs <span>one variable and joint</span></h2>
+<div class="move" id="I1">
+  <h3>I1. Moments</h3>
+  <p><span class="tag">Do</span>\(E[X]=M'(0)\), \(E[X^2]=M''(0)\). Faster for exponential-type MGFs: let \(K=\ln M\); then \(K'(0)=E[X]\) and \(K''(0)=\operatorname{Var}X\).</p>
+</div>
+<div class="move" id="I2">
+  <h3>I2. Recognise the distribution</h3>
+  <div class="tablewrap"><table class="decoder">
+    <tr><th>MGF looks like</th><th>Distribution</th></tr>
+    <tr><td>\(e^{\mu t+\sigma^2t^2/2}\)</td><td>\(N(\mu,\sigma^2)\)</td></tr>
+    <tr><td>\(e^{\lambda(e^t-1)}\)</td><td>Poisson\((\lambda)\)</td></tr>
+    <tr><td>\((1-p+pe^t)^n\), e.g. \(\big(\frac{3+e^t}4\big)^6\)</td><td>Bin\((n,p)\), here \(n=6,\ p=\frac14\)</td></tr>
+    <tr><td>\(\frac{\lambda}{\lambda-t}\), e.g. \(\frac1{1-2t}\)</td><td>Exp, rate \(\lambda\) (here rate \(\tfrac12\), mean 2)</td></tr>
+    <tr><td>\(\frac{e^{bt}-e^{at}}{(b-a)t}\)</td><td>Unif\((a,b)\)</td></tr>
+    <tr><td>\(\sum_k p_ke^{kt}\)</td><td>Discrete: \(P(X=k)=p_k\)</td></tr>
+    <tr><td>\(p+(1-p)\cdot(\text{known MGF})\)</td><td>Mixture: atom at 0 with probability \(p\)</td></tr>
+  </table></div>
+  <p class="small">Uniqueness: same MGF ⇒ same distribution. That is the whole argument for “show that … is normal/uniform”.</p>
+</div>
+<div class="move" id="I3">
+  <h3>I3. Linear transforms and sums</h3>
+  <p><span class="tag">Do</span>\(M_{aX+b}(t)=e^{bt}M_X(at)\). Independent: \(M_{X+Y}=M_XM_Y\) and \(M_{aX+bY+c}(t)=e^{ct}M_X(at)M_Y(bt)\).</p>
+  <p><span class="tag">Trap</span>\(M_{2X}(t)=M_X(2t)\), not \(2M_X(t)\); and \(M_{X-Y}(t)=M_X(t)M_Y(-t)\).</p>
+  <p><span class="tag">Practice</span><a href="final-session-3-solutions.html#p11">S3 #11</a> · <a href="final-practice-3.html">Final C #4</a> · <a href="final-practice-4.html">Final D #2</a> · sample final #3</p>
+</div>
+<div class="move" id="I4">
+  <h3>I4. Joint MGF \(M(s,t)=E[e^{sX+tY}]\)</h3>
+  <ul>
+    <li>Marginals: \(M_X(s)=M(s,0)\), \(M_Y(t)=M(0,t)\).</li>
+    <li>Independent \(\iff M(s,t)=M(s,0)\,M(0,t)\) for all \(s,t\).</li>
+    <li>\(E[XY]=\dfrac{\partial^2M}{\partial s\,\partial t}\Big|_{(0,0)}\); then \(\operatorname{Cov}=E[XY]-E[X]E[Y]\). With \(K=\ln M\): \(\operatorname{Cov}=\partial_s\partial_tK(0,0)\).</li>
+    <li>\(M_{aX+bY}(t)=M(at,bt)\).</li>
+    <li>\(U=aX+bY,\ V=cX+dY\) with \(X,Y\) independent: \(M_{U,V}(s,t)=M_X(as+ct)\,M_Y(bs+dt)\). Factor it to test whether \(U\) and \(V\) are independent.</li>
+  </ul>
+  <p><span class="tag">Practice</span><a href="final-session-2-solutions.html#p4">S2 #4</a> · <a href="final-practice-1.html">Final A #3</a> · <a href="final-practice-3.html">Final C #4</a></p>
+</div>
+
+<h2 id="J">J. Only the tail is given <span>\(P(X>t)\)</span></h2>
+<div class="move">
+  <p><span class="tag">Do</span>For \(X\ge0\): \(E[X]=\int_0^\infty P(X>t)\,dt\) and \(E[X^2]=\int_0^\infty 2t\,P(X>t)\,dt\). The density is \(f=-\frac{d}{dt}P(X>t)\). Discrete: \(E[X]=\sum_{k\ge1}P(X\ge k)\). Conditional survival: \(P(X>s+t\mid X>s)=\frac{P(X>s+t)}{P(X>s)}\).</p>
+  <p><span class="tag">Practice</span><a href="final-session-3-solutions.html#p6">S3 #6</a></p>
+</div>
+
+<!-- ============ limits ============ -->
+<h2 id="limits">Recipe: setting integration limits <span>for every double integral</span></h2>
+<section class="sheet">
+  <ol class="steps">
+    <li><b>List every inequality:</b> the support’s and the event’s (e.g. \(0\lt x\lt y\lt1\) and \(y>2x\)).</li>
+    <li><b>Sketch</b> the boundary lines and shade where all of them hold.</li>
+    <li><b>Pick the outer variable.</b> Its limits are numbers: the shadow of the shaded region on that axis.</li>
+    <li><b>Fix the outer value and slide a line across.</b> The inner limits are where the line enters and leaves the shaded region, which can depend on the outer variable.</li>
+    <li><b>If the entry or exit curve changes partway, split</b> into two integrals at that value (or switch the order so it doesn’t change).</li>
+    <li><b>Check</b>: with \(f\equiv1\) the integral should equal the area you see.</li>
+  </ol>
+  <p class="label">Reference regions</p>
+  <div class="tablewrap"><table class="decoder">
+    <tr><th>Region</th><th>\(dy\,dx\) (outer \(x\))</th><th>\(dx\,dy\) (outer \(y\))</th></tr>
+    <tr><td>\(0\lt x\lt y\lt1\)</td><td>\(\int_0^1\int_x^1\)</td><td>\(\int_0^1\int_0^y\)</td></tr>
+    <tr><td>\(0\lt y\lt x\lt\infty\)</td><td>\(\int_0^\infty\int_0^x\)</td><td>\(\int_0^\infty\int_y^\infty\)</td></tr>
+    <tr><td>\(|x|\lt y\)</td><td>\(\int_{-\infty}^{\infty}\int_{|x|}^\infty\)</td><td>\(\int_0^\infty\int_{-y}^{y}\)</td></tr>
+    <tr><td>\(0\lt y\lt1-x^2\)</td><td>\(\int_{-1}^1\int_0^{1-x^2}\)</td><td>\(\int_0^1\int_{-\sqrt{1-y}}^{\sqrt{1-y}}\)</td></tr>
+    <tr><td>\(x^2\lt y\lt1,\ 0\lt x\lt1\)</td><td>\(\int_0^1\int_{x^2}^1\)</td><td>\(\int_0^1\int_0^{\sqrt y}\)</td></tr>
+    <tr><td>\(0\lt y\lt2x,\ 0\lt x\lt1\)</td><td>\(\int_0^1\int_0^{2x}\)</td><td>\(\int_0^2\int_{y/2}^1\)</td></tr>
+  </table></div>
+  <p>More practice: the <a href="skills-inequalities-integrals-review.html">skills review</a> and its <a href="skills-inequalities-integrals-exam-1.html">drill</a>.</p>
+</section>
+
+<!-- ============ facts ============ -->
+<h2 id="facts">Facts to have on your formula sheet</h2>
+<div class="tablewrap">
+<table class="facts">
+  <tr><th>Distribution</th><th>PMF / density</th><th>Mean</th><th>Variance</th><th>MGF</th></tr>
+  <tr><td>Bernoulli\((p)\)</td><td>\(P(1)=p\)</td><td>\(p\)</td><td>\(p(1-p)\)</td><td>\(1-p+pe^t\)</td></tr>
+  <tr><td>Bin\((n,p)\)</td><td>\(\binom nkp^k(1-p)^{n-k}\)</td><td>\(np\)</td><td>\(np(1-p)\)</td><td>\((1-p+pe^t)^n\)</td></tr>
+  <tr><td>Poisson\((\lambda)\)</td><td>\(e^{-\lambda}\lambda^k/k!\)</td><td>\(\lambda\)</td><td>\(\lambda\)</td><td>\(e^{\lambda(e^t-1)}\)</td></tr>
+  <tr><td>Geometric\((p)\), \(k\ge1\)</td><td>\((1-p)^{k-1}p\)</td><td>\(1/p\)</td><td>\((1-p)/p^2\)</td><td>\(\frac{pe^t}{1-(1-p)e^t}\)</td></tr>
+  <tr><td>Unif\((a,b)\)</td><td>\(\frac1{b-a}\)</td><td>\(\frac{a+b}2\)</td><td>\(\frac{(b-a)^2}{12}\)</td><td>\(\frac{e^{bt}-e^{at}}{(b-a)t}\)</td></tr>
+  <tr><td>Exp\((\lambda)\)</td><td>\(\lambda e^{-\lambda x}\)</td><td>\(1/\lambda\)</td><td>\(1/\lambda^2\)</td><td>\(\frac\lambda{\lambda-t},\ t\lt\lambda\)</td></tr>
+  <tr><td>\(N(\mu,\sigma^2)\)</td><td>\(\frac1{\sqrt{2\pi}\sigma}e^{-(x-\mu)^2/2\sigma^2}\)</td><td>\(\mu\)</td><td>\(\sigma^2\)</td><td>\(e^{\mu t+\sigma^2t^2/2}\)</td></tr>
+</table>
+</div>
+<section class="sheet">
+  <ul>
+    <li>\(\int_0^\infty x^ne^{-ax}dx=n!/a^{n+1}\) &nbsp;·&nbsp; \(\int_0^1x^n\,dx=\frac1{n+1}\) &nbsp;·&nbsp; \(P(X>t)=e^{-\lambda t}\) for Exp\((\lambda)\).</li>
+    <li>Conditional: \(f_{Y|X}=f/f_X\); tower: \(E[Y]=E[E[Y|X]]\); \(\operatorname{Var}Y=E[\operatorname{Var}(Y|X)]+\operatorname{Var}(E[Y|X])\).</li>
+    <li>Jacobian: \(f_{U,V}=f_{X,Y}(x(u,v),y(u,v))\,|J|\). Convolution: \(f_{X+Y}(s)=\int f_X(x)f_Y(s-x)\,dx\).</li>
+    <li>\(\operatorname{Var}(aX+bY)=a^2\operatorname{Var}X+b^2\operatorname{Var}Y+2ab\operatorname{Cov}\); \(\rho=\operatorname{Cov}/(\sigma_X\sigma_Y)\).</li>
+    <li>MGF: \(M_{aX+b}(t)=e^{bt}M_X(at)\); joint: \(M(s,0)\), \(M(0,t)\), \(\partial_s\partial_tM(0,0)=E[XY]\).</li>
+    <li>Standardise: \(P(X\le x)=\Phi\big(\frac{x-\mu}\sigma\big)\), \(\Phi(-z)=1-\Phi(z)\).</li>
+  </ul>
+</section>
+
+<!-- ============ traps ============ -->
+<h2 id="traps">Traps that cost points</h2>
+<section class="sheet">
+  <ul>
+    <li><b>Ranges:</b> a marginal with no range stated, or with the other variable still in it; a CDF for \(Y\) with no “0 below / 1 above”.</li>
+    <li><b>Conditional density</b> that doesn’t integrate to 1 over its slice (check it). Its range is for \(y\), with \(x\) fixed.</li>
+    <li><b>Independence</b> claimed from a formula that factors on a non-rectangular region.</li>
+    <li><b>Inequality</b> not flipped after dividing by a negative or applying \(1/x\), \(e^{-x}\), \(-\ln\).</li>
+    <li><b>Jacobian:</b> missing absolute value, or the new region never worked out.</li>
+    <li><b>Convolution:</b> one formula for all \(s\) when the limits change partway.</li>
+    <li><b>Variance:</b> \(\operatorname{Var}(X-Y)=\operatorname{Var}X+\operatorname{Var}Y-2\operatorname{Cov}\): the variances still <b>add</b>. \(\operatorname{Var}(3X)=9\operatorname{Var}X\).</li>
+    <li>\(E[XY]=E[X]E[Y]\) only if they are uncorrelated (e.g. independent); \(E[g(X)]\ne g(E[X])\) in general.</li>
+    <li><b>MGF:</b> \(M_{2X}(t)=M_X(2t)\); \(M_{-Y}(t)=M_Y(-t)\); check \(M(0)=1\).</li>
+    <li><b>Indicators:</b> forgetting the covariance terms in the variance, or counting ordered pairs twice.</li>
+  </ul>
+</section>
+
+<footer>
+  <a href="index.html">← All exams</a> · Worked walkthroughs: <a href="final-session-1-solutions.html">Session 1</a> · <a href="final-session-2-solutions.html">Session 2</a> · <a href="final-session-3-solutions.html">Session 3</a>
+</footer>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>
