@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STA 9715 · Final practice I</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Final Practice Exam I</h1>
+  <p>4 problems, 100 points, at the level of the professor's sample final, on the in-scope topics the sample does not test.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Closed book and closed notes. A calculator is allowed (no phones or tablets), plus two formula sheets (letter size, front and back), as on the real final.</li>
+    <li>Time limit: 2 hours. The total is 100 points.</li>
+    <li>Show all necessary work and justify your answers. State where each density is positive. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+    <li>Some standard normal values are below; you will not need all of them.</li>
+  </ul>
+  <span class="label">Standard normal CDF</span>
+  <div class="tablewrap">
+  <table>
+    <tr><th>z</th><td>0.50</td><td>1.00</td><td>1.50</td><td>2.00</td></tr>
+    <tr><th>Φ(z)</th><td>0.6915</td><td>0.8413</td><td>0.9332</td><td>0.9772</td></tr>
+  </table>
+  </div>
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">25 points</span>
+  <p>\(X\) and \(Y\) have joint CDF \(F(x,y)=x^2y+xy^2-x^2y^2\) for \(0\le x\le1,\ 0\le y\le1\).</p>
+  <ol>
+    <li>Find the marginal CDFs \(F_X\) and \(F_Y\), and identify the marginal distributions.</li>
+    <li>Find the joint density. Compute \(P(X\le\frac12,\ Y\le\frac12)\), and use it to decide whether \(X\) and \(Y\) are independent.</li>
+    <li>Find \(\text{Cov}(X,Y)\) and \(\rho(X,Y)\).</li>
+    <li>Find \(\text{Var}(X+Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Let the other variable go to its top value: \(F_X(x)=F(x,1)=x^2+x-x^2=x\) and \(F_Y(y)=F(1,y)=y+y^2-y^2=y\). Both are uniform on \((0,1)\).</p>
+    <p>(b) \(f=\dfrac{\partial^2F}{\partial x\,\partial y}=\dfrac{\partial}{\partial x}\left(x^2+2xy-2x^2y\right)=2x+2y-4xy\) on the unit square. (It is \(\ge0\), since it equals \(2x(1-y)+2y(1-x)\).) \(F(\frac12,\frac12)=\frac18+\frac18-\frac1{16}=\frac3{16}\), but \(F_X(\frac12)F_Y(\frac12)=\frac14\). Not independent.</p>
+    <p>(c) \(E[XY]=\int_0^1\int_0^1xy(2x+2y-4xy)\,dx\,dy=2\cdot\frac13\cdot\frac12+2\cdot\frac12\cdot\frac13-4\cdot\frac13\cdot\frac13=\frac23-\frac49=\frac29\). \(\text{Cov}=\frac29-\frac12\cdot\frac12=-\frac1{36}\). Each variance is \(\frac1{12}\), so \(\rho=\dfrac{-1/36}{1/12}=-\dfrac13\).</p>
+    <p>(d) \(\frac1{12}+\frac1{12}+2\left(-\frac1{36}\right)=\frac16-\frac1{18}=\frac19\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">25 points</span>
+  <p>\(X\) is uniform on \((-1,1)\). Let \(Y=e^X\) and \(W=e^{|X|}\).</p>
+  <ol>
+    <li>Find the density of \(Y\), including where it is positive.</li>
+    <li>Find \(E[Y]\) twice: from your density, and directly from the density of \(X\).</li>
+    <li>Find the density of \(W\).</li>
+    <li>Compute \(P(W>2)\). Show that \(\text{Cov}(X,W)=0\). Are \(X\) and \(W\) independent?</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(Y\in(e^{-1},e)\). \(e^x\) is increasing, so \(F_Y(y)=P(X\le\ln y)=\dfrac{\ln y+1}2\), and \(f_Y(y)=\dfrac1{2y}\) for \(e^{-1}\lt y\lt e\), 0 otherwise.</p>
+    <p>(b) \(\int_{1/e}^ey\cdot\frac1{2y}dy=\frac{e-e^{-1}}2\approx1.1752\). Directly: \(\int_{-1}^1e^x\cdot\frac12dx=\frac{e-e^{-1}}2\). ✓</p>
+    <p>(c) \(W\in(1,e)\). \(e^{|X|}\le w\iff|X|\le\ln w\iff-\ln w\le X\le\ln w\), so \(F_W(w)=\dfrac{2\ln w}2=\ln w\), and \(f_W(w)=\dfrac1w\) for \(1\lt w\lt e\).</p>
+    <p>(d) \(P(W>2)=1-\ln2\approx0.3069\). \(E[X]=0\) and \(E[XW]=\int_{-1}^1xe^{|x|}\frac12dx=0\) (odd integrand), so \(\text{Cov}=0\). Not independent: \(W\) is a function of \(X\). For example \(P(W>2,\ |X|\lt\frac12)=0\ne P(W>2)P(|X|\lt\frac12)\). Zero covariance does not imply independence.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">25 points</span>
+  <p>A signal arrives at time \(X\) with density \(e^{-x}\), \(x>0\). The clock that records it is off by \(Y\), uniform on \((-1,1)\), independent of \(X\). The recorded time is \(Z=X+Y\).</p>
+  <ol>
+    <li>Find the density of \(Z\) for every real \(z\).</li>
+    <li>Compute \(P(Z\lt0)\), the chance the recorded time is negative.</li>
+    <li>Compute \(P(Z>2)\).</li>
+    <li>Find the MGF of \(Z\), and find \(E[Z]\) and \(\text{Var}(Z)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(f_Z(z)=\int f_X(x)f_Y(z-x)dx=\frac12\int e^{-x}dx\) over \(x>0\) and \(-1\lt z-x\lt1\), i.e. \(\max(0,z-1)\lt x\lt z+1\). If \(z\le-1\): empty, \(f_Z=0\). If \(-1\lt z\le1\): \(\frac12\int_0^{z+1}e^{-x}dx=\frac12\left(1-e^{-(z+1)}\right)\). If \(z>1\): \(\frac12\int_{z-1}^{z+1}e^{-x}dx=\frac12\left(e^{-(z-1)}-e^{-(z+1)}\right)\).</p>
+    <p>(b) \(\int_{-1}^0\frac12\left(1-e^{-(z+1)}\right)dz=\frac12\left[1-(1-e^{-1})\right]=\frac{e^{-1}}2\approx0.1839\).</p>
+    <p>(c) \(\int_2^\infty\frac12\left(e^{1-z}-e^{-1-z}\right)dz=\frac12\left(e^{-1}-e^{-3}\right)\approx0.1590\).</p>
+    <p>(d) Independent, so multiply: \(M_Z(t)=\dfrac1{1-t}\cdot\dfrac{e^t-e^{-t}}{2t}\) for \(t\lt1\), \(t\ne0\) (and \(M_Z(0)=1\)). Moments are easiest from the pieces: \(E[Z]=1+0=1\), \(\text{Var}(Z)=1+\frac{2^2}{12}=\frac43\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">4</div><div class="body">
+  <span class="pts">25 points</span>
+  <p>A playlist of 10 songs, 4 of them by the same artist, is shuffled so all orders are equally likely. Let \(X\) be the number of times two of that artist's songs play back to back (positions \(i\) and \(i+1\), \(i=1,\dots,9\)).</p>
+  <ol>
+    <li>Write \(X\) as a sum of indicators and find \(P(I_i=1)\).</li>
+    <li>Find \(E[X]\).</li>
+    <li>Find \(E[I_1I_2]\) and \(E[I_1I_5]\).</li>
+    <li>Find \(\text{Var}(X)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(I_i=1\) if positions \(i\) and \(i+1\) both hold the artist's songs; \(X=\sum_{i=1}^9I_i\). \(P(I_i=1)=\frac4{10}\cdot\frac39=\frac2{15}\).</p>
+    <p>(b) \(E[X]=9\cdot\frac2{15}=\frac65\).</p>
+    <p>(c) \(I_1I_2=1\) means positions 1, 2, 3 are all the artist's: \(\frac{4\cdot3\cdot2}{10\cdot9\cdot8}=\frac1{30}\). \(I_1I_5=1\) needs positions 1, 2, 5, 6: \(\frac{4\cdot3\cdot2\cdot1}{10\cdot9\cdot8\cdot7}=\frac1{210}\).</p>
+    <p>(d) \(\text{Var}(X)=\sum\text{Var}(I_i)+2\sum_{i\lt j}\text{Cov}(I_i,I_j)\). \(\text{Var}(I_i)=\frac2{15}\cdot\frac{13}{15}=\frac{26}{225}\). Of the \(\binom92=36\) pairs, 8 are neighbours (\(j=i+1\)), with Cov \(\frac1{30}-\frac4{225}=\frac7{450}\); the other 28 have Cov \(\frac1{210}-\frac4{225}=-\frac{41}{3150}\). \(\text{Var}(X)=9\cdot\frac{26}{225}+2\left(8\cdot\frac7{450}-28\cdot\frac{41}{3150}\right)=\frac{26}{25}+2\left(\frac{28}{225}-\frac{82}{225}\right)=\frac{26}{25}-\frac{12}{25}=\frac{14}{25}\).</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>

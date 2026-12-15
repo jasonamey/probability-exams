@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STA 9715 · Final practice J</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Final Practice Exam J</h1>
+  <p>4 problems, 100 points, at the level of the professor's sample final, on the in-scope topics the sample does not test.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Closed book and closed notes. A calculator is allowed (no phones or tablets), plus two formula sheets (letter size, front and back), as on the real final.</li>
+    <li>Time limit: 2 hours. The total is 100 points.</li>
+    <li>Show all necessary work and justify your answers. State where each density is positive. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+    <li>Some standard normal values are below; you will not need all of them.</li>
+  </ul>
+  <span class="label">Standard normal CDF</span>
+  <div class="tablewrap">
+  <table>
+    <tr><th>z</th><td>0.50</td><td>1.00</td><td>1.50</td><td>2.00</td></tr>
+    <tr><th>Φ(z)</th><td>0.6915</td><td>0.8413</td><td>0.9332</td><td>0.9772</td></tr>
+  </table>
+  </div>
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">25 points</span>
+  <p>A point \((X,Y)\) is chosen uniformly from the region under the curve \(y=\sqrt x\) for \(0\lt x\lt1\) (above the \(x\)-axis).</p>
+  <ol>
+    <li>Find the joint density and both marginal densities.</li>
+    <li>Find the conditional density of \(Y\) given \(X=x\), and \(E[Y\mid X]\). Also find \(E[X\mid Y=y]\).</li>
+    <li>Are \(X\) and \(Y\) independent? Compute \(P(Y>X)\).</li>
+    <li>Find \(\text{Cov}(X,Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Area \(=\int_0^1\sqrt x\,dx=\frac23\), so \(f=\frac32\) on \(0\lt y\lt\sqrt x,\ 0\lt x\lt1\). \(f_X(x)=\frac32\sqrt x\) on \((0,1)\). For fixed \(y\), \(x\) runs from \(y^2\) to 1: \(f_Y(y)=\frac32(1-y^2)\) on \((0,1)\).</p>
+    <p>(b) \(f_{Y\mid X}(y\mid x)=\dfrac{3/2}{\frac32\sqrt x}=\dfrac1{\sqrt x}\) on \((0,\sqrt x)\): uniform, so \(E[Y\mid X]=\frac{\sqrt X}2\). Likewise \(X\mid Y=y\) is uniform on \((y^2,1)\), so \(E[X\mid Y=y]=\frac{1+y^2}2\).</p>
+    <p>(c) No: the region is not a rectangle (e.g. \(f(0.01,0.5)=0\) while both marginals are positive there). \(Y>X\) inside the region means \(x\lt y\lt\sqrt x\): \(\int_0^1\frac32(\sqrt x-x)dx=\frac32\left(\frac23-\frac12\right)=\frac14\).</p>
+    <p>(d) \(E[X]=\int_0^1x\cdot\frac32\sqrt x\,dx=\frac35\). \(E[Y]=\int_0^1y\cdot\frac32(1-y^2)dy=\frac38\). \(E[XY]=\int_0^1\int_0^{\sqrt x}\frac32xy\,dy\,dx=\int_0^1\frac34x^2dx=\frac14\). \(\text{Cov}=\frac14-\frac35\cdot\frac38=\frac{1}{40}\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">25 points</span>
+  <p>\(X\) and \(Y\) are independent with densities \(e^{-x}\) (\(x>0\)) and \(2e^{-2y}\) (\(y>0\)). Let \(U=X+Y\) and \(W=\dfrac{X}{X+Y}\).</p>
+  <ol>
+    <li>Express \(x\) and \(y\) in terms of \(u\) and \(w\), and find the Jacobian.</li>
+    <li>Find the joint density of \(U\) and \(W\) with its region. Are \(U\) and \(W\) independent?</li>
+    <li>Find the marginal densities of \(W\) and of \(U\).</li>
+    <li>Compute \(P(W>\frac12)\) from your density, and check it by computing \(P(X>Y)\) directly.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(x=uw\), \(y=u(1-w)\). \(J=\det\begin{pmatrix}w&u\\1-w&-u\end{pmatrix}=-uw-u(1-w)=-u\), so \(|J|=u\).</p>
+    <p>(b) \(f_{U,W}(u,w)=e^{-uw}\cdot2e^{-2u(1-w)}\cdot u=2u\,e^{-u(2-w)}\) for \(u>0,\ 0\lt w\lt1\). The region is a rectangle, but \(e^{-u(2-w)}\) mixes \(u\) and \(w\), so it does not factor: not independent. (With equal rates it would factor.)</p>
+    <p>(c) \(f_W(w)=\int_0^\infty2ue^{-u(2-w)}du=\dfrac{2}{(2-w)^2}\) on \((0,1)\) (workhorse integral with \(n=1\), \(a=2-w\)). \(f_U(u)=\int_0^12ue^{-2u}e^{uw}dw=2e^{-2u}(e^u-1)=2\left(e^{-u}-e^{-2u}\right)\), \(u>0\).</p>
+    <p>(d) \(\int_{1/2}^1\frac{2}{(2-w)^2}dw=2\left[\frac1{2-w}\right]_{1/2}^1=2\left(1-\frac23\right)=\frac23\). Directly: \(P(X>Y)=\int_0^\infty2e^{-2y}e^{-y}dy=\frac23\). ✓</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">25 points</span>
+  <p>\(X\) and \(Y\) are independent normal random variables, \(X\sim N(2,1)\) and \(Y\sim N(-1,2)\) (second numbers are variances).</p>
+  <ol>
+    <li>Write down \(M_X\) and \(M_Y\), and use them to find the MGF and the distribution of \(U=X+2Y\).</li>
+    <li>Compute \(P(U>3)\) and \(P(|U|\lt4.5)\).</li>
+    <li>Find the joint MGF \(M(s,t)=E\left[e^{sS+tD}\right]\) of \(S=X+Y\) and \(D=X-Y\).</li>
+    <li>From the joint MGF, read off the means and variances of \(S\) and \(D\) and \(\text{Cov}(S,D)\). Are \(S\) and \(D\) independent?</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(M_X(t)=e^{2t+t^2/2}\), \(M_Y(t)=e^{-t+t^2}\). \(M_U(t)=M_X(t)M_Y(2t)=e^{2t+t^2/2}\,e^{-2t+4t^2}=e^{9t^2/2}\): \(U\sim N(0,9)\).</p>
+    <p>(b) SD 3. \(P(U>3)=1-\Phi(1)=0.1587\). \(P(|U|\lt4.5)=2\Phi(1.5)-1=0.8664\).</p>
+    <p>(c) \(sS+tD=(s+t)X+(s-t)Y\), so \(M(s,t)=M_X(s+t)M_Y(s-t)=\exp\left\{2(s+t)+\frac{(s+t)^2}2-(s-t)+(s-t)^2\right\}=\exp\left\{s+3t+\tfrac32s^2-st+\tfrac32t^2\right\}\).</p>
+    <p>(d) Match with the bivariate form \(\exp\{\mu_Ss+\mu_Dt+\frac12(\sigma_S^2s^2+2c\,st+\sigma_D^2t^2)\}\): \(E[S]=1\), \(E[D]=3\), \(\text{Var}(S)=\text{Var}(D)=3\), \(\text{Cov}(S,D)=-1\) (check: \(\text{Var}X-\text{Var}Y=1-2\)). Not independent: the \(-st\) term means \(M(s,t)\ne M(s,0)M(0,t)\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">4</div><div class="body">
+  <span class="pts">25 points</span>
+  <p>The number of emails \(N\) arriving in an hour is Poisson with mean 6. Independently, each email is spam with probability \(\frac13\). Let \(X\) be the number of spam emails and \(Y=N-X\) the rest.</p>
+  <ol>
+    <li>Find \(E[X\mid N]\) and \(\text{Var}(X\mid N)\), and then \(E[X]\).</li>
+    <li>Find \(\text{Var}(X)\) using the conditional variance formula.</li>
+    <li>Find \(\text{Cov}(X,N)\) and \(\rho(X,N)\).</li>
+    <li>Find \(\text{Cov}(X,Y)\). Compute \(P(X=0)\) by conditioning on \(N\) and using the MGF of \(N\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Given \(N\), \(X\sim\text{Bin}(N,\frac13)\): \(E[X\mid N]=\frac N3\), \(\text{Var}(X\mid N)=\frac{2N}9\). \(E[X]=\frac63=2\).</p>
+    <p>(b) \(\text{Var}(X)=E\left[\frac{2N}9\right]+\text{Var}\left(\frac N3\right)=\frac{12}9+\frac69=2\).</p>
+    <p>(c) \(E[XN]=E\big[N\,E[X\mid N]\big]=\frac13E[N^2]=\frac13(6+36)=14\), so \(\text{Cov}(X,N)=14-2\cdot6=2\). \(\rho=\dfrac2{\sqrt{2\cdot6}}=\dfrac1{\sqrt3}\approx0.5774\).</p>
+    <p>(d) \(\text{Cov}(X,N-X)=\text{Cov}(X,N)-\text{Var}(X)=2-2=0\). \(P(X=0\mid N)=\left(\frac23\right)^N=e^{N\ln(2/3)}\), so \(P(X=0)=E\left[e^{N\ln(2/3)}\right]=M_N\!\left(\ln\frac23\right)=e^{6(2/3-1)}=e^{-2}\approx0.1353\). (In fact \(X\) is Poisson with mean 2, and \(X\), \(Y\) are independent.)</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>
