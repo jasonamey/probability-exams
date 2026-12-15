@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STA 9715 · Foundations drill 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Foundations Drill 1</h1>
+  <p>20 short problems, 5 points each, from easy to harder. Each one is a single recipe from the final, done the plain way. If you get stuck, open the solution, read it, close it, and redo the problem from a blank page.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Suggested time: about 5–8 minutes per problem. No time limit; accuracy first.</li>
+    <li>Show your work. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+    <li>Some standard normal values are below; you will not need all of them.</li>
+  </ul>
+  <span class="label">Standard normal CDF</span>
+  <div class="tablewrap">
+  <table>
+    <tr><th>z</th><td>0.50</td><td>1.00</td><td>1.25</td><td>1.50</td><td>2.00</td></tr>
+    <tr><th>Φ(z)</th><td>0.6915</td><td>0.8413</td><td>0.8944</td><td>0.9332</td><td>0.9772</td></tr>
+  </table>
+  </div>
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>The sample final hands you the identity \(\int_0^\infty u^n e^{-u}\,du=n!\). Get used to it here.</p>
+  <ol>
+    <li>Compute \(\int_0^\infty x^3e^{-2x}\,dx\).</li>
+    <li>For a fixed \(y>0\), compute \(\int_0^\infty x^2e^{-x(1+y)}\,dx\).</li>
+    <li>Find the constant \(c\) that makes \(f(x)=c\,x^2e^{-3x}\), \(x>0\), a density.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p><b>Move:</b> substitute \(u=ax\) so the exponent becomes \(-u\). Then \(x=u/a\) and \(dx=du/a\), so \(\int_0^\infty x^ne^{-ax}dx=\dfrac{n!}{a^{n+1}}\). Memorise this one formula; it does most of the integrals on the final.</p>
+    <p>(a) \(a=2,\ n=3\): \(\dfrac{3!}{2^4}=\dfrac{6}{16}=\dfrac38\).</p>
+    <p>(b) \(a=1+y\) (a constant, because we integrate over \(x\)), \(n=2\): \(\dfrac{2!}{(1+y)^3}=\dfrac{2}{(1+y)^3}\).</p>
+    <p>(c) The density must integrate to 1: \(c\cdot\dfrac{2!}{3^3}=c\cdot\dfrac{2}{27}=1\), so \(c=\dfrac{27}{2}\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>The time \(X\) (in hours) until a server crashes has density \(f(x)=2e^{-2x}\) for \(x>0\).</p>
+  <ol>
+    <li>Find \(P(X>1)\).</li>
+    <li>Find \(E[X]\) and \(\text{Var}(X)\).</li>
+    <li>Given that the server has already run 2 hours without crashing, find the probability it runs at least 3 hours in total.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p><b>Move:</b> this is exponential with rate \(\lambda=2\): \(P(X>x)=e^{-\lambda x}\), \(E[X]=1/\lambda\), \(\text{Var}(X)=1/\lambda^2\).</p>
+    <p>(a) \(P(X>1)=\int_1^\infty2e^{-2x}dx=\left[-e^{-2x}\right]_1^\infty=e^{-2}\approx0.1353\).</p>
+    <p>(b) \(E[X]=\dfrac12\) hour, \(\text{Var}(X)=\dfrac14\). (Check (b) with Problem 1's formula: \(E[X]=2\cdot\frac{1!}{2^2}=\frac12\) and \(E[X^2]=2\cdot\frac{2!}{2^3}=\frac12\), so \(\text{Var}=\frac12-\frac14=\frac14\).)</p>
+    <p>(c) \(P(X>3\mid X>2)=\dfrac{P(X>3)}{P(X>2)}=\dfrac{e^{-6}}{e^{-4}}=e^{-2}\approx0.1353\), the same as (a): the exponential is memoryless.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>Exam scores \(X\) are normal with mean 10 and variance 4.</p>
+  <ol>
+    <li>Standardise: write \(Z\) in terms of \(X\).</li>
+    <li>Find \(P(8\lt X\lt13)\).</li>
+    <li>Find \(P(X>13)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) The standard deviation is \(\sqrt4=2\) (not 4!), so \(Z=\dfrac{X-10}{2}\).</p>
+    <p>(b) \(P(8\lt X\lt13)=P\left(\frac{8-10}{2}\lt Z\lt\frac{13-10}{2}\right)=P(-1\lt Z\lt1.5)=\Phi(1.5)-\Phi(-1)\). Use \(\Phi(-1)=1-\Phi(1)\): \(0.9332-(1-0.8413)=0.7745\).</p>
+    <p>(c) \(P(X>13)=1-\Phi(1.5)=1-0.9332=0.0668\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">4</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>\(\text{Var}(X)=4\), \(\text{Var}(Y)=9\) and \(\text{Cov}(X,Y)=-2\).</p>
+  <ol>
+    <li>Find \(\text{Var}(2X-Y+5)\).</li>
+    <li>Find \(\text{Cov}(X+Y,\,X-Y)\).</li>
+    <li>Find the correlation \(\rho(X,Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p><b>Move:</b> \(\text{Var}(aX+bY+c)=a^2\text{Var}(X)+b^2\text{Var}(Y)+2ab\,\text{Cov}(X,Y)\); the constant \(c\) drops out. Covariance expands like multiplying brackets.</p>
+    <p>(a) \(a=2,\ b=-1\): \(4\cdot4+1\cdot9+2(2)(-1)(-2)=16+9+8=33\).</p>
+    <p>(b) \(\text{Cov}(X+Y,X-Y)=\text{Cov}(X,X)-\text{Cov}(X,Y)+\text{Cov}(Y,X)-\text{Cov}(Y,Y)=\text{Var}(X)-\text{Var}(Y)=4-9=-5\).</p>
+    <p>(c) \(\rho=\dfrac{\text{Cov}(X,Y)}{\sigma_X\sigma_Y}=\dfrac{-2}{2\cdot3}=-\dfrac13\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">5</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>\(X\) and \(Y\) have the joint PMF below.</p><div class='tablewrap'><table><tr><th></th><th>\(Y=0\)</th><th>\(Y=1\)</th><th>\(Y=2\)</th></tr><tr><th>\(X=0\)</th><td>0.1</td><td>0.2</td><td>0.1</td></tr><tr><th>\(X=1\)</th><td>0.2</td><td>0.1</td><td>0.3</td></tr></table></div><p></p>
+  <ol>
+    <li>Find the marginal PMFs of \(X\) and \(Y\).</li>
+    <li>Find \(E[XY]\) and \(\text{Cov}(X,Y)\).</li>
+    <li>Find \(P(Y=2\mid X=1)\) and \(E[Y\mid X=1]\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Add across rows for \(X\): \(p_X(0)=0.4\), \(p_X(1)=0.6\). Add down columns for \(Y\): \(p_Y(0)=0.3\), \(p_Y(1)=0.3\), \(p_Y(2)=0.4\).</p>
+    <p>(b) \(E[XY]=\sum xy\,p(x,y)\); only cells with \(x,y\) both nonzero count: \(1\cdot1\cdot0.1+1\cdot2\cdot0.3=0.7\). \(E[X]=0.6\), \(E[Y]=0.3+0.8=1.1\). \(\text{Cov}=0.7-0.6\cdot1.1=0.04\).</p>
+    <p>(c) Conditional = joint ÷ marginal of what you condition on. \(P(Y=2\mid X=1)=\dfrac{0.3}{0.6}=\dfrac12\). The whole conditional PMF given \(X=1\) is \(\frac{0.2}{0.6},\frac{0.1}{0.6},\frac{0.3}{0.6}=\frac13,\frac16,\frac12\), so \(E[Y\mid X=1]=0\cdot\frac13+1\cdot\frac16+2\cdot\frac12=\dfrac76\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">6</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>\(X\) has MGF \(M(t)=e^{2t+3t^2}\) for all \(t\).</p>
+  <ol>
+    <li>Find \(E[X]\) from the MGF.</li>
+    <li>Find \(\text{Var}(X)\) from the MGF.</li>
+    <li>Find the MGF of \(W=3X+1\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p><b>Move:</b> \(E[X]=M'(0)\), \(E[X^2]=M''(0)\). For \(M=e^{g(t)}\), \(M'=g'(t)e^{g(t)}\).</p>
+    <p>(a) \(M'(t)=(2+6t)e^{2t+3t^2}\), so \(M'(0)=2\cdot1=2\).</p>
+    <p>(b) Product rule: \(M''(t)=6e^{2t+3t^2}+(2+6t)^2e^{2t+3t^2}\), so \(E[X^2]=M''(0)=6+4=10\) and \(\text{Var}(X)=10-2^2=6\). (Check: \(e^{\mu t+\sigma^2t^2/2}\) is the normal MGF, here \(\mu=2,\ \sigma^2=6\).)</p>
+    <p>(c) \(M_W(t)=E[e^{t(3X+1)}]=e^{t}E[e^{(3t)X}]=e^tM(3t)=e^t\cdot e^{6t+27t^2}=e^{7t+27t^2}\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">7</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>\(X\) has MGF \(M(t)=\dfrac1{1-3t}\) for \(t\lt\frac13\).</p>
+  <ol>
+    <li>Find \(E[X]\) and \(\text{Var}(X)\).</li>
+    <li>Which distribution has this MGF? Find \(P(X>3)\).</li>
+    <li>Find the MGF of \(2X+1\), and say for which \(t\) it exists.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(M(t)=(1-3t)^{-1}\). \(M'(t)=3(1-3t)^{-2}\), so \(E[X]=3\). \(M''(t)=18(1-3t)^{-3}\), so \(E[X^2]=18\), \(\text{Var}(X)=18-9=9\).</p>
+    <p>(b) The exponential with rate \(\lambda\) has MGF \(\dfrac{\lambda}{\lambda-t}=\dfrac1{1-t/\lambda}\). Matching, \(\lambda=\frac13\) (mean 3). \(P(X>3)=e^{-3/3}=e^{-1}\approx0.3679\).</p>
+    <p>(c) \(e^tM(2t)=\dfrac{e^t}{1-6t}\), which needs \(2t\lt\frac13\), i.e. \(t\lt\frac16\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">8</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>\(U\) is uniform on \((0,1)\) and \(Y=U^3\).</p>
+  <ol>
+    <li>Find the CDF \(F_Y(y)\) for \(0\lt y\lt1\).</li>
+    <li>Find the density \(f_Y(y)\), including where it is zero.</li>
+    <li>Find \(E[Y]\) two ways: from your density, and directly as \(E[U^3]\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p><b>Move (CDF method):</b> write \(P(Y\le y)\), turn it into a statement about \(U\), use the CDF of \(U\), then differentiate.</p>
+    <p>(a) \(F_Y(y)=P(U^3\le y)=P(U\le y^{1/3})=y^{1/3}\) for \(0\lt y\lt1\) (cube root is increasing, so the inequality keeps its direction). \(F_Y=0\) for \(y\le0\) and \(1\) for \(y\ge1\).</p>
+    <p>(b) \(f_Y(y)=\dfrac13y^{-2/3}\) for \(0\lt y\lt1\), and 0 otherwise.</p>
+    <p>(c) \(\int_0^1y\cdot\frac13y^{-2/3}dy=\frac13\int_0^1y^{1/3}dy=\frac13\cdot\frac34=\frac14\). Directly: \(E[U^3]=\int_0^1u^3du=\frac14\). Same answer, much less work.</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">9</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>\(X\) and \(Y\) have joint density \(f(x,y)=c\,xy\) for \(0\lt x\lt1,\ 0\lt y\lt2\), and 0 otherwise.</p>
+  <ol>
+    <li>Find \(c\).</li>
+    <li>Find the marginal densities \(f_X\) and \(f_Y\).</li>
+    <li>Are \(X\) and \(Y\) independent? Find \(P(X\lt\frac12)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(\int_0^1\int_0^2c\,xy\,dy\,dx=c\left(\int_0^1x\,dx\right)\left(\int_0^2y\,dy\right)=c\cdot\frac12\cdot2=c\), so \(c=1\).</p>
+    <p>(b) Integrate out the other variable: \(f_X(x)=\int_0^2xy\,dy=2x\) on \((0,1)\); \(f_Y(y)=\int_0^1xy\,dx=\frac y2\) on \((0,2)\).</p>
+    <p>(c) Yes: \(f(x,y)=xy=2x\cdot\frac y2=f_X(x)f_Y(y)\) and the region is a rectangle. \(P(X\lt\frac12)=\int_0^{1/2}2x\,dx=\frac14\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">10</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>\(X\) and \(Y\) have joint density \(f(x,y)=4xy\,e^{-(x^2+y^2)}\) for \(x>0,\ y>0\).</p>
+  <ol>
+    <li>Show that \(X\) and \(Y\) are independent and find \(f_X\).</li>
+    <li>Find \(P(X>1)\).</li>
+    <li>Find \(P(X>1,\ Y>1)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(f(x,y)=\left(2xe^{-x^2}\right)\left(2ye^{-y^2}\right)\): a function of \(x\) times a function of \(y\), on a rectangle (\(x>0,y>0\)). So they are independent with \(f_X(x)=2xe^{-x^2}\), \(x>0\) (check: \(\int_0^\infty2xe^{-x^2}dx=1\), with \(w=x^2\)).</p>
+    <p>(b) Substitute \(w=x^2\), \(dw=2x\,dx\): \(P(X>1)=\int_1^\infty e^{-w}dw=e^{-1}\approx0.3679\).</p>
+    <p>(c) Independence: \(P(X>1)P(Y>1)=e^{-1}\cdot e^{-1}=e^{-2}\approx0.1353\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">11</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>\(X\) is normal with mean 1 and variance 4; \(Y\) is normal with mean 2 and variance 9, independent of \(X\). Let \(W=2X-Y\).</p>
+  <ol>
+    <li>Find \(E[W]\) and \(\text{Var}(W)\).</li>
+    <li>What is the distribution of \(W\)?</li>
+    <li>Find \(P(W>5)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(E[W]=2(1)-2=0\). Independent, so no covariance term, and the minus sign gets squared: \(\text{Var}(W)=4\cdot4+(-1)^2\cdot9=25\).</p>
+    <p>(b) A linear combination of independent normals is normal: \(W\sim N(0,25)\), SD 5. (You can prove it with MGFs: \(M_W(t)=M_X(2t)M_Y(-t)=e^{2t+8t^2}e^{-2t+4.5t^2}=e^{12.5t^2}\).)</p>
+    <p>(c) \(P(W>5)=P(Z>1)=1-0.8413=0.1587\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">12</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>Goals scored by the home team \(X\) and away team \(Y\) are independent Poisson with means 2 and 3.</p>
+  <ol>
+    <li>Use MGFs to find the distribution of \(T=X+Y\).</li>
+    <li>Find \(P(T=2)\).</li>
+    <li>Find \(P(X=1\mid T=2)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) Poisson(\(\lambda\)) has MGF \(e^{\lambda(e^t-1)}\). Independence lets you multiply: \(M_T(t)=e^{2(e^t-1)}e^{3(e^t-1)}=e^{5(e^t-1)}\), the Poisson(5) MGF, so \(T\sim\) Poisson(5).</p>
+    <p>(b) \(P(T=2)=e^{-5}\dfrac{5^2}{2!}=\dfrac{25}{2}e^{-5}\approx0.0842\).</p>
+    <p>(c) \(\dfrac{P(X=1,Y=1)}{P(T=2)}=\dfrac{(2e^{-2})(3e^{-3})}{\frac{25}2e^{-5}}=\dfrac{6}{25/2}=\dfrac{12}{25}\). (This is binomial: given \(T=2\), \(X\sim\text{Bin}(2,\frac25)\), and \(2\cdot\frac25\cdot\frac35=\frac{12}{25}\).)</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">13</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>\(X\) is uniform on \((-1,3)\) and \(Y=|X|\).</p>
+  <ol>
+    <li>Find \(P(Y\le\frac12)\) and \(P(Y\le2)\).</li>
+    <li>Find the CDF \(F_Y(y)\) for all \(y\).</li>
+    <li>Find the density \(f_Y(y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p><b>Move:</b> \(|X|\le y\) means \(-y\le X\le y\). Draw the interval \((-1,3)\) and see how much of \([-y,y]\) lies inside it. The density of \(X\) is \(\frac14\), so probability = length ÷ 4.</p>
+    <p>(a) \(P(-\frac12\le X\le\frac12)=\frac14\cdot1=\frac14\). For \(y=2\), \([-2,2]\) sticks out past \(-1\), so only \([-1,2]\) counts: \(\frac34\).</p>
+    <p>(b) For \(0\le y\lt1\): \(F_Y(y)=\frac{2y}4=\frac y2\). For \(1\le y\lt3\): the interval is \([-1,y]\), so \(F_Y(y)=\frac{y+1}4\). \(F_Y=0\) for \(y\lt0\) and \(1\) for \(y\ge3\).</p>
+    <p>(c) Differentiate: \(f_Y(y)=\frac12\) on \((0,1)\), \(\frac14\) on \((1,3)\), 0 otherwise. (Check: \(\frac12+\frac24=1\).)</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">14</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>\(X\) and \(Y\) have joint density \(f(x,y)=6x\) for \(0\lt x\lt y\lt1\), and 0 otherwise.</p>
+  <ol>
+    <li>Find \(f_X(x)\) and \(f_Y(y)\).</li>
+    <li>Find \(f_{X\mid Y}(x\mid y)\) and \(E[X\mid Y=y]\).</li>
+    <li>Are \(X\) and \(Y\) independent? Find \(P(Y\lt\frac12)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p><b>Move:</b> sketch the triangle. For a fixed \(x\), \(y\) runs from \(x\) up to 1. For a fixed \(y\), \(x\) runs from 0 up to \(y\).</p>
+    <p>(a) \(f_X(x)=\int_x^16x\,dy=6x(1-x)\) on \((0,1)\). \(f_Y(y)=\int_0^y6x\,dx=3y^2\) on \((0,1)\).</p>
+    <p>(b) \(f_{X\mid Y}(x\mid y)=\dfrac{6x}{3y^2}=\dfrac{2x}{y^2}\) for \(0\lt x\lt y\). \(E[X\mid Y=y]=\int_0^yx\cdot\frac{2x}{y^2}dx=\frac{2}{y^2}\cdot\frac{y^3}{3}=\frac{2y}3\).</p>
+    <p>(c) Not independent: the region \(x\lt y\) is not a rectangle (also \(6x\ne6x(1-x)\cdot3y^2\)). \(P(Y\lt\frac12)=\int_0^{1/2}3y^2dy=\frac18\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">15</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>\(X\) and \(Y\) have joint density \(f(x,y)=\frac32(x^2+y^2)\) on the unit square \(0\lt x\lt1,\ 0\lt y\lt1\).</p>
+  <ol>
+    <li>Find \(E[X]\). (By symmetry \(E[Y]\) is the same.)</li>
+    <li>Find \(E[XY]\).</li>
+    <li>Find \(\text{Cov}(X,Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) \(f_X(x)=\int_0^1\frac32(x^2+y^2)dy=\frac32\left(x^2+\frac13\right)\). \(E[X]=\frac32\int_0^1\left(x^3+\frac x3\right)dx=\frac32\left(\frac14+\frac16\right)=\frac58\).</p>
+    <p>(b) \(E[XY]=\frac32\int_0^1\int_0^1(x^3y+xy^3)\,dx\,dy=\frac32\left(\frac14\cdot\frac12+\frac12\cdot\frac14\right)=\frac38\).</p>
+    <p>(c) \(\text{Cov}=\frac38-\left(\frac58\right)^2=\frac{24}{64}-\frac{25}{64}=-\frac1{64}\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">16</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>\(X\) is uniform on \((0,2)\). Given \(X=x\), \(Y\) is uniform on \((0,x)\).</p>
+  <ol>
+    <li>Find \(E[Y\mid X]\) and \(\text{Var}(Y\mid X)\).</li>
+    <li>Find \(E[Y]\).</li>
+    <li>Find \(\text{Var}(Y)\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p><b>Move:</b> tower rule \(E[Y]=E\big[E[Y\mid X]\big]\) and \(\text{Var}(Y)=E\big[\text{Var}(Y\mid X)\big]+\text{Var}\big(E[Y\mid X]\big)\).</p>
+    <p>(a) Uniform on \((0,x)\) has mean \(\frac x2\) and variance \(\frac{x^2}{12}\), so \(E[Y\mid X]=\frac X2\), \(\text{Var}(Y\mid X)=\frac{X^2}{12}\).</p>
+    <p>(b) \(E[Y]=E[X/2]=\frac12\cdot1=\frac12\).</p>
+    <p>(c) For \(X\sim\text{Unif}(0,2)\): \(\text{Var}(X)=\frac{4}{12}=\frac13\), \(E[X^2]=\frac13+1=\frac43\). So \(\text{Var}(Y)=\frac{1}{12}\cdot\frac43+\frac14\cdot\frac13=\frac19+\frac1{12}=\frac7{36}\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">17</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>The number \(N\) of customers at a pop-up stand is \(\text{Bin}(10,0.5)\). Each spends an amount uniform on \((10,30)\) dollars, independently of each other and of \(N\). Let \(S\) be total sales.</p>
+  <ol>
+    <li>Find \(E[S]\).</li>
+    <li>Find \(\text{Var}(S)\).</li>
+    <li>What is \(E[S\mid N=4]\)?</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p><b>Move (random sum):</b> \(E[S]=E[N]\mu\), \(\text{Var}(S)=E[N]\sigma^2+\text{Var}(N)\mu^2\), where \(\mu,\sigma^2\) are one customer's mean and variance.</p>
+    <p>(a) \(E[N]=5\), \(\mu=20\): \(E[S]=100\) dollars.</p>
+    <p>(b) \(\text{Var}(N)=10(0.5)(0.5)=2.5\), \(\sigma^2=\frac{20^2}{12}=\frac{100}3\). \(\text{Var}(S)=5\cdot\frac{100}3+2.5\cdot400=\frac{500}3+1000=\frac{3500}3\approx1166.67\).</p>
+    <p>(c) Four customers at 20 each: \(E[S\mid N=4]=80\). In general \(E[S\mid N]=20N\), and averaging that gives (a).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">18</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>\(X\) and \(Y\) are independent, with densities \(e^{-x}\) (\(x>0\)) and \(2e^{-2y}\) (\(y>0\)). Let \(Z=X+Y\).</p>
+  <ol>
+    <li>Find the density of \(Z\).</li>
+    <li>Find \(P(Z>1)\).</li>
+    <li>Find \(E[Z]\) without using your density.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p><b>Move (convolution):</b> \(f_Z(z)=\int f_X(x)f_Y(z-x)\,dx\), keeping only \(x\) with \(x>0\) and \(z-x>0\), i.e. \(0\lt x\lt z\).</p>
+    <p>(a) \(f_Z(z)=\int_0^ze^{-x}\cdot2e^{-2(z-x)}dx=2e^{-2z}\int_0^ze^{x}dx=2e^{-2z}(e^z-1)=2\left(e^{-z}-e^{-2z}\right)\) for \(z>0\).</p>
+    <p>(b) \(\int_1^\infty2(e^{-z}-e^{-2z})dz=2e^{-1}-e^{-2}\approx0.6004\).</p>
+    <p>(c) Linearity: \(E[Z]=1+\frac12=\frac32\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">19</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>\(X\) and \(Y\) are independent, each with density \(e^{-t}\) for \(t>0\). Let \(U=2X+Y\) and \(V=Y\).</p>
+  <ol>
+    <li>Solve for \(x,y\) in terms of \(u,v\) and find the Jacobian.</li>
+    <li>Find the joint density of \(U\) and \(V\), including its region.</li>
+    <li>Find the density of \(U\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p><b>Move (Jacobian):</b> invert, compute \(|J|\) of \((x,y)\) with respect to \((u,v)\), plug into \(f_{X,Y}\), then translate \(x>0,y>0\) into \(u,v\).</p>
+    <p>(a) \(y=v\), \(x=\frac{u-v}2\). \(J=\det\begin{pmatrix}\partial x/\partial u&\partial x/\partial v\\\partial y/\partial u&\partial y/\partial v\end{pmatrix}=\det\begin{pmatrix}\frac12&-\frac12\\0&1\end{pmatrix}=\frac12\).</p>
+    <p>(b) \(f_{U,V}(u,v)=e^{-(u-v)/2}e^{-v}\cdot\frac12=\frac12e^{-u/2-v/2}\). Region: \(y>0\) gives \(v>0\); \(x>0\) gives \(u>v\). So \(0\lt v\lt u\).</p>
+    <p>(c) \(f_U(u)=\int_0^u\frac12e^{-u/2}e^{-v/2}dv=e^{-u/2}\left(1-e^{-u/2}\right)=e^{-u/2}-e^{-u}\) for \(u>0\). (Check: integrates to \(2-1=1\).)</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">20</div><div class="body">
+  <span class="pts">5 points</span>
+  <p>\(X\) and \(Y\) have joint density \(f(x,y)=\dfrac{e^{-y}}{y}\) for \(0\lt x\lt y\), and 0 otherwise.</p>
+  <ol>
+    <li>Find \(f_Y(y)\) and \(f_{X\mid Y}(x\mid y)\). What is the conditional distribution?</li>
+    <li>Find \(E[X\mid Y]\) and \(E[X]\).</li>
+    <li>Find \(\text{Var}(X)\) by conditioning on \(Y\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(a) For fixed \(y\), \(x\) runs from 0 to \(y\): \(f_Y(y)=\int_0^y\frac{e^{-y}}y\,dx=e^{-y}\), \(y>0\). Then \(f_{X\mid Y}(x\mid y)=\dfrac{e^{-y}/y}{e^{-y}}=\dfrac1y\) on \(0\lt x\lt y\): uniform on \((0,y)\).</p>
+    <p>(b) \(E[X\mid Y]=\frac Y2\); \(E[X]=E[Y]/2=\frac12\). (Finding \(f_X\) directly would need \(\int_x^\infty e^{-y}/y\,dy\), which has no closed form. Conditioning avoids it.)</p>
+    <p>(c) \(\text{Var}(X)=E\left[\frac{Y^2}{12}\right]+\text{Var}\left(\frac Y2\right)=\frac{2}{12}+\frac14=\frac5{12}\), using \(E[Y^2]=2\), \(\text{Var}(Y)=1\) for this exponential.</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>

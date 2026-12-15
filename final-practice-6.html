@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STA 9715 · Final practice F</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Final Practice Exam F</h1>
+  <p>3 problems, 100 points, the same shape and difficulty as the professor's sample final (20 + 64 + 16 points). It is not harder than the sample.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Closed book and closed notes. A calculator is allowed (no phones or tablets), plus two formula sheets (letter size, front and back), as on the real final.</li>
+    <li>Time limit: 2 hours. The total is 100 points.</li>
+    <li>Show all necessary work and justify your answers. State where each density is positive. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+    <li>Hint: you may use the identity \(\int_0^\infty u^ne^{-u}\,du=n!\) to reduce the amount of computation.</li>
+  </ul>
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">20 points</span>
+  <p>Let \(X\) have density \(f_X(x)=2x\) for \(0\lt x\lt1\), and 0 otherwise.</p>
+  <ol>
+    <li>Find \(E[X^n]\), where \(n\) is a positive integer.</li>
+    <li>Find the probability density function of \(Y=-2\ln X\).</li>
+    <li>Name the distribution of \(Y\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(A) \(E[X^n]=\int_0^1x^n\cdot2x\,dx=2\left[\dfrac{x^{n+2}}{n+2}\right]_0^1=\dfrac2{n+2}\).</p>
+    <p>(B) \(X\in(0,1)\) gives \(\ln X\lt0\), so \(Y>0\). For \(y>0\): \(F_Y(y)=P(-2\ln X\le y)=P\left(\ln X\ge-\frac y2\right)=P\left(X\ge e^{-y/2}\right)\). The inequality flips when we divide by \(-2\). So \(F_Y(y)=\int_{e^{-y/2}}^12x\,dx=1-e^{-y}\), and \(f_Y(y)=e^{-y}\) for \(y\ge0\), 0 otherwise.</p>
+    <p>Theorem 5.7.1 version: \(x=g^{-1}(y)=e^{-y/2}\), \(\left|\frac{dx}{dy}\right|=\frac12e^{-y/2}\), so \(f_Y(y)=2e^{-y/2}\cdot\frac12e^{-y/2}=e^{-y}\).</p>
+    <p>(C) \(Y\sim\text{Exp}(1)\), the exponential with rate \(\lambda=1\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">64 points</span>
+  <p>Two random variables \(X\) and \(Y\) have a continuous joint distribution with density function $$f(x,y)=y^2e^{-y(1+x)}\,I_{[0,\infty)}(x)\,I_{[0,\infty)}(y).$$</p>
+  <ol>
+    <li>Find \(f_Y(y)\).</li>
+    <li>Find \(f_{X\mid Y}(x\mid y)\) for \(y>0\). Name this conditional distribution.</li>
+    <li>Find \(f_X(x)\). Are \(X\) and \(Y\) independent? Justify.</li>
+    <li>Compute \(P\{1\lt X\lt3\}\).</li>
+    <li>Find \(f_{Y\mid X}(y\mid x)\) for \(x\ge0\).</li>
+    <li>Compute \(P\{Y\le1\mid X=1\}\).</li>
+    <li>Compute \(E[Y\mid X=x]\) for \(x\ge0\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(A) For \(y\ge0\): \(f_Y(y)=\int_0^\infty y^2e^{-y}e^{-xy}dx=y^2e^{-y}\left[-\frac{e^{-xy}}y\right]_{x=0}^\infty=y^2e^{-y}\cdot\frac1y=ye^{-y}\). So \(f_Y(y)=ye^{-y}I_{[0,\infty)}(y)\).</p>
+    <p>(B) \(f_{X\mid Y}(x\mid y)=\dfrac{y^2e^{-y(1+x)}}{ye^{-y}}=ye^{-yx}I_{[0,\infty)}(x)\). Given \(Y=y\), \(X\) is exponential with rate \(y\).</p>
+    <p>(C) For \(x\ge0\), with the hint (substitute \(u=y(1+x)\)): \(f_X(x)=\int_0^\infty y^2e^{-y(1+x)}dy=\dfrac1{(1+x)^3}\int_0^\infty u^2e^{-u}du=\dfrac{2!}{(1+x)^3}=\dfrac2{(1+x)^3}\). Not independent: \(f(x,y)\) cannot be written as \(h(x)g(y)\), since the \(e^{-xy}\) term mixes \(x\) and \(y\). Equivalently \(f_X(x)f_Y(y)=\frac{2ye^{-y}}{(1+x)^3}\ne f(x,y)\).</p>
+    <p>(D) \(P\{1\lt X\lt3\}=\int_1^3\dfrac{2}{(1+x)^3}dx=\left[-\dfrac1{(1+x)^2}\right]_1^3=\dfrac14-\dfrac1{16}=\dfrac3{16}\).</p>
+    <p>(E) For \(x\ge0\): \(f_{Y\mid X}(y\mid x)=\dfrac{y^2e^{-y(1+x)}}{2/(1+x)^3}=\dfrac12(1+x)^3y^2e^{-y(1+x)}I_{[0,\infty)}(y)\).</p>
+    <p>(F) From (E) with \(x=1\): \(f_{Y\mid X}(y\mid1)=4y^2e^{-2y}\). By parts twice: \(\int_0^14y^2e^{-2y}dy=\left[-e^{-2y}(2y^2+2y+1)\right]_0^1=1-5e^{-2}\approx0.3233\).</p>
+    <p>(G) \(E[Y\mid X=x]=\frac12(1+x)^3\int_0^\infty y^3e^{-y(1+x)}dy=\frac12(1+x)^3\cdot\dfrac{3!}{(1+x)^4}=\dfrac3{1+x}\) for \(x\ge0\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">16 points</span>
+  <p>Suppose that the random variables \(X\) and \(Y\) are iid with the common MGF \(M(t)=e^{2t^2-t}\) for \(t\in(-\infty,\infty)\). Define \(U=3X+Y-2\).</p>
+  <ol>
+    <li>Find the MGF of \(U\).</li>
+    <li>Compute the expected value and variance of \(U\) from its MGF.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(A) \(M_U(t)=E[e^{t(3X+Y-2)}]=e^{-2t}E[e^{3tX}]E[e^{tY}]=e^{-2t}M(3t)M(t)=e^{-2t}\cdot e^{18t^2-3t}\cdot e^{2t^2-t}=e^{20t^2-6t}\).</p>
+    <p>(B) \(M_U'(t)=(40t-6)e^{20t^2-6t}\), so \(E[U]=M_U'(0)=-6\). \(M_U''(t)=40e^{20t^2-6t}+(40t-6)^2e^{20t^2-6t}\), so \(E[U^2]=40+36=76\) and \(\text{Var}(U)=76-36=40\).</p>
+    <p>Check: \(X\sim N(-1,4)\), so \(E[U]=3(-1)+(-1)-2=-6\) and \(\text{Var}(U)=9\cdot4+4=40\).</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STA 9715 · Final practice G</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/* Layout: one reading column, exam-paper style; points in the margin line, solutions folded under each problem. */
+:root {
+  --bg: #fbfbf8;
+  --surface: #f1f2ec;
+  --fg: #1c211f;
+  --muted: #5d6763;
+  --rule: #d5d9d1;
+  --accent: #1f5f8b;
+  --answer: #e9f0f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+    --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a19; --surface: #1f2523; --fg: #e6e9e4; --muted: #9aa5a0;
+  --rule: #333b38; --accent: #7fbbe3; --answer: #1d2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--serif); font-size: 18px; line-height: 1.6;
+  padding-inline: 20px; padding-block: 40px 80px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+.course { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 4px 0 0; text-wrap: balance; }
+h2 {
+  font-size: 1.25rem; margin: 20px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--fg); text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button {
+  font-family: var(--mono); font-size: 13px; color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--answer); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; font-size: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p, .sheet ul { margin: 0; }
+.sheet ul { padding-left: 1.2rem; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.problem { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.num { font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 2px; }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.body p, .body ol { margin: 0; }
+.body ol { padding-left: 1.4rem; list-style: lower-alpha; }
+.body ol li { margin-top: 4px; }
+.pts { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+details { border-left: 3px solid var(--accent); background: var(--answer); padding: 6px 14px; font-size: 16px; }
+summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+details[open] summary { margin-bottom: 6px; }
+details p { margin: 6px 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+.cases { overflow-x: auto; }
+footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 480px) { body { font-size: 17px; } .problem { grid-template-columns: 1.9rem minmax(0, 1fr); } }
+@media print { details { display: none; } .tools { display: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="course">STA 9715 · Applied Probability · Baruch</div>
+  <h1>Final Practice Exam G</h1>
+  <p>3 problems, 100 points, the same shape and difficulty as the professor's sample final (20 + 64 + 16 points). It is not harder than the sample.</p>
+</header>
+
+<section class="sheet" aria-label="Instructions">
+  <span class="label">Instructions</span>
+  <ul>
+    <li>Closed book and closed notes. A calculator is allowed (no phones or tablets), plus two formula sheets (letter size, front and back), as on the real final.</li>
+    <li>Time limit: 2 hours. The total is 100 points.</li>
+    <li>Show all necessary work and justify your answers. State where each density is positive. Leave answers as fractions where natural; otherwise round to 4 decimal places.</li>
+    <li>Hint: you may use the identity \(\int_0^\infty u^ne^{-u}\,du=n!\) to reduce the amount of computation.</li>
+  </ul>
+</section>
+
+<div class="tools">
+  <button id="toggle" type="button">Show all solutions</button>
+  <span class="pts">Solutions stay hidden when printed.</span>
+</div>
+
+<div class="problem"><div class="num">1</div><div class="body">
+  <span class="pts">20 points</span>
+  <p>Let \(X\) have density \(f_X(x)=2e^{-2x}\) for \(x\ge0\), and 0 otherwise.</p>
+  <ol>
+    <li>Find \(E[X^n]\), where \(n\) is a positive integer.</li>
+    <li>Find the probability density function of \(Y=e^{-2X}\).</li>
+    <li>Name the distribution of \(Y\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(A) Substitute \(u=2x\): \(E[X^n]=\int_0^\infty x^n2e^{-2x}dx=\int_0^\infty\left(\frac u2\right)^ne^{-u}du=\dfrac{n!}{2^n}\).</p>
+    <p>(B) Since \(X\ge0\), \(Y=e^{-2X}\in(0,1]\). For \(0\lt y\lt1\): \(F_Y(y)=P(e^{-2X}\le y)=P(-2X\le\ln y)=P\left(X\ge-\frac{\ln y}2\right)\). Dividing by \(-2\) flips the inequality. So \(F_Y(y)=e^{-2\cdot(-\ln y)/2}=e^{\ln y}=y\), and \(f_Y(y)=1\) for \(0\lt y\lt1\), 0 otherwise.</p>
+    <p>Theorem 5.7.1 version: \(x=-\frac12\ln y\), \(\left|\frac{dx}{dy}\right|=\frac1{2y}\), so \(f_Y(y)=2e^{\ln y}\cdot\frac1{2y}=2y\cdot\frac1{2y}=1\).</p>
+    <p>(C) \(Y\sim\text{Unif}(0,1)\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">2</div><div class="body">
+  <span class="pts">64 points</span>
+  <p>Two random variables \(X\) and \(Y\) have a continuous joint distribution with density function $$f(x,y)=2(x+y)\ \text{ for }0\lt x\lt y\lt1,\ \text{ and }0\text{ otherwise}.$$</p>
+  <ol>
+    <li>Find \(f_Y(y)\).</li>
+    <li>Find \(f_{X\mid Y}(x\mid y)\) for \(0\lt y\lt1\), and check that it integrates to 1.</li>
+    <li>Find \(f_X(x)\). Are \(X\) and \(Y\) independent? Justify.</li>
+    <li>Compute \(P\{X+Y\lt1\}\).</li>
+    <li>Find \(f_{Y\mid X}(y\mid x)\) for \(0\lt x\lt1\).</li>
+    <li>Compute \(P\{X\lt\frac14\mid Y=\frac12\}\).</li>
+    <li>Compute \(E[X\mid Y=y]\) for \(0\lt y\lt1\).</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>Sketch first: the triangle above the line \(y=x\) inside the unit square. Fixed \(y\): \(0\lt x\lt y\). Fixed \(x\): \(x\lt y\lt1\).</p>
+    <p>(A) \(f_Y(y)=\int_0^y2(x+y)dx=2\left(\frac{y^2}2+y^2\right)=3y^2\) for \(0\lt y\lt1\).</p>
+    <p>(B) \(f_{X\mid Y}(x\mid y)=\dfrac{2(x+y)}{3y^2}\) for \(0\lt x\lt y\). Check: \(\frac{2}{3y^2}\left(\frac{y^2}2+y^2\right)=1\).</p>
+    <p>(C) \(f_X(x)=\int_x^12(x+y)dy=2x(1-x)+(1-x^2)=1+2x-3x^2=(1-x)(1+3x)\) for \(0\lt x\lt1\). Not independent: the support \(\{0\lt x\lt y\lt1\}\) is not a rectangle, so \(f\) cannot factor as \(h(x)g(y)\). For example, at \((x,y)=(0.5,0.25)\), \(f=0\) but \(f_X(0.5)f_Y(0.25)>0\).</p>
+    <p>(D) The region \(x\lt y\), \(x+y\lt1\) needs \(x\lt y\lt1-x\), which is possible only for \(x\lt\frac12\). Inner integral: \(\int_x^{1-x}2(x+y)dy=2x(1-2x)+(1-x)^2-x^2=1-4x^2\). Then \(\int_0^{1/2}(1-4x^2)dx=\frac12-\frac16=\frac13\).</p>
+    <p>(E) \(f_{Y\mid X}(y\mid x)=\dfrac{2(x+y)}{1+2x-3x^2}\) for \(x\lt y\lt1\).</p>
+    <p>(F) From (B) with \(y=\frac12\): \(f_{X\mid Y}(x\mid\frac12)=\frac{2(x+1/2)}{3/4}=\frac83\left(x+\frac12\right)\) on \((0,\frac12)\). \(\int_0^{1/4}\frac83\left(x+\frac12\right)dx=\frac83\left(\frac1{32}+\frac18\right)=\frac83\cdot\frac5{32}=\frac5{12}\).</p>
+    <p>(G) \(E[X\mid Y=y]=\int_0^yx\cdot\dfrac{2(x+y)}{3y^2}dx=\dfrac2{3y^2}\left(\dfrac{y^3}3+\dfrac{y^3}2\right)=\dfrac2{3y^2}\cdot\dfrac{5y^3}6=\dfrac{5y}9\).</p>
+  </details>
+</div></div>
+
+<div class="problem"><div class="num">3</div><div class="body">
+  <span class="pts">16 points</span>
+  <p>Suppose that the random variables \(X\) and \(Y\) are iid with the common MGF \(M(t)=\dfrac1{1-t}\) for \(t\lt1\). Define \(U=X-Y+1\).</p>
+  <ol>
+    <li>Find the MGF of \(U\), and the values of \(t\) for which it exists.</li>
+    <li>Compute the expected value and variance of \(U\) from its MGF.</li>
+  </ol>
+  <details><summary>Solution</summary>
+    <p>(A) \(M_U(t)=e^tM(t)M(-t)=\dfrac{e^t}{(1-t)(1+t)}=\dfrac{e^t}{1-t^2}\). \(M(t)\) needs \(t\lt1\) and \(M(-t)\) needs \(-t\lt1\), so \(-1\lt t\lt1\).</p>
+    <p>(B) Write \(M_U=e^t(1-t^2)^{-1}\). \(M_U'(t)=e^t(1-t^2)^{-1}+e^t\cdot2t(1-t^2)^{-2}\), so \(E[U]=M_U'(0)=1\).</p>
+    <p>Differentiate again and set \(t=0\) (every term with a factor \(t\) vanishes): \(M_U''(0)=1+0+0+2=3\). [The terms are \(e^t(1-t^2)^{-1}\to1\); \(2\cdot e^t\,2t(1-t^2)^{-2}\to0\); \(e^t\cdot2(1-t^2)^{-2}\to2\); \(e^t\cdot2t\cdot\frac{d}{dt}(1-t^2)^{-2}\to0\).] So \(E[U^2]=3\) and \(\text{Var}(U)=3-1=2\).</p>
+    <p>Check: \(X,Y\sim\text{Exp}(1)\) with mean 1 and variance 1: \(E[U]=1-1+1=1\), \(\text{Var}(U)=1+1=2\).</p>
+  </details>
+</div></div>
+
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  var btn = document.getElementById("toggle");
+  btn.addEventListener("click", function () {
+    var open = btn.dataset.open !== "1";
+    document.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    btn.dataset.open = open ? "1" : "0";
+    btn.textContent = open ? "Hide all solutions" : "Show all solutions";
+  });
+});
+</script>
+</body>
+</html>
